@@ -114,7 +114,7 @@ button{cursor:pointer}
 
 .sheet{background:var(--sheet);border-radius:16px;overflow:hidden;min-width:0}
 .scroll{overflow-x:auto}
-table{border-collapse:separate;border-spacing:0;width:100%;min-width:1560px;table-layout:fixed}
+table{border-collapse:separate;border-spacing:0;width:100%;min-width:1790px;table-layout:fixed}
 th{position:sticky;top:0;text-align:left;font-weight:500;font-size:11px;color:var(--sheet-muted);padding:14px 12px;border-bottom:1px solid var(--hair);background:var(--sheet);vertical-align:bottom}
 td{padding:12px;vertical-align:top;border-bottom:1px solid var(--hair);font-size:12.5px;line-height:1.5;color:var(--sheet-text)}
 tr:last-child td{border-bottom:0}
@@ -136,6 +136,20 @@ tr:last-child td{border-bottom:0}
 .prio[data-p="low"]{background:#eaeaea;color:#4c4c54;border:0;padding:8px 15px}
 .prio option{color:#111;background:#fff}
 .none td{text-align:center;color:var(--sheet-muted);padding:28px}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tagw{display:inline-flex;align-items:center;border-radius:10px;font-weight:500;font-size:12px;background:#f3f3f6;color:#55555e}
+.tag{color:inherit;text-decoration:none;padding:5px 2px 5px 10px;border-radius:10px 0 0 10px}
+.tag:hover{text-decoration:underline}
+.tag-x{background:none;border:0;color:inherit;opacity:.4;font-size:13px;line-height:1;padding:5px 8px 5px 4px;border-radius:0 10px 10px 0}
+.tag-x:hover{opacity:1}
+.tag-add{border:1px dashed #c9c9d3;background:none;border-radius:10px;width:28px;height:27px;color:var(--sheet-muted);font-size:15px;line-height:1;padding:0}
+.tag-add:hover{background:#f6f6f9;color:var(--sheet-text)}
+.tag-form{display:flex;flex-direction:column;gap:6px;margin-top:8px}
+.tag-form input{border:1px solid #d9d9e2;border-radius:8px;padding:6px 8px;font-size:12px;color:var(--sheet-text);background:#fff;width:100%;min-width:0}
+.tag-msg{margin:0;font-size:11px;color:#b3261e;min-height:0}
+.tag-btns{display:flex;gap:6px}
+.tag-ok{background:#c6bdf6;color:#483c70;border:0;border-radius:8px;padding:6px 12px;font-weight:600;font-size:12px}
+.tag-no{background:none;border:0;color:var(--sheet-muted);font-size:12px;padding:6px 8px;border-radius:8px}
 .src{margin:0;font-size:11px;color:#3b4a52;display:flex;flex-wrap:wrap;gap:4px 14px}
 .src b{font-weight:600;color:var(--ink)}
 .src a{color:#2c3a66}
@@ -207,9 +221,10 @@ tr:last-child td{border-bottom:0}
     <div class="sheet">
       <div class="scroll">
         <table>
-          <colgroup><col style="width:220px"><col style="width:210px"><col style="width:210px"><col style="width:230px"><col style="width:230px"><col style="width:210px"><col style="width:130px"><col style="width:220px"></colgroup>
+          <colgroup><col style="width:220px"><col style="width:230px"><col style="width:210px"><col style="width:210px"><col style="width:230px"><col style="width:230px"><col style="width:210px"><col style="width:130px"><col style="width:220px"></colgroup>
           <thead><tr>
             <th scope="col">Университет</th>
+            <th scope="col">Ссылки</th>
             <th scope="col">Требования IELTS</th>
             <th scope="col">Вступительные экзамены (SAT, CEnT-S и другие)</th>
             <th scope="col">Дедлайны для non-EU с визой</th>
@@ -277,6 +292,18 @@ tr:last-child td{border-bottom:0}
     var raw=localStorage.getItem(KEY);
     if(raw){var p=JSON.parse(raw); if(p&&p.rows&&p.events){S=p}}
   }catch(e){}
+  function linkSeed(id){
+    if(id==='siena')return [
+      {label:'Сайт программы',url:'https://apply.unisi.it/courses/course/42-ba-economics-and-management'},
+      {label:'Сайт вуза',url:'https://www.unisi.it/'},
+      {label:'Google Maps',url:'https://www.google.com/maps/search/?api=1&query=University+of+Siena'}];
+    if(id==='pavia')return [
+      {label:'Сайт программы',url:'https://socialsciences.cdl.unipv.it/'},
+      {label:'Сайт вуза',url:'https://en.unipv.it/'},
+      {label:'Google Maps',url:'https://www.google.com/maps/search/?api=1&query=University+of+Pavia'}];
+    return [];
+  }
+  S.rows.forEach(function(r){if(!Array.isArray(r.links))r.links=linkSeed(r.id)});
   S.hidden={};
   S.filter='all';
   var t0=parse(TODAY);
@@ -370,9 +397,23 @@ tr:last-child td{border-bottom:0}
       '<button type="button" class="chk'+(d.c?'':' off')+'" data-chk="'+f+'">'+(d.c?'уточнить':'проверено')+'</button></td>';
   }
 
+  function linksCell(r,p){
+    var tags=(r.links||[]).map(function(a,i){
+      return '<span class="tagw"><a class="tag" href="'+esc(a.url)+'" target="_blank" rel="noopener noreferrer">'+esc(a.label)+'</a>'+
+        '<button type="button" class="tag-x" data-rmlink="'+i+'" aria-label="Убрать ссылку '+esc(a.label)+'">×</button></span>';
+    }).join('');
+    return '<td><div class="tags">'+tags+'<button type="button" class="tag-add" data-addlink aria-label="Добавить ссылку">+</button></div>'+
+      '<form class="tag-form" data-linkform hidden>'+
+        '<input name="label" placeholder="Название" aria-label="Название ссылки" maxlength="40">'+
+        '<input name="url" placeholder="https://…" aria-label="Адрес ссылки" inputmode="url">'+
+        '<p class="tag-msg" role="status"></p>'+
+        '<div class="tag-btns"><button type="submit" class="tag-ok">Добавить</button><button type="button" class="tag-no" data-cancel>Отмена</button></div>'+
+      '</form></td>';
+  }
+
   function renderTable(){
     var rows=S.rows.filter(function(r){return S.filter==='all'||r.prio===S.filter});
-    if(!rows.length){$('tbody').innerHTML='<tr class="none"><td colspan="8">Нет вузов с таким приоритетом.</td></tr>';return}
+    if(!rows.length){$('tbody').innerHTML='<tr class="none"><td colspan="9">Нет вузов с таким приоритетом.</td></tr>';return}
     $('tbody').innerHTML=rows.map(function(r){
       var p=PAL[r.pal%PAL.length];
       return '<tr data-id="'+esc(r.id)+'">'+
@@ -381,6 +422,7 @@ tr:last-child td{border-bottom:0}
           '<span class="u cell" contenteditable="true" spellcheck="false" data-f="uni" data-ph="Университет">'+esc(r.uni)+'</span>'+
           '<span class="p cell" contenteditable="true" spellcheck="false" data-f="prog" data-ph="Программа" style="color:'+p.sub+'">'+esc(r.prog)+'</span>'+
         '</div></td>'+
+        linksCell(r,p)+
         FIELDS.map(function(f){return cellHtml(r,f)}).join('')+
         '<td><select class="prio" data-p="'+r.prio+'" aria-label="Приоритет">'+
           Object.keys(PRIO).map(function(k){return '<option value="'+k+'"'+(k===r.prio?' selected':'')+'>'+PRIO[k]+'</option>'}).join('')+
@@ -482,7 +524,7 @@ tr:last-child td{border-bottom:0}
   });
 
   $('addRow').onclick=function(){
-    var r={id:'r'+Date.now(),pal:S.rows.length,uni:'',prog:'',prio:'',comment:''};
+    var r={id:'r'+Date.now(),pal:S.rows.length,uni:'',prog:'',prio:'',comment:'',links:[]};
     FIELDS.forEach(function(f){r[f]={t:'',c:true}});
     S.rows.push(r);S.filter='all';syncSeg();
     save();renderLegend();renderStats();renderTable();
@@ -498,6 +540,33 @@ tr:last-child td{border-bottom:0}
   $('seg').addEventListener('click',function(e){
     var b=e.target.closest('[data-flt]');if(!b)return;
     S.filter=b.getAttribute('data-flt');syncSeg();renderTable();
+  });
+
+  /* link tags */
+  $('tbody').addEventListener('click',function(e){
+    var add=e.target.closest('[data-addlink]');
+    if(add){var f=add.closest('td').querySelector('[data-linkform]');f.hidden=false;f.elements.label.focus();return}
+    var no=e.target.closest('[data-cancel]');
+    if(no){var f2=no.closest('[data-linkform]');f2.reset();f2.querySelector('.tag-msg').textContent='';f2.hidden=true;return}
+    var rm=e.target.closest('[data-rmlink]');
+    if(rm){var r=rowOf(rm);if(!r)return;r.links.splice(+rm.getAttribute('data-rmlink'),1);save();renderTable()}
+  });
+  $('tbody').addEventListener('submit',function(e){
+    var f=e.target.closest('[data-linkform]');if(!f)return;
+    e.preventDefault();
+    var r=rowOf(f);if(!r)return;
+    var msg=f.querySelector('.tag-msg');
+    var label=f.elements.label.value.trim(),u=f.elements.url.value.trim(),href='';
+    if(!u){msg.textContent='Укажите адрес ссылки.';return}
+    if(!/^https?:\/\//i.test(u))u='https://'+u;
+    try{
+      var x=new URL(u);
+      if(x.protocol!=='http:'&&x.protocol!=='https:')throw new Error('protocol');
+      href=x.href;
+      if(!label)label=x.hostname.replace(/^www\./,'');
+    }catch(err){msg.textContent='Не похоже на адрес сайта.';return}
+    (r.links=r.links||[]).push({label:label,url:href});
+    save();renderTable();
   });
 
   $('evDate').value=S.sel;
