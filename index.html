@@ -1,0 +1,506 @@
+<title>Вузы и дедлайны</title>
+<meta name="claude:search" content="Интерактивная страница для выбора университета за рубежом. Слева календарь с дедлайнами, справа таблица вузов и программ бакалавриата с IELTS, экзаменами, стипендиями DSU, стоимостью, приоритетом и комментарием. Тёмный интерфейс в стиле календарного приложения, шрифт Inter. Похожа на трекер поступления или доску заявок.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap">
+<style>
+/* Layout: dark app shell. Left column = mini calendar + deadline list + legend. Right = gradient panel with stats strip and a white table card. Tokens are taken from the Figma reference (calendar.me · Week). */
+:root{
+  color-scheme: dark;
+  --bg:#050505; --card:#181818; --line:#292929; --check:#474747;
+  --text:#f2f2f2; --text-2:#f6f6f6; --muted:#777;
+  --lime:#e6ff60; --lime-ink:#111500; --purple:#b9acfc;
+  --ink:#0b1104; --btn:#08090a;
+  --seg:#50677938; --seg-on:#fcfdfe; --seg-ink:#131e25;
+  --stat:#4d6d883b; --stat-lime:#6980293b; --stat-ink:#11171f; --stat-sub:#354650;
+  --sheet:#ffffff; --hair:#eeeef1; --sheet-muted:#65656d; --sheet-text:#2b2b33;
+  --font:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;
+}
+*{box-sizing:border-box}
+html{background:var(--bg)}
+body{
+  margin:0; background:var(--bg); color:var(--text);
+  font:400 13px/1.4 var(--font);
+  padding-block:10px;
+  padding-left:max(16px, env(safe-area-inset-left, 0px));
+  padding-right:max(16px, env(safe-area-inset-right, 0px));
+}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--purple);outline-offset:2px}
+
+.app{display:grid;grid-template-columns:minmax(0,262px) minmax(0,1fr);gap:8px;align-items:start;max-width:1560px;margin:0 auto}
+.side{display:flex;flex-direction:column;gap:8px;min-width:0}
+.card{background:var(--card);border-radius:19px;padding:17px;min-width:0}
+.card-h{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 12px}
+.card-t{margin:0;font-weight:600;font-size:13px;color:#fff}
+.icon-btn{background:none;border:0;padding:4px;border-radius:8px;color:#d9d9d9;display:grid;place-items:center}
+.icon-btn:hover{background:var(--line)}
+.icon-btn svg{width:13px;height:13px;display:block}
+
+/* mini calendar */
+.wd,.days{display:grid;grid-template-columns:repeat(7,1fr);gap:2px 0}
+.wd span{font-weight:500;font-size:10px;color:var(--text);text-align:center;padding:4px 0}
+.day{position:relative;aspect-ratio:1;border:0;border-radius:50%;background:none;font-weight:500;font-size:11px;color:#f1f1f1;padding:0}
+.day.out{color:var(--muted)}
+.day:hover{background:#222}
+.day.today{box-shadow:inset 0 0 0 1px var(--lime);color:var(--lime)}
+.day.sel{background:var(--line)}
+.day.today.sel{background:var(--lime);color:var(--lime-ink)}
+.dots{position:absolute;left:0;right:0;bottom:1px;display:flex;justify-content:center;gap:2px;pointer-events:none}
+.dots i{width:4px;height:4px;border-radius:50%;display:block}
+
+/* deadline list */
+.sel-info{margin:0 0 10px;font-size:11px;color:var(--muted)}
+.ev-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px}
+.ev{display:flex;gap:6px;align-items:flex-start}
+.ev-main{flex:1;min-width:0;text-align:left;background:none;border:0;border-radius:12px;padding:8px 10px;display:grid;grid-template-columns:8px minmax(0,1fr);gap:0 8px}
+.ev-main:hover{background:#222}
+.ev.on .ev-main{background:var(--line)}
+.ev.past{opacity:.55}
+.ev .dot{width:6px;height:6px;border-radius:50%;margin-top:5px}
+.ev-date{font-size:11px;font-weight:600;color:var(--text)}
+.ev-title{font-size:12px;color:var(--text-2);overflow-wrap:anywhere}
+.ev-meta{font-size:10px;color:var(--muted)}
+.ev-x{background:none;border:0;color:var(--muted);font-size:14px;line-height:1;padding:6px;border-radius:8px}
+.ev-x:hover{background:var(--line);color:#fff}
+.ev-x.armed{color:#111;background:var(--lime);font-size:10px;font-weight:600;padding:6px 8px}
+.empty{color:var(--muted);font-size:12px;margin:0}
+
+.add-btn{margin-top:12px;width:100%;background:var(--line);border:0;border-radius:12px;padding:9px 12px;font-weight:500;font-size:12px;color:#fff}
+.add-btn:hover{background:#333}
+.form{display:flex;flex-direction:column;gap:8px;margin-top:12px}
+.form label{display:flex;flex-direction:column;gap:4px;font-size:10px;color:var(--muted)}
+.form input,.form select{background:#222;border:1px solid #333;border-radius:10px;padding:8px 10px;font-size:12px;color:var(--text);width:100%;min-width:0}
+.form .go{background:var(--purple);color:#1d1840;border:0;border-radius:12px;padding:9px;font-weight:600;font-size:12px}
+.msg{margin:0;font-size:11px;color:#ffb4a8;min-height:14px}
+
+/* legend */
+.legend{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.legend label{display:flex;align-items:center;gap:9px;font-size:11px;color:var(--text-2);cursor:pointer;min-width:0}
+.legend input{appearance:none;margin:0;width:12px;height:12px;border:1px solid var(--check);border-radius:3px;display:grid;place-items:center;flex:none}
+.legend input:checked{background:var(--c);border-color:var(--c)}
+.legend .nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+
+/* main panel */
+.main{
+  min-width:0;border-radius:20px;padding:18px 16px 16px;color:var(--ink);
+  display:flex;flex-direction:column;gap:14px;
+  background:
+    radial-gradient(ellipse 240px 210px at 106px 85px, rgba(230,255,96,1) 0%, rgba(232,250,121,.96) 30%, rgba(230,243,146,.42) 62%, rgba(229,248,159,0) 100%),
+    linear-gradient(177.6deg, rgb(213,233,236) 0%, rgb(207,229,238) 21%, rgb(209,213,240) 58%, rgb(218,210,243) 100%);
+}
+.head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 16px}
+.head-l{display:flex;align-items:center;gap:10px;flex-wrap:wrap;min-width:0}
+.head h1{margin:0;font-weight:600;font-size:22px;color:var(--ink);letter-spacing:-.01em}
+.pill{background:#070806;color:#fff;border-radius:10px;padding:4px 10px;font-weight:500;font-size:11px}
+.btn-dark{background:var(--btn);color:#fff;border:0;border-radius:11px;padding:10px 18px;font-weight:500;font-size:12px}
+.btn-dark:hover{background:#26282c}
+.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.lead{margin:0;font-size:12px;color:#354650;max-width:56ch}
+.seg{display:inline-flex;background:var(--seg);border-radius:11px;padding:3px;gap:2px;flex-wrap:wrap}
+.seg button{background:none;border:0;border-radius:12px;padding:6px 14px;font-weight:500;font-size:12px;color:var(--seg-ink)}
+.seg button[aria-pressed="true"]{background:var(--seg-on)}
+
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px}
+.stat{border-radius:12px;background:var(--stat);padding:10px 14px;display:flex;flex-direction:column;gap:2px;min-width:0}
+.stat.lime{background:var(--stat-lime)}
+.stat.on{background:#fcfdfd}
+.stat .k{font-weight:500;font-size:11px;color:var(--stat-sub)}
+.stat .v{font-weight:600;font-size:26px;line-height:1.15;color:var(--stat-ink);font-variant-numeric:tabular-nums}
+.stat.on .k{color:#776e94}.stat.on .v{color:#8976b5}
+.stat .s{align-self:flex-start;margin-top:6px;font-weight:500;font-size:11px;padding:3px 10px;border-radius:10px;background:#eceaf8;color:#483c70}
+
+.sheet{background:var(--sheet);border-radius:16px;overflow:hidden;min-width:0}
+.scroll{overflow-x:auto}
+table{border-collapse:separate;border-spacing:0;width:100%;min-width:1560px;table-layout:fixed}
+th{position:sticky;top:0;text-align:left;font-weight:500;font-size:11px;color:var(--sheet-muted);padding:14px 12px;border-bottom:1px solid var(--hair);background:var(--sheet);vertical-align:bottom}
+td{padding:12px;vertical-align:top;border-bottom:1px solid var(--hair);font-size:12.5px;line-height:1.5;color:var(--sheet-text)}
+tr:last-child td{border-bottom:0}
+.cell{border-radius:6px;padding:2px 4px;margin:-2px -4px;outline:none;overflow-wrap:anywhere;white-space:pre-wrap}
+.cell:hover{background:#f6f6f9}
+.cell:focus{background:#f4f2fd;box-shadow:0 0 0 1px #c6bdf6}
+.cell:empty::before{content:attr(data-ph);color:#a3a3ad}
+.chk{display:inline-block;margin-top:8px;font-weight:500;font-size:10px;padding:2px 8px;border-radius:8px;background:#fff0bd;color:#6b5200;border:0;user-select:none}
+.chk.off{background:#e6f4ea;color:#2c5a3a}
+.uni{border-radius:12px;padding:10px 12px;position:relative}
+.uni .u{font-weight:600;font-size:13px;display:block;margin-bottom:2px;padding-right:18px}
+.uni .p{font-size:12px;display:block}
+.uni .del{position:absolute;top:6px;right:6px;background:none;border:0;border-radius:8px;font-size:14px;line-height:1;padding:3px 6px;color:inherit;opacity:.5}
+.uni .del:hover{opacity:1;background:rgba(255,255,255,.6)}
+.uni .del.armed{opacity:1;background:#111;color:#fff;font-size:10px;font-weight:600}
+.prio{appearance:none;border:1px dashed #c9c9d3;background:none;border-radius:12px;padding:7px 14px;font-weight:500;font-size:12px;color:var(--sheet-muted);width:100%;cursor:pointer;text-align:left}
+.prio[data-p="high"]{background:#c6bdf6;color:#483c70;border:0;padding:8px 15px}
+.prio[data-p="mid"]{background:#daebf1;color:#364e58;border:0;padding:8px 15px}
+.prio[data-p="low"]{background:#eaeaea;color:#4c4c54;border:0;padding:8px 15px}
+.prio option{color:#111;background:#fff}
+.none td{text-align:center;color:var(--sheet-muted);padding:28px}
+.src{margin:0;font-size:11px;color:#3b4a52;display:flex;flex-wrap:wrap;gap:4px 14px}
+.src b{font-weight:600;color:var(--ink)}
+.src a{color:#2c3a66}
+.note{margin:0;font-size:11px;color:#3b4a52;max-width:90ch}
+
+@media (max-width:860px){
+  .app{grid-template-columns:minmax(0,1fr)}
+  .head h1{font-size:19px}
+}
+@media (prefers-reduced-motion:no-preference){
+  .day,.ev-main,.btn-dark,.add-btn{transition:background-color .15s}
+}
+</style>
+
+<div class="app">
+  <aside class="side" aria-label="Календарь дедлайнов">
+    <section class="card" aria-label="Календарь">
+      <div class="card-h">
+        <h2 class="card-t" id="calTitle"></h2>
+        <div style="display:flex;gap:6px">
+          <button class="icon-btn" id="prevM" aria-label="Предыдущий месяц"><svg viewBox="0 0 13 13" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2.5 4 6.5l4 4"/></svg></button>
+          <button class="icon-btn" id="nextM" aria-label="Следующий месяц"><svg viewBox="0 0 13 13" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m5 2.5 4 4-4 4"/></svg></button>
+        </div>
+      </div>
+      <div class="wd" aria-hidden="true"><span>Пн</span><span>Вт</span><span>Ср</span><span>Чт</span><span>Пт</span><span>Сб</span><span>Вс</span></div>
+      <div class="days" id="days"></div>
+    </section>
+
+    <section class="card" aria-label="Дедлайны">
+      <div class="card-h"><h2 class="card-t">Дедлайны</h2></div>
+      <p class="sel-info" id="selInfo"></p>
+      <ul class="ev-list" id="evList"></ul>
+      <button class="add-btn" id="toggleForm" aria-expanded="false" aria-controls="evForm">Добавить дедлайн</button>
+      <form class="form" id="evForm" hidden>
+        <label for="evDate">Дата<input type="date" id="evDate"></label>
+        <label for="evTitle">Что нужно сделать<input type="text" id="evTitle" placeholder="Например, подать документы"></label>
+        <label for="evUni">Вуз<select id="evUni"></select></label>
+        <p class="msg" id="evMsg" role="status"></p>
+        <button class="go" type="submit">Сохранить дедлайн</button>
+      </form>
+    </section>
+
+    <section class="card" aria-label="Фильтр по вузам">
+      <div class="card-h"><h2 class="card-t">Вузы на календаре</h2></div>
+      <ul class="legend" id="legend"></ul>
+    </section>
+  </aside>
+
+  <main class="main">
+    <div class="head">
+      <div class="head-l">
+        <h1>Вузы и программы</h1>
+        <span class="pill" id="countPill"></span>
+      </div>
+      <button class="btn-dark" id="addRow">Добавить вуз</button>
+    </div>
+
+    <div class="tools">
+      <div class="seg" role="group" aria-label="Фильтр по приоритету" id="seg">
+        <button data-flt="all" aria-pressed="true">Все</button>
+        <button data-flt="high" aria-pressed="false">Высокий</button>
+        <button data-flt="mid" aria-pressed="false">Средний</button>
+        <button data-flt="low" aria-pressed="false">Низкий</button>
+      </div>
+    </div>
+
+    <div class="stats" id="stats"></div>
+
+    <div class="sheet">
+      <div class="scroll">
+        <table>
+          <colgroup><col style="width:220px"><col style="width:210px"><col style="width:210px"><col style="width:230px"><col style="width:230px"><col style="width:210px"><col style="width:130px"><col style="width:220px"></colgroup>
+          <thead><tr>
+            <th scope="col">Университет</th>
+            <th scope="col">Требования IELTS</th>
+            <th scope="col">Вступительные экзамены (SAT, CEnT-S и другие)</th>
+            <th scope="col">Дедлайны для non-EU с визой</th>
+            <th scope="col">Региональные стипендии DSU</th>
+            <th scope="col">Стоимость обучения на 2026/27</th>
+            <th scope="col">Приоритет</th>
+            <th scope="col">Комментарий</th>
+          </tr></thead>
+          <tbody id="tbody"></tbody>
+        </table>
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<script>
+(function(){
+  var PAL=[
+    {dot:'#b9acfc',bg:'#eceaf8',fg:'#483c70',sub:'#605972'},
+    {dot:'#9fd3e6',bg:'#daebf1',fg:'#364e58',sub:'#4d6771'},
+    {dot:'#e6ff60',bg:'#f1f9c9',fg:'#3a4708',sub:'#55631a'},
+    {dot:'#f3b6d2',bg:'#f8e3ec',fg:'#5e2a42',sub:'#7a4a60'}
+  ];
+  var MN=['Январь','Февраль','Март','Апрель','Май','Июнь','Июль','Август','Сентябрь','Октябрь','Ноябрь','Декабрь'];
+  var MG=['янв','фев','мар','апр','мая','июн','июл','авг','сен','окт','ноя','дек'];
+  var KEY='uni-board-v1';
+  var FIELDS=['ielts','exams','deadline','dsu','tuition'];
+  var PRIO={'':'Не задан',high:'Высокий',mid:'Средний',low:'Низкий'};
+
+  function pad(n){return (n<10?'0':'')+n}
+  function iso(d){return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())}
+  function parse(s){var p=s.split('-');return new Date(+p[0],+p[1]-1,+p[2])}
+  function fmt(s){var d=parse(s);return d.getDate()+' '+MG[d.getMonth()]+' '+d.getFullYear()}
+  function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+
+  var TODAY=iso(new Date());
+
+  function seed(){
+    return {
+      rows:[
+        {id:'siena',pal:0,uni:'University of Siena',prog:'Economics and Management',prio:'',comment:'',
+         ielts:{t:'Нужен английский уровня B2, программа полностью на английском. IELTS принимается, минимальный балл для бакалавриата я не нашёл.',c:true},
+         exams:{t:'Для non-EU с визой на 2026/27 CEnT-S и другие тесты не требуются. Для non-EU набор ограничен по местам.',c:false},
+         deadline:{t:'Заявка через DreamApply (apply.unisi.it) и предзачисление на Universitaly. Даты на 2027/28 пока не опубликованы.',c:true},
+         dsu:{t:'DSU Toscana: до €3 338 наличными, плюс 2 питания и бесплатное жильё для живущих не дома. Порог ISEE €27 000, ISPE €60 000. Приём заявок на 2026/27 закрылся 7 сен 2026.',c:true},
+         tuition:{t:'Зависит от ISEE. Если ISEE не подходит, берут максимальный взнос. Точную сумму на 2026/27 не нашёл, на сайте Siena есть калькулятор.',c:true}},
+        {id:'pavia',pal:1,uni:'University of Pavia',prog:'Social Sciences for Global Challenges',prio:'',comment:'',
+         ielts:{t:'Нужен сертификат B2: Cambridge FCE или CAE, PTE, Oxford Test и другие из списка на сайте. B2 можно подтвердить и школой на английском. Балл IELTS в источниках не нашёл.',c:true},
+         exams:{t:'Вступительного теста для non-EU вне Италии не нашёл, программа с открытым доступом. Нужен документ о сдаче национального вступительного экзамена вашей страны, если он там обязателен.',c:true},
+         deadline:{t:'2026/27: заявка на визу в Universitaly до 20 июля 2026. Из-за рубежа набор non-EU идёт, пока есть места. Зачисление на 2027/28 по сайту до 1 окт 2027.',c:true},
+         dsu:{t:'EDiSU Pavia (Ломбардия): около €2 890 в год для живущих рядом с Павией. Это минимальные национальные суммы на 2026/27 из вторичного источника.',c:true},
+         tuition:{t:'От €400 до €4 500 в год в зависимости от страны и области. На странице программы указано €3 500. Для 2026/27 не подтверждено.',c:true}}
+      ],
+      events:[
+        {id:'e1',date:'2026-07-20',title:'Universitaly: заявка на визу non-EU (2026/27)',row:'pavia'},
+        {id:'e2',date:'2026-09-07',title:'DSU Toscana: заявка на стипендию (2026/27)',row:'siena'},
+        {id:'e3',date:'2027-10-01',title:'Зачисление: последний срок по сайту программы',row:'pavia'}
+      ]
+    };
+  }
+
+  var S=seed();
+  try{
+    var raw=localStorage.getItem(KEY);
+    if(raw){var p=JSON.parse(raw); if(p&&p.rows&&p.events){S=p}}
+  }catch(e){}
+  S.hidden={};
+  S.filter='all';
+  var t0=parse(TODAY);
+  S.view={y:t0.getFullYear(),m:t0.getMonth()};
+  S.sel=TODAY;
+
+  function save(){
+    try{localStorage.setItem(KEY,JSON.stringify({rows:S.rows,events:S.events}))}catch(e){}
+  }
+  function rowById(id){for(var i=0;i<S.rows.length;i++){if(S.rows[i].id===id)return S.rows[i]}return null}
+  function colorOf(id){var r=rowById(id);return r?PAL[r.pal%PAL.length].dot:'#d6d6dc'}
+  function visibleEvents(){return S.events.filter(function(e){return !S.hidden[e.row]})}
+  function $(id){return document.getElementById(id)}
+
+  /* calendar */
+  function renderCal(){
+    $('calTitle').textContent=MN[S.view.m]+' '+S.view.y;
+    var first=new Date(S.view.y,S.view.m,1);
+    var off=(first.getDay()+6)%7;
+    var byDate={};
+    visibleEvents().forEach(function(e){(byDate[e.date]=byDate[e.date]||[]).push(e)});
+    var html='';
+    for(var i=0;i<42;i++){
+      var d=new Date(S.view.y,S.view.m,1-off+i);
+      var k=iso(d);
+      var cls='day'+(d.getMonth()!==S.view.m?' out':'')+(k===TODAY?' today':'')+(k===S.sel?' sel':'');
+      var dots='';
+      if(byDate[k]){
+        var seen={};
+        byDate[k].forEach(function(e){var c=colorOf(e.row);if(!seen[c]){seen[c]=1;dots+='<i style="background:'+c+'"></i>'}});
+        dots='<span class="dots">'+dots+'</span>';
+      }
+      var n=byDate[k]?byDate[k].length:0;
+      html+='<button type="button" class="'+cls+'" data-d="'+k+'" aria-label="'+d.getDate()+' '+MG[d.getMonth()]+' '+d.getFullYear()+(n?', дедлайнов: '+n:'')+'"'+(k===S.sel?' aria-pressed="true"':'')+'>'+d.getDate()+dots+'</button>';
+    }
+    $('days').innerHTML=html;
+  }
+
+  function armDelete(btn,fn){
+    if(btn.classList.contains('armed')){fn();return}
+    var old=btn.textContent;
+    btn.classList.add('armed');btn.textContent='Удалить?';
+    setTimeout(function(){if(btn.isConnected){btn.classList.remove('armed');btn.textContent=old}},3000);
+  }
+
+  function renderList(){
+    var ev=visibleEvents().slice().sort(function(a,b){return a.date<b.date?-1:a.date>b.date?1:0});
+    var onSel=ev.filter(function(e){return e.date===S.sel}).length;
+    $('selInfo').textContent=fmt(S.sel)+(onSel?': дедлайнов '+onSel:': дедлайнов нет');
+    if(!ev.length){$('evList').innerHTML='<li><p class="empty">Дедлайнов пока нет. Добавьте первый ниже.</p></li>';return}
+    $('evList').innerHTML=ev.map(function(e){
+      var r=rowById(e.row);
+      var past=e.date<TODAY;
+      return '<li class="ev'+(e.date===S.sel?' on':'')+(past?' past':'')+'" data-id="'+esc(e.id)+'">'+
+        '<button type="button" class="ev-main" data-go="'+e.date+'"><span class="dot" style="background:'+colorOf(e.row)+'"></span>'+
+        '<span><span class="ev-date">'+fmt(e.date)+'</span><br><span class="ev-title">'+esc(e.title)+'</span><br><span class="ev-meta">'+esc(r?r.uni||'Без названия':'Другое')+(past?' · уже прошёл':'')+'</span></span></button>'+
+        '<button type="button" class="ev-x" data-delev="'+esc(e.id)+'" aria-label="Удалить дедлайн">×</button></li>';
+    }).join('');
+  }
+
+  function renderLegend(){
+    $('legend').innerHTML=S.rows.map(function(r){
+      var c=PAL[r.pal%PAL.length].dot;
+      return '<li><label style="--c:'+c+'"><input type="checkbox" data-leg="'+esc(r.id)+'"'+(S.hidden[r.id]?'':' checked')+'><span class="nm">'+esc(r.uni||'Без названия')+'</span></label></li>';
+    }).join('');
+    var opts=S.rows.map(function(r){return '<option value="'+esc(r.id)+'">'+esc(r.uni||'Без названия')+'</option>'}).join('')+'<option value="">Другое</option>';
+    var cur=$('evUni').value;
+    $('evUni').innerHTML=opts;
+    if(cur!==''&&rowById(cur)) $('evUni').value=cur;
+  }
+
+  function renderStats(){
+    var upcoming=visibleEvents().filter(function(e){return e.date>=TODAY}).sort(function(a,b){return a.date<b.date?-1:1});
+    var high=S.rows.filter(function(r){return r.prio==='high'}).length;
+    var next=upcoming[0];
+    var nv='—',ns='ближайших дат нет';
+    if(next){
+      nv=fmt(next.date);
+      ns=rowById(next.row)?rowById(next.row).uni:'другое';
+    }
+    $('stats').innerHTML=
+      '<div class="stat on"><span class="k">Ближайший дедлайн</span><span class="v" style="font-size:20px;padding:4px 0">'+esc(nv)+'</span><span class="s">'+esc(ns)+'</span></div>'+
+      '<div class="stat"><span class="k">Высокий приоритет</span><span class="v">'+high+'</span></div>';
+    var n=S.rows.length;
+    $('countPill').textContent=n+' '+(n%10===1&&n%100!==11?'вуз':(n%10>=2&&n%10<=4&&(n%100<10||n%100>=20)?'вуза':'вузов'));
+  }
+
+  function cellHtml(r,f){
+    var d=r[f];
+    return '<td><div class="cell" contenteditable="true" spellcheck="false" data-f="'+f+'" data-ph="Добавьте данные">'+esc(d.t)+'</div>'+
+      '<button type="button" class="chk'+(d.c?'':' off')+'" data-chk="'+f+'">'+(d.c?'уточнить':'проверено')+'</button></td>';
+  }
+
+  function renderTable(){
+    var rows=S.rows.filter(function(r){return S.filter==='all'||r.prio===S.filter});
+    if(!rows.length){$('tbody').innerHTML='<tr class="none"><td colspan="8">Нет вузов с таким приоритетом.</td></tr>';return}
+    $('tbody').innerHTML=rows.map(function(r){
+      var p=PAL[r.pal%PAL.length];
+      return '<tr data-id="'+esc(r.id)+'">'+
+        '<td><div class="uni" style="background:'+p.bg+';color:'+p.fg+'">'+
+          '<button type="button" class="del" data-delrow aria-label="Удалить вуз">×</button>'+
+          '<span class="u cell" contenteditable="true" spellcheck="false" data-f="uni" data-ph="Университет">'+esc(r.uni)+'</span>'+
+          '<span class="p cell" contenteditable="true" spellcheck="false" data-f="prog" data-ph="Программа" style="color:'+p.sub+'">'+esc(r.prog)+'</span>'+
+        '</div></td>'+
+        FIELDS.map(function(f){return cellHtml(r,f)}).join('')+
+        '<td><select class="prio" data-p="'+r.prio+'" aria-label="Приоритет">'+
+          Object.keys(PRIO).map(function(k){return '<option value="'+k+'"'+(k===r.prio?' selected':'')+'>'+PRIO[k]+'</option>'}).join('')+
+        '</select></td>'+
+        '<td><div class="cell" contenteditable="true" spellcheck="false" data-f="comment" data-ph="Ваш комментарий">'+esc(r.comment)+'</div></td>'+
+      '</tr>';
+    }).join('');
+  }
+
+  function renderAll(){renderCal();renderList();renderLegend();renderStats();renderTable()}
+
+  /* events */
+  $('prevM').onclick=function(){S.view.m--;if(S.view.m<0){S.view.m=11;S.view.y--}renderCal()};
+  $('nextM').onclick=function(){S.view.m++;if(S.view.m>11){S.view.m=0;S.view.y++}renderCal()};
+
+  function selectDate(k){
+    S.sel=k;var d=parse(k);S.view={y:d.getFullYear(),m:d.getMonth()};
+    $('evDate').value=k;
+    renderCal();renderList();
+  }
+  $('days').addEventListener('click',function(e){
+    var b=e.target.closest('[data-d]');if(b)selectDate(b.getAttribute('data-d'));
+  });
+  $('evList').addEventListener('click',function(e){
+    var g=e.target.closest('[data-go]');
+    if(g){selectDate(g.getAttribute('data-go'));return}
+    var x=e.target.closest('[data-delev]');
+    if(x){armDelete(x,function(){
+      var id=x.getAttribute('data-delev');
+      S.events=S.events.filter(function(v){return v.id!==id});
+      save();renderCal();renderList();renderStats();
+    })}
+  });
+  $('legend').addEventListener('change',function(e){
+    var id=e.target.getAttribute('data-leg');
+    if(id){S.hidden[id]=!e.target.checked;renderCal();renderList();renderStats()}
+  });
+
+  $('toggleForm').onclick=function(){
+    var f=$('evForm');f.hidden=!f.hidden;
+    this.setAttribute('aria-expanded',String(!f.hidden));
+    this.textContent=f.hidden?'Добавить дедлайн':'Скрыть форму';
+    if(!f.hidden){$('evDate').value=S.sel;$('evTitle').focus()}
+  };
+  $('evForm').addEventListener('submit',function(e){
+    e.preventDefault();
+    var d=$('evDate').value,t=$('evTitle').value.trim();
+    if(!d||!t){$('evMsg').textContent='Укажите дату и что нужно сделать.';return}
+    $('evMsg').textContent='';
+    S.events.push({id:'c'+Date.now(),date:d,title:t,row:$('evUni').value});
+    $('evTitle').value='';
+    save();selectDate(d);renderStats();
+  });
+
+  /* table editing */
+  function rowOf(el){var tr=el.closest('tr[data-id]');return tr?rowById(tr.getAttribute('data-id')):null}
+  $('tbody').addEventListener('input',function(e){
+    var c=e.target.closest('.cell');if(!c)return;
+    var r=rowOf(c);if(!r)return;
+    var f=c.getAttribute('data-f'),v=c.innerText.replace(/\u00a0/g,' ').replace(/\n+$/,'');
+    if(FIELDS.indexOf(f)>=0)r[f].t=v;else r[f]=v;
+    save();
+  });
+  $('tbody').addEventListener('focusout',function(e){
+    var c=e.target.closest('.cell');
+    if(c&&(c.getAttribute('data-f')==='uni')){renderLegend();renderList()}
+  });
+  $('tbody').addEventListener('paste',function(e){
+    var c=e.target.closest('.cell');if(!c)return;
+    e.preventDefault();
+    var t=(e.clipboardData||window.clipboardData).getData('text');
+    document.execCommand('insertText',false,t);
+  });
+  $('tbody').addEventListener('keydown',function(e){
+    var c=e.target.closest('.cell');
+    if(c&&e.key==='Enter'&&['uni','prog'].indexOf(c.getAttribute('data-f'))>=0){e.preventDefault();c.blur()}
+  });
+  $('tbody').addEventListener('change',function(e){
+    var s=e.target.closest('.prio');if(!s)return;
+    var r=rowOf(s);if(!r)return;
+    r.prio=s.value;s.setAttribute('data-p',r.prio);
+    save();renderStats();
+    if(S.filter!=='all')renderTable();
+  });
+  $('tbody').addEventListener('click',function(e){
+    var k=e.target.closest('[data-chk]');
+    if(k){
+      var r=rowOf(k);if(!r)return;
+      var f=k.getAttribute('data-chk');
+      r[f].c=!r[f].c;k.classList.toggle('off',!r[f].c);k.textContent=r[f].c?'уточнить':'проверено';save();return;
+    }
+    var d=e.target.closest('[data-delrow]');
+    if(d){armDelete(d,function(){
+      var r=rowOf(d);if(!r)return;
+      S.rows=S.rows.filter(function(x){return x!==r});
+      S.events=S.events.filter(function(v){return v.row!==r.id});
+      save();renderAll();
+    })}
+  });
+
+  $('addRow').onclick=function(){
+    var r={id:'r'+Date.now(),pal:S.rows.length,uni:'',prog:'',prio:'',comment:''};
+    FIELDS.forEach(function(f){r[f]={t:'',c:true}});
+    S.rows.push(r);S.filter='all';syncSeg();
+    save();renderLegend();renderStats();renderTable();
+    var el=$('tbody').querySelector('tr[data-id="'+r.id+'"] [data-f="uni"]');
+    if(el)el.focus();
+  };
+
+  function syncSeg(){
+    Array.prototype.forEach.call($('seg').querySelectorAll('button'),function(b){
+      b.setAttribute('aria-pressed',String(b.getAttribute('data-flt')===S.filter));
+    });
+  }
+  $('seg').addEventListener('click',function(e){
+    var b=e.target.closest('[data-flt]');if(!b)return;
+    S.filter=b.getAttribute('data-flt');syncSeg();renderTable();
+  });
+
+  $('evDate').value=S.sel;
+  renderAll();
+})();
+</script>
