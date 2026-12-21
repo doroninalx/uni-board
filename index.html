@@ -430,7 +430,19 @@ tr:last-child td{border-bottom:0}
         if(x)gone[r.id]=1;return !x});
       b.events=b.events.filter(function(e){return !gone[e.row]&&!/^(Bocconi|LIUC)\b/.test(e.title||'')});
     }
-    b.mig=2;
+    if((b.mig||0)<3){
+      /* one-time sort by entrance exams: IELTS only → TOLC/CEnT-S/university tests → SAT → not found yet.
+         Rows not in the list (added by hand) go to the end in their current order. */
+      var ORDER=[
+        'unibo-es','pavia','siena','unime-bm','unime-ce','unime-da','unime-hie','unime-mb','unime-pol','unime-law','unicam-bb','univpm-escp',
+        'polimi-es','polimi-pe','polimi-id','unibo-is','unibo-bce','unimi-anc','unimi-econ','unimi-iple','unimib-phys','unimib-env','unibs-be','unibg-ba','iulm-ccpr','unipi-mbe','siena-bio',
+        'unibo-ef','unibo-clet','unibo-eposs','unibo-clame','pavia-ai',
+        'iulm-fashion','pavia-phys','unifi-geo','unipi-iph','uniba-esgc','insubria'];
+      var pos={};ORDER.forEach(function(id,i){pos[id]=i});
+      b.rows=b.rows.map(function(r,i){return {r:r,k:(r.id in pos)?pos[r.id]:ORDER.length,i:i}})
+        .sort(function(x,y){return x.k-y.k||x.i-y.i}).map(function(x){return x.r});
+    }
+    b.mig=3;
     b.rows.forEach(function(r){if(!Array.isArray(r.links))r.links=linkSeed(r.id);if(!r.country)r.country='it'});
     return b;
   }
