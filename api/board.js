@@ -10,12 +10,27 @@ const crypto = require('crypto');
 const KEY = 'uni-board:board';
 const MAX_BYTES = 2 * 1024 * 1024;
 
+// Vercel may add a custom prefix to the integration's variables (e.g. STORAGE_KV_REST_API_URL), so match by suffix.
+function findEnv(suffixes) {
+  const names = Object.keys(process.env);
+  for (const sfx of suffixes) {
+    const n = names.find(k => k === sfx || k.endsWith('_' + sfx));
+    if (n && process.env[n]) return process.env[n];
+  }
+  return undefined;
+}
+
 function env() {
   return {
-    url: process.env.KV_REST_API_URL || process.env.UPSTASH_REDIS_REST_URL,
-    token: process.env.KV_REST_API_TOKEN || process.env.UPSTASH_REDIS_REST_TOKEN,
+    url: findEnv(['KV_REST_API_URL', 'UPSTASH_REDIS_REST_URL']),
+    token: findEnv(['KV_REST_API_TOKEN', 'UPSTASH_REDIS_REST_TOKEN']),
     password: process.env.EDIT_PASSWORD
   };
+}
+
+// names only (never values) of variables that look like storage settings, to debug a missing connection
+function storageVarNames() {
+  return Object.keys(process.env).filter(k => /KV_|REDIS|UPSTASH/.test(k)).sort();
 }
 
 async function redis(cmd) {
@@ -60,7 +75,7 @@ async function readBody(req) {
 
 module.exports = async function handler(req, res) {
   const { url, token, password } = env();
-  if (!url || !token) return send(res, 503, { error: 'storage-not-configured' });
+  if (!url || !token) return send(res, 503, { error: 'storage-not-configured', found: storageVarNames(), hasPassword: !!password });
 
   try {
     if (req.method === 'GET') {
