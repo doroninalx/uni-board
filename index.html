@@ -255,7 +255,7 @@ tr:last-child td{border-bottom:0}
     'Politecnico di Milano':'87','University of Bologna':'123','University of Milan':'270','University of Pisa':'341',
     'University of Pavia':'395','University of Florence':'409','University of Milano-Bicocca':'544','University of Siena':'572',
     'University of Brescia':'581','Università Politecnica delle Marche':'662','University of Bari Aldo Moro':'741–750',
-    'University of Messina':'761–770','University of Bergamo':'Нет в рейтинге','University of Insubria':'Нет в рейтинге'};
+    'University of Messina':'761–770','Ca\' Foscari University of Venice':'600','University of Bergamo':'Нет в рейтинге','University of Insubria':'Нет в рейтинге'};
   function qsFor(uni){var v=QS[(uni||'').trim()];return v?{t:v,c:false}:{t:'',c:true}}
   var PRIO={'':'Не задан',high:'Высокий',mid:'Средний',low:'Низкий'};
 
@@ -280,6 +280,11 @@ tr:last-child td{border-bottom:0}
       FIELDS.forEach(function(k,i){r[k]={t:f[i][0],c:f[i][1]}});
       return r;
     }
+
+    /* Ca' Foscari: shared fields */
+    var vfU='https://www.unive.it/';
+    var vfS=['Региональная стипендия Veneto: ISEE до €26 306, ISPE до €43 126, заявка до 30 сен (2026/27). Non-EU считаются «fuori sede», нужно снимать жильё от 10 месяцев. Сумма по условиям конкурса, не уточнял.',true];
+    var vfT=['Для non-EU фиксированно, без ISEE: €700, €1 300 или €2 100 в год в зависимости от гражданства (2026/27).',false];
 
     /* Politecnico di Milano */
     var pmU='https://www.polimi.it/en',pmL='https://www.polimi.it/en/education/laurea-programmes';
@@ -389,7 +394,29 @@ tr:last-child td{border-bottom:0}
           [['Балл IELTS не нашёл.',true],['Свободный доступ, отборочного теста нет. Открыт для non-EU с визой.',true],['Сроки в правилах приёма UNIVPM на 2027/28, не смотрел.',true],['ERDIS Marche. Суммы не нашёл.',true],['По сторонним данным около €156 в год, официально не подтверждено.',true]]),
 
         R('uniba-esgc',2,'University of Bari Aldo Moro','Earth System and Global Changes',L('https://www.uniba.it/en/education/degree-programs','https://www.uniba.it/en','University+of+Bari'),
-          [['Балл IELTS не нашёл.',true],['Свободный ли доступ, не подтверждено.',true],['Не нашёл.',true],['ADISU Puglia. Не смотрел.',true],['Для программ на английском своя плата, суммы не нашёл.',true]])
+          [['Балл IELTS не нашёл.',true],['Свободный ли доступ, не подтверждено.',true],['Не нашёл.',true],['ADISU Puglia. Не смотрел.',true],['Для программ на английском своя плата, суммы не нашёл.',true]]),
+        /* Ca' Foscari University of Venice (unive.it), data for 2026/27 */
+        R('unive-ims',2,'Ca\' Foscari University of Venice','Italian and Mediterranean Studies (новая с 2026/27)',L('https://www.unive.it/web/it/16889',vfU,'Ca+Foscari+University+of+Venice'),
+          [['Английский для программы не подтверждён. По шкале вуза B2 = IELTS 5.5–6.5.',true],
+           ['Свободный доступ, вступительного теста нет. Нужна предварительная оценка документов на apply.unive.it.',false],
+           ['2026/27: предварительная оценка на apply.unive.it, затем Universitaly до 30 сен 2026 (позже не принимают), зачисление до 18 дек 2026. Даты на 2027/28 пока не опубликованы.',true],
+           vfS,vfT]),
+        R('unive-bam',2,'Ca\' Foscari University of Venice','Business Administration and Management',L('https://www.unive.it/web/it/8773',vfU,'Ca+Foscari+Campus+Economico+San+Giobbe+Venezia'),
+          [['Английский B2 (по шкале вуза IELTS 5.5–6.5). Если нет при зачислении, дают долг OFA до 30 сен 2027.',true],
+           ['TOLC-E (CISIA) и отбор Ca\' Foscari. English TOLC-E не принимают. SAT Math от 542 или CEnT-S математика от 14 снимают долг по математике.',false],
+           ['2026/27: регистрация на отбор 1 июл – 28 авг 2026, TOLC-E сдать до 28 авг. Для визы: Universitaly до 30 сен 2026. Даты на 2027/28 пока не опубликованы.',true],
+           vfS,vfT]),
+        R('unive-eb',2,'Ca\' Foscari University of Venice','Economics and Business',L('https://www.unive.it/web/it/8887',vfU,'Ca+Foscari+Campus+Economico+San+Giobbe+Venezia'),
+          [['Английский B2 обязателен при зачислении (по шкале вуза IELTS 5.5–6.5), без него зачислить не могут.',true],
+           ['TOLC-E (CISIA) и отбор Ca\' Foscari.',false],
+           ['2026/27: регистрация на отбор 1 июл – 28 авг 2026, TOLC-E сдать до 28 авг. Для визы: Universitaly до 30 сен 2026. Даты на 2027/28 пока не опубликованы.',true],
+           vfS,vfT]),
+        R('unive-dm',2,'Ca\' Foscari University of Venice','Digital Management (кампус H-FARM, Ронкаде)',L('https://www.unive.it/web/it/8583',vfU,'H-FARM+Campus+Roncade'),
+          [['Английский B2 (по шкале вуза IELTS 5.5–6.5). Если нет при зачислении, дают долг OFA до 30 сен 2027.',true],
+           ['TOLC-E (CISIA) и отбор Ca\' Foscari.',false],
+           ['2026/27: регистрация на отбор 4 июн – 29 июл 2026, TOLC-E сдать до 29 июл. Для визы: Universitaly до 30 сен 2026. Даты на 2027/28 пока не опубликованы.',true],
+           vfS,
+           ['Общая ставка для non-EU не действует, платится взнос самой программы. Сумму не нашёл.',true]])
       ],
       events:[
         {id:'e1',date:'2026-07-20',title:'Universitaly: заявка на визу non-EU (2026/27)',row:'pavia'},
@@ -464,7 +491,19 @@ tr:last-child td{border-bottom:0}
       var top=b.rows.filter(function(r){return r.id==='siena'});
       b.rows=top.concat(b.rows.filter(function(r){return r.id!=='siena'}));
     }
-    b.mig=9; /* 9: QS 2027 column (filled below for rows without 'qs'); bumping it makes the page save the board once */
+    if((b.mig||0)<10){
+      /* place the new Ca' Foscari rows by exams: no-test programme after the IELTS-only group, TOLC-E ones after the test group */
+      var moveAfter=function(ids,anchors){
+        var moving=b.rows.filter(function(r){return ids.indexOf(r.id)>=0});
+        if(!moving.length)return;
+        b.rows=b.rows.filter(function(r){return ids.indexOf(r.id)<0});
+        var at=-1;anchors.forEach(function(a){if(at<0)b.rows.forEach(function(r,k){if(r.id===a)at=k})});
+        if(at<0)b.rows=b.rows.concat(moving);else Array.prototype.splice.apply(b.rows,[at+1,0].concat(moving));
+      };
+      moveAfter(['unive-ims'],['univpm-escp','unime-law','pavia']);
+      moveAfter(['unive-bam','unive-eb','unive-dm'],['unipi-mbe','unibg-ba','unibs-be']);
+    }
+    b.mig=10; /* 9: QS 2027 column (filled below for rows without 'qs'); bumping it makes the page save the board once */
     b.rows.forEach(function(r){if(!Array.isArray(r.links))r.links=linkSeed(r.id);if(!r.country)r.country='it';if(!r.qs||typeof r.qs!=='object')r.qs=qsFor(r.uni)});
     return b;
   }
