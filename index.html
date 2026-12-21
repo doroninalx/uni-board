@@ -255,7 +255,7 @@ tr:last-child td{border-bottom:0}
     'Politecnico di Milano':'87','University of Bologna':'123','University of Milan':'270','University of Pisa':'341',
     'University of Pavia':'395','University of Florence':'409','University of Milano-Bicocca':'544','University of Siena':'572',
     'University of Brescia':'581','Università Politecnica delle Marche':'662','University of Bari Aldo Moro':'741–750',
-    'University of Messina':'761–770','Ca\' Foscari University of Venice':'600','University of Palermo':'801–850','University of Padova':'204','University of Bergamo':'Нет в рейтинге','University of Insubria':'Нет в рейтинге'};
+    'University of Messina':'761–770','Ca\' Foscari University of Venice':'600','University of Palermo':'801–850','University of Padova':'204','University of Genoa':'502','University of Naples Parthenope':'1001–1200','University of Teramo':'Нет в рейтинге','University of Bergamo':'Нет в рейтинге','University of Insubria':'Нет в рейтинге'};
   function qsFor(uni){var v=QS[(uni||'').trim()];return v?{t:v,c:false}:{t:'',c:true}}
   var PRIO={'':'Не задан',high:'Высокий',mid:'Средний',low:'Низкий'};
   var PRANK={high:0,mid:1,low:2}; /* display order of priorities; not set goes last */
@@ -449,7 +449,31 @@ tr:last-child td{border-bottom:0}
           [pdI,
            ['Открытый доступ, но с проверочным тестом, какой именно, не указано. Программа ещё ждёт аккредитации.',true],
            ['2027/28: приём для non-EU 7 янв – 7 мар 2027. Подача на apply.unipd.it, сбор €60. Universitaly до 15 июл 2027.',false],
-           pdS,pdT])
+           pdS,pdT]),
+
+        /* University of Teramo */
+        R('unite-bm',2,'University of Teramo','Business Management',L('https://www.unite.it/English/Courses/Programme_catalogue_university_Teramo/Business_Management_Taught_EN','https://www.unite.it/English/Home_page','Universit%C3%A0+degli+Studi+di+Teramo+Campus+Aurelio+Saliceti'),
+          [['Английский B2 к моменту зачисления, IELTS и TOEFL принимают. Точный балл IELTS не указан. Справка об обучении на английском тоже подходит.',true],
+           ['Открытый доступ. TOLC нужен только для оценки уровня, на зачисление не влияет: при низком балле дают дополнительные задания.',false],
+           ['2026/27: Universitaly и виза до 30 ноя 2026, зачисление до 5 ноя 2026, всё уже закрыто. Даты на 2027/28 пока не опубликованы. Предварительная оценка документов без срока.',true],
+           ['ADSU Teramo: стипендии, жильё, освобождение от регионального налога. Суммы и условия не нашёл.',true],
+           ['Для non-EU фиксированно по группе страны: €50, €300 или €600 в год, плюс €156 (региональный налог и гербовый сбор).',false]]),
+
+        /* University of Genoa */
+        R('unige-ce',0,'University of Genoa','Computer Engineering (кампус Imperia)',L('https://corsi.unige.it/en/corsi/12133','https://unige.it/en/','Universit%C3%A0+di+Genova+Campus+Imperia'),
+          [['Английский B2 или справка, что школа шла на английском. Итальянский не нужен. Точный балл IELTS не указан.',true],
+           ['Открытый доступ, нужна начальная проверка знаний. CEnT, TOLC, SAT или ACT можно приложить по желанию, минимального балла нет.',false],
+           ['2027/28 уже идёт: подача на UniGeApply для визы до 31 мар 2027, 12:00 CET, результаты до 28 мая 2027. Сбор за рассмотрение €30. Окно Universitaly ещё не объявлено.',false],
+           ['Региональная стипендия ALiSEO (Лигурия) — уточнить. На странице программы только общая ссылка на гранты.',true],
+           ['От €0 до €3 000 в год для всех студентов. Отдельной суммы для non-EU не нашёл.',true]]),
+
+        /* University of Naples Parthenope */
+        R('uniparth-ba',3,'University of Naples Parthenope','Business Administration, английское направление Marketing and Finance',L('https://international.uniparthenope.it/all-courses/business-administration/','https://international.uniparthenope.it/','Universit%C3%A0+Parthenope+Palazzo+Pakanowski+Napoli'),
+          [['Требование к английскому на странице программы не указано.',true],
+           ['Открытый доступ. Программа на итальянском и английском: на английском только направление Marketing and Finance, его и нужно выбрать.',true],
+           ['Сроки для non-EU не нашёл.',true],
+           ['Региональная стипендия ADISURC (Кампания) — уточнить.',true],
+           ['Стоимость для non-EU не нашёл.',true]])
       ],
       events:[
         {id:'e1',date:'2026-07-20',title:'Universitaly: заявка на визу non-EU (2026/27)',row:'pavia'},
@@ -462,7 +486,8 @@ tr:last-child td{border-bottom:0}
         {id:'e15',date:'2027-05-08',title:'Messina: конец третьего окна non-EU',row:'unime-bm'},
         {id:'e16',date:'2027-03-01',title:'Padova Earth and Climate: конец второго приёма non-EU',row:'unipd-ecd'},
         {id:'e17',date:'2027-01-07',title:'Padova MAFA: начало приёма non-EU',row:'unipd-mafa'},
-        {id:'e18',date:'2027-03-07',title:'Padova MAFA: конец приёма non-EU',row:'unipd-mafa'}
+        {id:'e18',date:'2027-03-07',title:'Padova MAFA: конец приёма non-EU',row:'unipd-mafa'},
+        {id:'e19',date:'2027-03-31',title:'Genova Computer Engineering: конец подачи для визы',row:'unige-ce'}
       ]
     };
   }
@@ -549,7 +574,11 @@ tr:last-child td{border-bottom:0}
       moveAfter(['unipd-ecd'],['unipa-iie','unive-ims','univpm-escp']);
       moveAfter(['unipd-mafa'],['unimib-env','unimi-iple','unibo-bce']);
     }
-    b.mig=12; /* 9: QS 2027 column (filled below for rows without 'qs'); bumping it makes the page save the board once */
+    if((b.mig||0)<13){
+      /* new Teramo, Genoa and Parthenope rows: open access, so into the IELTS-only group */
+      moveAfter(['unite-bm','unige-ce','uniparth-ba'],['unipd-ecd','unipa-iie','unive-ims']);
+    }
+    b.mig=13; /* 9: QS 2027 column (filled below for rows without 'qs'); bumping it makes the page save the board once */
     b.rows.forEach(function(r){if(!Array.isArray(r.links))r.links=linkSeed(r.id);if(!r.country)r.country='it';if(!r.qs||typeof r.qs!=='object')r.qs=qsFor(r.uni)});
     return b;
   }
