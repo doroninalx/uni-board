@@ -255,7 +255,7 @@ tr:last-child td{border-bottom:0}
     'Politecnico di Milano':'87','University of Bologna':'123','University of Milan':'270','University of Pisa':'341',
     'University of Pavia':'395','University of Florence':'409','University of Milano-Bicocca':'544','University of Siena':'572',
     'University of Brescia':'581','Università Politecnica delle Marche':'662','University of Bari Aldo Moro':'741–750',
-    'University of Messina':'761–770','Ca\' Foscari University of Venice':'600','University of Bergamo':'Нет в рейтинге','University of Insubria':'Нет в рейтинге'};
+    'University of Messina':'761–770','Ca\' Foscari University of Venice':'600','University of Palermo':'801–850','University of Bergamo':'Нет в рейтинге','University of Insubria':'Нет в рейтинге'};
   function qsFor(uni){var v=QS[(uni||'').trim()];return v?{t:v,c:false}:{t:'',c:true}}
   var PRIO={'':'Не задан',high:'Высокий',mid:'Средний',low:'Низкий'};
 
@@ -285,6 +285,14 @@ tr:last-child td{border-bottom:0}
     var vfU='https://www.unive.it/';
     var vfS=['Региональная стипендия Veneto: ISEE до €26 306, ISPE до €43 126, заявка до 30 сен (2026/27). Non-EU считаются «fuori sede», нужно снимать жильё от 10 месяцев. Сумма по условиям конкурса, не уточнял.',true];
     var vfT=['Для non-EU фиксированно, без ISEE: €700, €1 300 или €2 100 в год в зависимости от гражданства (2026/27).',false];
+
+    /* University of Palermo (UniPa): shared fields, data for 2026/27 */
+    var paU='https://www.unipa.it/',paM='Universit%C3%A0+degli+Studi+di+Palermo+Viale+delle+Scienze';
+    var paI=['IELTS Academic от 5.5. На другой странице вуза написано просто «B2».',true];
+    var paE=['Для английского трека вступительного теста нет, свободный доступ. Полностью ли программа на английском, на сайте прямо не сказано.',true];
+    var paD=['2026/27: заявка на портале вуза 15 апр – 20 июл 2026, Universitaly до 9 авг 2026 (в другом месте сайта 23 авг), зачисление продлили до 31 янв 2027. Даты на 2027/28 пока не опубликованы.',true];
+    var paS=['ERSU Palermo: ISEE до €23 000, ISPE до €52 500. Заявка в 2026 была 5 июн – 22 июл. Сумму не нашёл.',true];
+    var paT=['Для non-EU фиксированно по списку стран: €211, €267 или €378 в год, включая региональный налог €156. Либо по ISEE Parificato (2026/27).',false];
 
     /* Politecnico di Milano */
     var pmU='https://www.polimi.it/en',pmL='https://www.polimi.it/en/education/laurea-programmes';
@@ -416,7 +424,12 @@ tr:last-child td{border-bottom:0}
            ['TOLC-E (CISIA) и отбор Ca\' Foscari.',false],
            ['2026/27: регистрация на отбор 4 июн – 29 июл 2026, TOLC-E сдать до 29 июл. Для визы: Universitaly до 30 сен 2026. Даты на 2027/28 пока не опубликованы.',true],
            vfS,
-           ['Общая ставка для non-EU не действует, платится взнос самой программы. Сумму не нашёл.',true]])
+           ['Общая ставка для non-EU не действует, платится взнос самой программы. Сумму не нашёл.',true]]),
+
+        /* University of Palermo (UniPa), English track */
+        R('unipa-egm',3,'University of Palermo','Economics and Global Markets (направление Economics and Finance)',L('https://www.unipa.it/mobilita/en/new-students/international-master-degrees/bachelor-degree-in-economics-and-global-markets/',paU,paM),[paI,paE,paD,paS,paT]),
+        R('unipa-eicsd',3,'University of Palermo','Economics and International Cooperation for Sustainable Development',L('https://www.unipa.it/mobilita/en/new-students/international-master-degrees/',paU,paM),[paI,paE,paD,paS,paT]),
+        R('unipa-iie',3,'University of Palermo','Industrial and Information Engineering',L('https://www.unipa.it/mobilita/en/new-students/international-master-degrees/bachelor-degree-in-industrial-and-information-engineering/',paU,paM),[paI,paE,paD,paS,paT])
       ],
       events:[
         {id:'e1',date:'2026-07-20',title:'Universitaly: заявка на визу non-EU (2026/27)',row:'pavia'},
@@ -491,19 +504,24 @@ tr:last-child td{border-bottom:0}
       var top=b.rows.filter(function(r){return r.id==='siena'});
       b.rows=top.concat(b.rows.filter(function(r){return r.id!=='siena'}));
     }
+    /* move rows with these ids right after the first anchor id that exists (or to the end) */
+    var moveAfter=function(ids,anchors){
+      var moving=b.rows.filter(function(r){return ids.indexOf(r.id)>=0});
+      if(!moving.length)return;
+      b.rows=b.rows.filter(function(r){return ids.indexOf(r.id)<0});
+      var at=-1;anchors.forEach(function(a){if(at<0)b.rows.forEach(function(r,k){if(r.id===a)at=k})});
+      if(at<0)b.rows=b.rows.concat(moving);else Array.prototype.splice.apply(b.rows,[at+1,0].concat(moving));
+    };
     if((b.mig||0)<10){
       /* place the new Ca' Foscari rows by exams: no-test programme after the IELTS-only group, TOLC-E ones after the test group */
-      var moveAfter=function(ids,anchors){
-        var moving=b.rows.filter(function(r){return ids.indexOf(r.id)>=0});
-        if(!moving.length)return;
-        b.rows=b.rows.filter(function(r){return ids.indexOf(r.id)<0});
-        var at=-1;anchors.forEach(function(a){if(at<0)b.rows.forEach(function(r,k){if(r.id===a)at=k})});
-        if(at<0)b.rows=b.rows.concat(moving);else Array.prototype.splice.apply(b.rows,[at+1,0].concat(moving));
-      };
       moveAfter(['unive-ims'],['univpm-escp','unime-law','pavia']);
       moveAfter(['unive-bam','unive-eb','unive-dm'],['unipi-mbe','unibg-ba','unibs-be']);
     }
-    b.mig=10; /* 9: QS 2027 column (filled below for rows without 'qs'); bumping it makes the page save the board once */
+    if((b.mig||0)<11){
+      /* new University of Palermo rows: no entrance test, so into the IELTS-only group */
+      moveAfter(['unipa-egm','unipa-eicsd','unipa-iie'],['unive-ims','univpm-escp','unime-law']);
+    }
+    b.mig=11; /* 9: QS 2027 column (filled below for rows without 'qs'); bumping it makes the page save the board once */
     b.rows.forEach(function(r){if(!Array.isArray(r.links))r.links=linkSeed(r.id);if(!r.country)r.country='it';if(!r.qs||typeof r.qs!=='object')r.qs=qsFor(r.uni)});
     return b;
   }
