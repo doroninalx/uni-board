@@ -1,6 +1,7 @@
 // Shared board storage for uni-board.
 // GET  /api/board          -> { data, updatedAt }   (anyone can read)
-// PUT  /api/board          -> saves { rows, events, seen, mig }, needs header x-edit-password = EDIT_PASSWORD
+// PUT  /api/board          -> saves { rows, events, seen, mig }, needs EDIT_PASSWORD: the site's Basic auth login
+//                              (sent by the browser automatically) or header x-edit-password
 // POST /api/board?check=1  -> { ok: true } if the password is right (used by the login form)
 // Storage: Upstash Redis REST API. Vercel's Upstash integration sets KV_REST_API_URL / KV_REST_API_TOKEN
 // (older setups use UPSTASH_REDIS_REST_URL / UPSTASH_REDIS_REST_TOKEN).
@@ -53,6 +54,14 @@ function passwordOk(given) {
   return crypto.timingSafeEqual(a, b);
 }
 
+function basicPassword(header) {
+  if (typeof header !== 'string' || !header.startsWith('Basic ')) return '';
+  try {
+    const decoded = Buffer.from(header.slice(6), 'base64').toString('utf8');
+    return decoded.slice(decoded.indexOf(':') + 1);
+  } catch (e) { return ''; }
+}
+
 function validBoard(b) {
   return b && typeof b === 'object' && Array.isArray(b.rows) && Array.isArray(b.events) &&
     b.rows.every(r => r && typeof r === 'object' && typeof r.id === 'string') &&
@@ -87,7 +96,8 @@ export default async function handler(req, res) {
 
     if (req.method === 'POST' || req.method === 'PUT') {
       if (!password) return send(res, 503, { error: 'password-not-configured' });
-      if (!passwordOk(req.headers['x-edit-password'])) return send(res, 401, { error: 'bad-password' });
+      if (!passwordOk(req.headers['x-edit-password']) && !passwordOk(basicPassword(req.headers.authorization)))
+        return send(res, 401, { error: 'bad-password' });
       if (req.method === 'POST') return send(res, 200, { ok: true });
 
       let body;

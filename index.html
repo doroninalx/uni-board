@@ -98,16 +98,13 @@ button{cursor:pointer}
     linear-gradient(177.6deg, rgb(226,216,250) 0%, rgb(221,208,248) 24%, rgb(232,208,243) 60%, rgb(245,214,234) 100%);
 }
 .head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 16px}
-.head,.auth{flex-shrink:0}
+.head{flex-shrink:0}
 .head-l{display:flex;align-items:center;gap:10px;flex-wrap:wrap;min-width:0}
 .head h1{margin:0;font-weight:600;font-size:22px;color:var(--ink);letter-spacing:-.01em}
 .pill{background:#070806;color:#fff;border-radius:10px;padding:4px 10px;font-weight:500;font-size:11px}
 .btn-dark{background:var(--btn);color:#fff;border:0;border-radius:11px;padding:10px 18px;font-weight:500;font-size:12px}
 .btn-dark:hover{background:#26282c}
 .head-r{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-.auth{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-.auth input{border:1px solid #d9d9e2;border-radius:11px;padding:9px 12px;font-size:12px;background:#fff;color:var(--sheet-text);width:220px;max-width:100%}
-.auth-msg{margin:0;font-size:11px;color:#b3261e}
 .lead{margin:0;font-size:12px;color:#354650;max-width:56ch}
 
 .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px}
@@ -212,16 +209,9 @@ tr:last-child td{border-bottom:0}
         <span class="pill" id="countPill"></span>
       </div>
       <div class="head-r">
-        <span class="pill" id="syncPill" role="status"></span>
-        <button class="btn-dark" id="authBtn" hidden>Войти</button>
         <button class="btn-dark" id="addRow">Добавить вуз</button>
       </div>
     </div>
-    <form class="auth" id="authForm" hidden>
-      <input type="password" id="authPass" placeholder="Пароль для правок" aria-label="Пароль для правок" autocomplete="current-password">
-      <button class="btn-dark" type="submit">Войти</button>
-      <p class="auth-msg" id="authMsg" role="status"></p>
-    </form>
 
     <div class="sheet">
       <div class="scroll">
@@ -475,90 +465,50 @@ tr:last-child td{border-bottom:0}
   S.view={y:t0.getFullYear(),m:t0.getMonth()};
   S.sel=TODAY;
 
-  /* shared storage: /api/board on Vercel (see api/board.js). Without it the board works from localStorage only. */
-  var PASS_KEY='uni-board-pass',DIRTY_KEY='uni-board-dirty';
+  /* shared storage: /api/board on Vercel (see api/board.js). The whole site is behind the browser password prompt
+     (middleware.js), and the browser sends that login with every request, so saving needs no separate sign-in.
+     Without the API (e.g. python3 -m http.server) the board works from localStorage only. */
+  var DIRTY_KEY='uni-board-dirty';
   /* absolute URL: a page opened as https://user:pass@host/ cannot fetch relative URLs */
   var API=location.origin+'/api/board';
-  var SY={online:false,pass:'',timer:null,busy:false,again:false,empty:false};
-  try{SY.pass=localStorage.getItem(PASS_KEY)||''}catch(e){}
+  var SY={online:false,timer:null,busy:false,again:false};
+  try{localStorage.removeItem('uni-board-pass')}catch(e){} /* password from the old sign-in button */
   function boardData(){return {rows:S.rows,events:S.events,seen:S.seen,mig:S.mig}}
   function saveLocal(){try{localStorage.setItem(KEY,JSON.stringify(boardData()))}catch(e){}}
   function setDirty(v){try{if(v)localStorage.setItem(DIRTY_KEY,'1');else localStorage.removeItem(DIRTY_KEY)}catch(e){}}
   function isDirty(){try{return localStorage.getItem(DIRTY_KEY)==='1'}catch(e){return false}}
-  function setSync(t){$('syncPill').textContent=t;$('syncPill').hidden=!t}
-  function updateAuthUi(msg){
-    var b=$('authBtn');
-    b.hidden=!SY.online;
-    b.textContent=SY.pass?'Выйти':'Войти';
-    if(msg!==undefined)setSync(msg);
-    else if(!SY.online)setSync('');
-    else setSync(SY.pass?'Сохранено':'Только просмотр');
-  }
   function save(){
     saveLocal();
     if(!SY.online)return;
-    if(!SY.pass){setDirty(true);setSync('Правки только в этом браузере, войдите');return}
     setDirty(true);
     clearTimeout(SY.timer);
     SY.timer=setTimeout(push,800);
-    setSync('Сохраняю…');
   }
   function push(){
     if(SY.busy){SY.again=true;return}
     SY.busy=true;
     function done(){SY.busy=false;if(SY.again){SY.again=false;push()}}
-    fetch(API,{method:'PUT',headers:{'Content-Type':'application/json','x-edit-password':SY.pass},body:JSON.stringify(boardData())})
-      .then(function(r){
-        if(r.status===401){logout();updateAuthUi('Неверный пароль, войдите снова');return}
-        if(!r.ok)throw new Error(r.status);
-        setDirty(false);
-        if(!SY.again)setSync('Сохранено');
-      })
-      .catch(function(){setSync('Не сохранено, повторю');clearTimeout(SY.timer);SY.timer=setTimeout(push,5000)})
+    fetch(API,{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(boardData())})
+      .then(function(r){if(!r.ok)throw new Error(r.status);setDirty(false)})
+      .catch(function(e){if(window.console)console.error('board save failed, retrying',e);clearTimeout(SY.timer);SY.timer=setTimeout(push,5000)})
       .then(done,done);
   }
-  function logout(){SY.pass='';try{localStorage.removeItem(PASS_KEY)}catch(e){}}
   function loadServer(){
     fetch(API,{cache:'no-store'})
       .then(function(r){if(!r.ok)throw new Error(r.status);return r.json()})
       .then(function(j){
-        SY.online=true;SY.empty=!j.data;
-        if(j.data&&Array.isArray(j.data.rows)&&Array.isArray(j.data.events)&&!(SY.pass&&isDirty())){
+        SY.online=true;
+        if(j.data&&Array.isArray(j.data.rows)&&Array.isArray(j.data.events)&&!isDirty()){
           var oldMig=j.data.mig||0;
           var b=normalize(j.data);
           S.rows=b.rows;S.events=b.events;S.seen=b.seen;S.mig=b.mig;
-          saveLocal();setDirty(false);
+          saveLocal();
           renderAll();
-          updateAuthUi();
-          if(SY.pass&&oldMig<b.mig)push();
-        }else if(SY.pass){
-          updateAuthUi();push();
-        }else updateAuthUi();
+          if(oldMig<b.mig)push();
+        }else push(); /* server empty, or this browser has unsent edits */
       })
-      .catch(function(e){if(window.console)console.error('board load failed',e);SY.online=false;updateAuthUi()});
+      .catch(function(e){if(window.console)console.error('board load failed',e);SY.online=false});
   }
-  $('authBtn').onclick=function(){
-    if(SY.pass){logout();$('authForm').hidden=true;updateAuthUi();return}
-    var f=$('authForm');f.hidden=!f.hidden;
-    if(!f.hidden){$('authMsg').textContent='';$('authPass').focus()}
-  };
-  $('authForm').addEventListener('submit',function(e){
-    e.preventDefault();
-    var pw=$('authPass').value;
-    if(!pw){$('authMsg').textContent='Введите пароль.';return}
-    $('authMsg').textContent='';
-    fetch(API+'?check=1',{method:'POST',headers:{'x-edit-password':pw}})
-      .then(function(r){
-        if(r.status===401){$('authMsg').textContent='Неверный пароль.';return}
-        if(r.status===503){$('authMsg').textContent='На сервере не подключено хранилище или пароль.';return}
-        if(!r.ok)throw new Error(r.status);
-        SY.pass=pw;try{localStorage.setItem(PASS_KEY,pw)}catch(err){}
-        $('authPass').value='';$('authForm').hidden=true;
-        updateAuthUi();
-        if(isDirty()||SY.empty)push();
-      })
-      .catch(function(){$('authMsg').textContent='Сервер недоступен, попробуйте позже.'});
-  });
   function rowById(id){for(var i=0;i<S.rows.length;i++){if(S.rows[i].id===id)return S.rows[i]}return null}
   function colorOf(id){var r=rowById(id);return r?PAL[r.pal%PAL.length].dot:'#d6d6dc'}
   function visibleEvents(){return S.events.filter(function(e){if(S.filter==='all')return true;var r=rowById(e.row);return !!r&&r.country===S.filter})}
@@ -806,7 +756,6 @@ tr:last-child td{border-bottom:0}
 
   $('evDate').value=S.sel;
   renderAll();
-  updateAuthUi();
   loadServer();
 })();
 </script>
