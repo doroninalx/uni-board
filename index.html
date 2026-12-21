@@ -371,9 +371,6 @@ tr:last-child td{border-bottom:0}
            ['Заявка через DreamApply (apply.unisi.it) и предзачисление на Universitaly. Даты на 2027/28 пока не опубликованы.',true],
            ['DSU Toscana: до €3 338 наличными, плюс 2 питания и бесплатное жильё для живущих не дома. Порог ISEE €27 000, ISPE €60 000. Приём заявок на 2026/27 закрылся 7 сен 2026.',true],
            ['Зависит от ISEE. Если ISEE не подходит, берут максимальный взнос. Точную сумму на 2026/27 не нашёл, на сайте Siena есть калькулятор.',true]]),
-        R('siena-bio',2,'University of Siena','Biotech Engineering for Health',L('https://apply.unisi.it/courses/course/145-b-biotech-engineering-health','https://www.unisi.it/','University+of+Siena'),
-          [['Балл IELTS не указан.',true],['CEnT-S (CISIA) обязателен, для non-EU ещё онлайн-собеседование. 80 мест.',false],['Заявка через apply.unisi.it, сбор €64,90. Набор 2026/27 закрыт, даты на 2027/28 не опубликованы.',true],dsuT,['Не нашёл.',true]])
-        ,
         R('unime-bm',3,'University of Messina','Business Management',L('https://management-impresa.cdl.unime.it/en',meU,'University+of+Messina'),[meI,meE,meD,meS,meT]),
         R('unime-ce',3,'University of Messina','Civil Engineering',L('https://ingegneria-civile.cdl.unime.it/en',meU,'University+of+Messina'),[meI,meE,meD,meS,meT]),
         R('unime-da',3,'University of Messina','Data Analysis',L('https://informatica.cdl.unime.it/en',meU,'University+of+Messina'),[meI,meE,meD,meS,meT]),
@@ -446,7 +443,12 @@ tr:last-child td{border-bottom:0}
       b.rows=b.rows.filter(function(r){return r.id!=='iulm-ccpr'});
       b.events=b.events.filter(function(e){return e.row!=='iulm-ccpr'&&e.id!=='e9'});
     }
-    b.mig=5;
+    if((b.mig||0)<6){
+      /* removed by the user: University of Siena, Biotech Engineering for Health */
+      b.rows=b.rows.filter(function(r){return r.id!=='siena-bio'});
+      b.events=b.events.filter(function(e){return e.row!=='siena-bio'});
+    }
+    b.mig=6;
     b.rows.forEach(function(r){if(!Array.isArray(r.links))r.links=linkSeed(r.id);if(!r.country)r.country='it'});
     return b;
   }
