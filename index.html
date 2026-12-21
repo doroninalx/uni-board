@@ -384,8 +384,6 @@ tr:last-child td{border-bottom:0}
         R('unime-pol',3,'University of Messina','Political Sciences and International Relations',L('https://scienze-politiche-e-delle-relazioni-internazionali.cdl.unime.it/en',meU,'University+of+Messina'),[meI,meE,meD,meS,meT]),
         R('unime-law',3,'University of Messina','Transnational and European Legal Studies',L('https://transnational-european-legal-studies.cdl.unime.it/en',meU,'University+of+Messina'),[meI,meE,meD,meS,meT]),
 
-        R('unicam-bb',0,'University of Camerino','Biosciences and Biotechnology',L('https://international.unicam.it/courses/undergraduate','https://international.unicam.it/','University+of+Camerino'),
-          [['IELTS принимается, минимальный балл не указан.',true],['Вступительного теста не нашёл. Предварительная оценка документов комиссией, возможны требования: средний балл выше 75%, профильные предметы.',true],['2027/28: предварительная оценка для non-EU до 31 мар 2027 через didattica.unicam.it, сбор €20. Затем Universitaly.',false],['ERDIS Marche: освобождение от платы, бесплатное жильё и питание, иногда деньги. Суммы и сроки на 2027/28 не нашёл.',true],['Для non-EU €556 в год, для бедных стран €456 (2026/27).',false]]),
 
         R('univpm-escp',1,'Università Politecnica delle Marche','Environmental Sciences and Civil Protection (Анкона)',L('https://disva.univpm.it/en/node/52','https://www.international.univpm.it/','Universita+Politecnica+delle+Marche+Ancona'),
           [['Балл IELTS не нашёл.',true],['Свободный доступ, отборочного теста нет. Открыт для non-EU с визой.',true],['Сроки в правилах приёма UNIVPM на 2027/28, не смотрел.',true],['ERDIS Marche. Суммы не нашёл.',true],['По сторонним данным около €156 в год, официально не подтверждено.',true]]),
@@ -402,7 +400,6 @@ tr:last-child td{border-bottom:0}
         {id:'e10',date:'2027-06-03',title:'Polimi: срок записи результата CEnT-S (уточнить)',row:'polimi-es'},
         {id:'e12',date:'2026-12-20',title:'Messina: конец первого окна non-EU (Early Bird)',row:'unime-bm'},
         {id:'e13',date:'2027-03-19',title:'Messina: конец второго окна non-EU',row:'unime-bm'},
-        {id:'e14',date:'2027-03-31',title:'Camerino: предварительная оценка non-EU',row:'unicam-bb'},
         {id:'e15',date:'2027-05-08',title:'Messina: конец третьего окна non-EU',row:'unime-bm'}
       ]
     };
@@ -442,7 +439,12 @@ tr:last-child td{border-bottom:0}
       b.rows=b.rows.map(function(r,i){return {r:r,k:(r.id in pos)?pos[r.id]:ORDER.length,i:i}})
         .sort(function(x,y){return x.k-y.k||x.i-y.i}).map(function(x){return x.r});
     }
-    b.mig=3;
+    if((b.mig||0)<4){
+      /* removed by the user: University of Camerino, Biosciences and Biotechnology (row and its deadline) */
+      b.rows=b.rows.filter(function(r){return r.id!=='unicam-bb'});
+      b.events=b.events.filter(function(e){return e.row!=='unicam-bb'&&e.id!=='e14'});
+    }
+    b.mig=4;
     b.rows.forEach(function(r){if(!Array.isArray(r.links))r.links=linkSeed(r.id);if(!r.country)r.country='it'});
     return b;
   }
