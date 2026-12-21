@@ -305,22 +305,6 @@ tr:last-child td{border-bottom:0}
     var boD=['2026/27: 1-й отбор 10 фев – 4 мая 2026, 2-й 5 мая – 3 июл 2026, доп. 3–11 сен 2026. Для non-EU только первый отбор. Даты на 2027/28 пока не опубликованы.',true];
     var boI=['Балл IELTS в правилах приёма не указан.',true];
 
-    /* Bocconi */
-    var bcU='https://www.unibocconi.it/en',bcL='https://www.unibocconi.it/en/applying-bocconi/bachelor-and-law-programs';
-    var bcI=['IELTS Academic от 6.5, не ниже 6.0 по каждой части.',false];
-    var bcE=['Обязателен тест: Bocconi online test, SAT или ACT. Отбор: 55% тест, 45% оценки за два последних года.',false];
-    var bcD=['2027/28: зимняя сессия 25 ноя 2026 – 26 янв 2027, последний тест 21 янв 2027, результаты в середине марта 2027. Ранняя сессия уже прошла.',false];
-    var bcS=['Региональный DSU на сайте не упоминается. Есть своя программа Bocconi4Access: скидки 20–100% по доходу семьи.',true];
-    var bcT=['€17 700 в год на 2027/28. Со скидкой 20–80%: от €14 160 до €3 540.',false];
-
-    /* LIUC */
-    var lcU='https://en.liuc.it/',lcL='https://en.liuc.it/courses-of-study/3-year-degree-bachelor/economics-and-management/';
-    var lcI=['IELTS от 6.0.',false];
-    var lcE=['Собственный онлайн-тест LIUC: 60 вопросов, 75 минут. Вместо него SAT от 1150 (математика от 500) или ACT от 23.',false];
-    var lcD=['Тест 29 янв 2027, регистрация и оплата €100 до 21 янв 2027. Предрегистрация на 2027/28 до 15 июн 2027, взнос €1 000.',false];
-    var lcS=['Частный вуз. Стипендии Ломбардии на сайте не нашёл.',true];
-    var lcT=['2026/27: €9 706 в год, включая региональный налог. Стоимость на 2027/28 ещё не утверждена.',true];
-
     /* Messina */
     var meU='https://international.unime.it/';
     var meI=['IELTS от 5.5, сертификат не старше 2 лет.',false];
@@ -385,27 +369,10 @@ tr:last-child td{border-bottom:0}
         R('insubria',2,'University of Insubria','Бакалавриата на английском не нашёл',L('','https://www.uninsubria.it/','University+of+Insubria+Varese'),
           [['—',true],['—',true],['—',true],['—',true],['Полностью на английском только магистратура. Linguistic and Cultural Mediation преподаётся на итальянском и английском.',true]]),
 
-        R('liuc-be',3,'LIUC – Università Cattaneo','Business Economics',L(lcL,lcU,'LIUC+Castellanza'),
-          [lcI,lcE,lcD,lcS,lcT]),
-        R('liuc-bam',3,'LIUC – Università Cattaneo','Business Analytics for Management',L(lcL,lcU,'LIUC+Castellanza'),
-          [lcI,[lcE[0]+' 30 мест.',false],lcD,lcS,lcT]),
-
-        R('bocconi-mgmt',0,'Bocconi','Management',L(bcL,bcU,'Bocconi+University'),[bcI,bcE,bcD,bcS,bcT]),
-        R('bocconi-arts',0,'Bocconi','Management for the Arts and Cultures',L(bcL,bcU,'Bocconi+University'),[bcI,bcE,bcD,bcS,bcT]),
-        R('bocconi-fin',0,'Bocconi','Finance',L(bcL,bcU,'Bocconi+University'),[bcI,bcE,bcD,bcS,bcT]),
-        R('bocconi-econ',0,'Bocconi','Economics',L(bcL,bcU,'Bocconi+University'),[bcI,bcE,bcD,bcS,bcT]),
-        R('bocconi-mcs',0,'Bocconi','Management and Computer Science',L(bcL,bcU,'Bocconi+University'),[bcI,bcE,bcD,bcS,bcT]),
-        R('bocconi-ai',0,'Bocconi','Mathematical and Computing Sciences for AI',L(bcL,bcU,'Bocconi+University'),[bcI,bcE,bcD,bcS,bcT]),
-        R('bocconi-ipg',0,'Bocconi','International Politics and Government',L(bcL,bcU,'Bocconi+University'),[bcI,bcE,bcD,bcS,bcT]),
-        R('bocconi-wbb',0,'Bocconi','World Bachelor in Business',L(bcL,bcU,'Bocconi+University'),[bcI,bcE,['Партнёрская программа, свои сроки. '+bcD[0],true],bcS,bcT]),
-
         R('iulm-ccpr',1,'IULM','Corporate Communication and Public Relations',L('https://apply.iulm.it/en_GB/courses/course/32-ba-corporate-communication-and-public-relations','https://www.iulm.it/en','IULM+Milano'),
           [['IELTS от 6.0, сертификат выдан после 1 янв 2025.',false],['Есть вступительный тест IULM, отбор по тесту и школьным оценкам. Формат теста не нашёл.',true],['2027/28: заявка через apply.iulm.it до 22 апр 2027, начало учёбы 20 сен 2027.',false],['Частный вуз. Стипендии Ломбардии есть на сайте, условия не смотрел.',true],['€9 306 в год для иностранцев (2026/27), сбор за заявку €60.',false]]),
         R('iulm-fashion',1,'IULM','Fashion and Creative Industries',L('https://www.iulm.it/en/offerta-formativa/corsi-di-lauree-triennali','https://www.iulm.it/en','IULM+Milano'),
           [['Вероятно IELTS от 6.0, как у других программ IULM.',true],['Не нашёл.',true],['Не нашёл.',true],['Не нашёл.',true],['Есть ли трек на английском, не подтверждено.',true]]),
-
-        R('unisr',2,'Vita-Salute San Raffaele','Бакалавриата на английском нет',L('https://www.unisr.it/en/offerta-formativa/corsi-laurea-triennale','https://www.unisr.it/en','Universita+Vita-Salute+San+Raffaele'),
-          [['—',true],['—',true],['—',true],['—',true],['Philosophy и Psychology преподаются только на итальянском. На английском только магистратура.',true]]),
 
         R('pavia',3,'University of Pavia','Social Sciences for Global Challenges',L('https://socialsciences.cdl.unipv.it/','https://en.unipv.it/','University+of+Pavia'),
           [['Балл IELTS не нашёл.',true],
@@ -456,14 +423,9 @@ tr:last-child td{border-bottom:0}
         {id:'e1',date:'2026-07-20',title:'Universitaly: заявка на визу non-EU (2026/27)',row:'pavia'},
         {id:'e2',date:'2026-09-07',title:'DSU Toscana: заявка на стипендию (2026/27)',row:'siena'},
         {id:'e3',date:'2027-10-01',title:'Зачисление: последний срок по сайту программы',row:'pavia'},
-        {id:'e4',date:'2027-01-21',title:'Bocconi: последний день теста, зимняя сессия',row:'bocconi-mgmt'},
-        {id:'e5',date:'2027-01-21',title:'LIUC: регистрация и оплата теста',row:'liuc-be'},
-        {id:'e6',date:'2027-01-26',title:'Bocconi: последний день заявки, зимняя сессия',row:'bocconi-mgmt'},
-        {id:'e7',date:'2027-01-29',title:'LIUC: вступительный тест',row:'liuc-be'},
         {id:'e8',date:'2027-04-01',title:'European Studies: заявка через KU Leuven',row:'unibo-es'},
         {id:'e9',date:'2027-04-22',title:'IULM: заявка на Corporate Communication',row:'iulm-ccpr'},
         {id:'e10',date:'2027-06-03',title:'Polimi: срок записи результата CEnT-S (уточнить)',row:'polimi-es'},
-        {id:'e11',date:'2027-06-15',title:'LIUC: конец предрегистрации на 2027/28',row:'liuc-be'},
         {id:'e12',date:'2026-12-20',title:'Messina: конец первого окна non-EU (Early Bird)',row:'unime-bm'},
         {id:'e13',date:'2027-03-19',title:'Messina: конец второго окна non-EU',row:'unime-bm'},
         {id:'e14',date:'2027-03-31',title:'Camerino: предварительная оценка non-EU',row:'unicam-bb'},
@@ -486,7 +448,15 @@ tr:last-child td{border-bottom:0}
     if((b.mig||0)<1){
       b.rows.forEach(function(r){var sr=null;SEED.rows.forEach(function(x){if(x.id===r.id)sr=x});if(sr)r.ielts=clone(sr.ielts)});
     }
-    b.mig=1;
+    if((b.mig||0)<2){
+      /* removed by the user: Bocconi, LIUC, Vita-Salute San Raffaele (rows and their deadlines) */
+      var gone={};
+      b.rows=b.rows.filter(function(r){
+        var x=/^(bocconi-|liuc-)|^unisr$/.test(r.id)||/bocconi|liuc|san raffaele/i.test(r.uni||'');
+        if(x)gone[r.id]=1;return !x});
+      b.events=b.events.filter(function(e){return !gone[e.row]&&!/^(Bocconi|LIUC)\b/.test(e.title||'')});
+    }
+    b.mig=2;
     b.rows.forEach(function(r){if(!Array.isArray(r.links))r.links=linkSeed(r.id);if(!r.country)r.country='it'});
     return b;
   }
@@ -560,16 +530,18 @@ tr:last-child td{border-bottom:0}
       .then(function(j){
         SY.online=true;SY.empty=!j.data;
         if(j.data&&Array.isArray(j.data.rows)&&Array.isArray(j.data.events)&&!(SY.pass&&isDirty())){
+          var oldMig=j.data.mig||0;
           var b=normalize(j.data);
           S.rows=b.rows;S.events=b.events;S.seen=b.seen;S.mig=b.mig;
           saveLocal();setDirty(false);
           renderAll();
           updateAuthUi();
+          if(SY.pass&&oldMig<b.mig)push();
         }else if(SY.pass){
           updateAuthUi();push();
         }else updateAuthUi();
       })
-      .catch(function(){SY.online=false;updateAuthUi()});
+      .catch(function(e){if(window.console)console.error('board load failed',e);SY.online=false;updateAuthUi()});
   }
   $('authBtn').onclick=function(){
     if(SY.pass){logout();$('authForm').hidden=true;updateAuthUi();return}
