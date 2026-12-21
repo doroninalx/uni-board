@@ -216,16 +216,16 @@ tr:last-child td{border-bottom:0}
     <div class="sheet">
       <div class="scroll">
         <table>
-          <colgroup><col style="width:220px"><col style="width:230px"><col style="width:210px"><col style="width:210px"><col style="width:230px"><col style="width:230px"><col style="width:210px"><col style="width:130px"><col style="width:140px"><col style="width:220px"></colgroup>
+          <colgroup><col style="width:220px"><col style="width:130px"><col style="width:230px"><col style="width:210px"><col style="width:210px"><col style="width:230px"><col style="width:230px"><col style="width:210px"><col style="width:140px"><col style="width:220px"></colgroup>
           <thead><tr>
             <th scope="col">Университет</th>
+            <th scope="col">Приоритет</th>
             <th scope="col">Ссылки</th>
             <th scope="col">Требования IELTS</th>
             <th scope="col">Вступительные экзамены (SAT, CEnT-S и другие)</th>
             <th scope="col">Дедлайны для non-EU с визой</th>
             <th scope="col">Региональные стипендии DSU</th>
             <th scope="col">Стоимость обучения на 2026/27</th>
-            <th scope="col">Приоритет</th>
             <th scope="col">Рейтинг QS 2027</th>
             <th scope="col">Комментарий</th>
           </tr></thead>
@@ -258,6 +258,8 @@ tr:last-child td{border-bottom:0}
     'University of Messina':'761–770','Ca\' Foscari University of Venice':'600','University of Palermo':'801–850','University of Padova':'204','University of Bergamo':'Нет в рейтинге','University of Insubria':'Нет в рейтинге'};
   function qsFor(uni){var v=QS[(uni||'').trim()];return v?{t:v,c:false}:{t:'',c:true}}
   var PRIO={'':'Не задан',high:'Высокий',mid:'Средний',low:'Низкий'};
+  var PRANK={high:0,mid:1,low:2}; /* display order of priorities; not set goes last */
+  function prank(r){return PRANK.hasOwnProperty(r.prio)?PRANK[r.prio]:3}
 
   function pad(n){return (n<10?'0':'')+n}
   function iso(d){return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())}
@@ -712,6 +714,8 @@ tr:last-child td{border-bottom:0}
 
   function renderTable(){
     var rows=S.rows.filter(function(r){return S.filter==='all'||r.country===S.filter});
+    /* shown by priority: high, mid, low, not set; inside a priority the saved order (exam groups) stays */
+    rows=rows.map(function(r,i){return {r:r,i:i}}).sort(function(a,b){return prank(a.r)-prank(b.r)||a.i-b.i}).map(function(x){return x.r});
     if(!rows.length){$('tbody').innerHTML='<tr class="none"><td colspan="10">Нет вузов в этой стране.</td></tr>';return}
     $('tbody').innerHTML=rows.map(function(r){
       var p=PAL[r.pal%PAL.length];
@@ -722,11 +726,11 @@ tr:last-child td{border-bottom:0}
           '<span class="p cell" contenteditable="true" spellcheck="false" data-f="prog" data-ph="Программа" style="color:'+p.sub+'">'+esc(r.prog)+'</span>'+
           '<select class="ctry" aria-label="Страна"><option value="it"'+(r.country==='it'?' selected':'')+'>🇮🇹 Италия</option><option value="de"'+(r.country==='de'?' selected':'')+'>🇩🇪 Германия</option></select>'+
         '</div></td>'+
-        linksCell(r,p)+
-        FIELDS.map(function(f){return cellHtml(r,f)}).join('')+
         '<td><select class="prio" data-p="'+r.prio+'" aria-label="Приоритет">'+
           Object.keys(PRIO).map(function(k){return '<option value="'+k+'"'+(k===r.prio?' selected':'')+'>'+PRIO[k]+'</option>'}).join('')+
         '</select></td>'+
+        linksCell(r,p)+
+        FIELDS.map(function(f){return cellHtml(r,f)}).join('')+
         cellHtml(r,'qs')+
         '<td><div class="cell" contenteditable="true" spellcheck="false" data-f="comment" data-ph="Ваш комментарий">'+esc(r.comment)+'</div></td>'+
       '</tr>';
@@ -802,6 +806,10 @@ tr:last-child td{border-bottom:0}
     var r=rowOf(s);if(!r)return;
     r.prio=s.value;s.setAttribute('data-p',r.prio);
     save();
+    /* re-sort right away and keep the changed row in view */
+    renderTable();
+    var tr=$('tbody').querySelector('tr[data-id="'+r.id+'"]');
+    if(tr)tr.scrollIntoView({block:'nearest'});
   });
   $('tbody').addEventListener('click',function(e){
     var k=e.target.closest('[data-chk]');
