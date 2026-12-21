@@ -145,6 +145,7 @@ tr:last-child td{border-bottom:0}
 .tagw{display:inline-flex;align-items:center;border-radius:10px;font-weight:500;font-size:12px;background:#f3f3f6;color:#55555e}
 .tag{color:inherit;text-decoration:none;padding:5px 2px 5px 10px;border-radius:10px 0 0 10px}
 .tag:hover{text-decoration:underline}
+.tag-i{margin-right:5px}
 .tag-x{background:none;border:0;color:inherit;opacity:.4;font-size:13px;line-height:1;padding:5px 8px 5px 4px;border-radius:0 10px 10px 0}
 .tag-x:hover{opacity:1}
 .tag-add{border:1px dashed #c9c9d3;background:none;border-radius:10px;width:28px;height:27px;color:var(--sheet-muted);font-size:15px;line-height:1;padding:0}
@@ -278,7 +279,7 @@ tr:last-child td{border-bottom:0}
 
     /* Politecnico di Milano */
     var pmU='https://www.polimi.it/en',pmL='https://www.polimi.it/en/education/laurea-programmes';
-    var pmI=['IELTS от 5.0. Также Cambridge B2 First (C), TOEIC, Trinity ISE II. Без сертификата, если школа окончена на английском.',true];
+    var pmI=['IELTS от 5.0.',true];
     var pmE=['TOL (тест Polimi) или CEnT-S от CISIA, минимум 30/100. SAT в правилах не упоминается.',true];
     var pmD=['Даты для non-EU на 2027/28 не нашёл. Ближайший срок записи результата CEnT-S в Polimi: 3 июн 2027.',true];
     var pmS=['DSU Politecnico di Milano (Ломбардия). Суммы и сроки на 2027/28 не нашёл.',true];
@@ -289,11 +290,11 @@ tr:last-child td{border-bottom:0}
     var boS=['ER.GO (Эмилия-Романья). Срок заявки на стипендию 2027/28 не нашёл. Для льгот по оплате в 2026/27 ISEE подавали до 30 окт 2026.',true];
     var boT=['От €157,04 до максимума программы, зависит от дохода. Максимум для программы не нашёл.',true];
     var boD=['2026/27: 1-й отбор 10 фев – 4 мая 2026, 2-й 5 мая – 3 июл 2026, доп. 3–11 сен 2026. Для non-EU только первый отбор. Даты на 2027/28 пока не опубликованы.',true];
-    var boI=['Сертификат в правилах приёма не указан, балл IELTS не нашёл.',true];
+    var boI=['Балл IELTS в правилах приёма не указан.',true];
 
     /* Bocconi */
     var bcU='https://www.unibocconi.it/en',bcL='https://www.unibocconi.it/en/applying-bocconi/bachelor-and-law-programs';
-    var bcI=['IELTS Academic 6.5, не ниже 6.0 по каждой части. Также TOEFL iBT 88, CAE/FCE 173, Duolingo 110. Нужен к зачислению, не к подаче.',false];
+    var bcI=['IELTS Academic от 6.5, не ниже 6.0 по каждой части.',false];
     var bcE=['Обязателен тест: Bocconi online test, SAT или ACT. Отбор: 55% тест, 45% оценки за два последних года.',false];
     var bcD=['2027/28: зимняя сессия 25 ноя 2026 – 26 янв 2027, последний тест 21 янв 2027, результаты в середине марта 2027. Ранняя сессия уже прошла.',false];
     var bcS=['Региональный DSU на сайте не упоминается. Есть своя программа Bocconi4Access: скидки 20–100% по доходу семьи.',true];
@@ -301,7 +302,7 @@ tr:last-child td{border-bottom:0}
 
     /* LIUC */
     var lcU='https://en.liuc.it/',lcL='https://en.liuc.it/courses-of-study/3-year-degree-bachelor/economics-and-management/';
-    var lcI=['IELTS 6.0 (B2) или TOEFL iBT 85, FCE, CAE, CPE. Либо полный учебный год на английском.',false];
+    var lcI=['IELTS от 6.0.',false];
     var lcE=['Собственный онлайн-тест LIUC: 60 вопросов, 75 минут. Вместо него SAT от 1150 (математика от 500) или ACT от 23.',false];
     var lcD=['Тест 29 янв 2027, регистрация и оплата €100 до 21 янв 2027. Предрегистрация на 2027/28 до 15 июн 2027, взнос €1 000.',false];
     var lcS=['Частный вуз. Стипендии Ломбардии на сайте не нашёл.',true];
@@ -309,7 +310,7 @@ tr:last-child td{border-bottom:0}
 
     /* Messina */
     var meU='https://international.unime.it/';
-    var meI=['IELTS от 5.5 (не старше 2 лет), TOEFL iBT от 72, Cambridge B2 First, PTE Academic от 59.',false];
+    var meI=['IELTS от 5.5, сертификат не старше 2 лет.',false];
     var meE=['Вступительного теста для этих программ не нашёл, тест упоминается только для медицины (IMAT). Предварительная оценка документов.',true];
     var meD=['2027/28 для non-EU: 1 – 20 дек 2026 (для тех, у кого уже есть все документы и DoV/CIMEA), 2 фев – 19 мар 2027, 8 апр – 8 мая 2027. Через портал unime.gomovein.com, сбор €40.',false];
     var meS=['ERSU Messina, по доходу семьи. Суммы и сроки на 2027/28 не нашёл.',true];
@@ -344,29 +345,29 @@ tr:last-child td{border-bottom:0}
         R('unibo-clame',1,'University of Bologna','Management and Economics (Форли)',L('https://corsi.unibo.it/1cycle/Management',boU,'University+of+Bologna+Forli'),
           [boI,['SAT, сданный не раньше 1 фев 2024. Математика ниже 500 даёт дополнительное задание (OFA). 75 мест, из них 20 для non-EU.',false],boD,boS,boT]),
         R('unibo-is',1,'University of Bologna','International Studies (Форли)',L('https://corsi.unibo.it/1cycle/InternationalStudies',boU,'University+of+Bologna+Forli'),
-          [['B2 или выше, сертификат не старше 1 фев 2023. Либо школа на английском. Балл IELTS не указан.',false],['TOLC-E (на итальянском) от 8/36 плюс B2, или SAT: Reading & Writing от 500. 180 мест, 20 для non-EU.',false],['2026/27: TOLC-E 3 фев – 29 апр 2026, SAT 30 апр – 3 июл 2026. Даты на 2027/28 не опубликованы.',true],boS,boT]),
+          [['Балл IELTS не указан, сертификат не старше 1 фев 2023.',true],['TOLC-E (на итальянском) от 8/36 плюс B2, или SAT: Reading & Writing от 500. 180 мест, 20 для non-EU.',false],['2026/27: TOLC-E 3 фев – 29 апр 2026, SAT 30 апр – 3 июл 2026. Даты на 2027/28 не опубликованы.',true],boS,boT]),
         R('unibo-es',1,'University of Bologna','European Studies (с KU Leuven)',L('https://corsi.unibo.it/1cycle/EuropeanStudies',boU,'University+of+Bologna'),
-          [['IELTS Academic 6.5, не ниже 5.5 по каждой части. Или TOEFL iBT 90, CAE/CPE 176.',false],['Без вступительного экзамена, свободный доступ. Нужны эссе до 750 слов и видео.',false],['2027/28: подача через KU Leuven, открывается в декабре 2026, последний день 1 апр 2027.',false],boS,boT]),
+          [['IELTS Academic от 6.5, не ниже 5.5 по каждой части.',false],['Без вступительного экзамена, свободный доступ. Нужны эссе до 750 слов и видео.',false],['2027/28: подача через KU Leuven, открывается в декабре 2026, последний день 1 апр 2027.',false],boS,boT]),
         R('unibo-bce',1,'University of Bologna','Building Construction Engineering (Равенна)',L('https://corsi.unibo.it/1cycle/Building',boU,'University+of+Bologna+Ravenna'),
-          [['Нужен сертификат английского, уровень не указан.',true],['CEnT-S (CISIA), TOLC-I больше не принимают. 250 мест, в первом отборе 150 для non-EU.',false],['Даты на странице не нашёл. Нужны правила приёма 2027/28.',true],boS,boT]),
+          [['Балл IELTS не указан.',true],['CEnT-S (CISIA), TOLC-I больше не принимают. 250 мест, в первом отборе 150 для non-EU.',false],['Даты на странице не нашёл. Нужны правила приёма 2027/28.',true],boS,boT]),
 
         R('unimi-anc',2,'University of Milan','Ancient Civilizations for the Contemporary World (с Ca’ Foscari)',L('https://www.unimi.it/en/international/coming-abroad/enrol-programme/programmes-english','https://www.unimi.it/en','University+of+Milan'),
-          [['Уровень английского не нашёл.',true],['English test HUMANITIES от CISIA, 30 вопросов.',true],['В наборе на 2026 год документы иностранцев принимали до 28 ноя 2025. Даты на 2027/28 не нашёл.',true],['DSU Università di Milano (Ломбардия). Суммы не нашёл.',true],['Не нашёл.',true]]),
+          [['Балл IELTS не нашёл.',true],['English test HUMANITIES от CISIA, 30 вопросов.',true],['В наборе на 2026 год документы иностранцев принимали до 28 ноя 2025. Даты на 2027/28 не нашёл.',true],['DSU Università di Milano (Ломбардия). Суммы не нашёл.',true],['Не нашёл.',true]]),
         R('unimi-econ',2,'University of Milan','Economics: Behaviour, Data and Policy',L('https://www.unimi.it/en/international/coming-abroad/enrol-programme/programmes-english','https://www.unimi.it/en','University+of+Milan'),
-          [['Не нашёл.',true],['Набор ограничен, есть вступительный тест. Какой именно, не нашёл.',true],['Не нашёл. Вуз публикует правила приёма с марта по июль.',true],['DSU Università di Milano (Ломбардия). Суммы не нашёл.',true],['Не нашёл.',true]]),
+          [['Балл IELTS не нашёл.',true],['Набор ограничен, есть вступительный тест. Какой именно, не нашёл.',true],['Не нашёл. Вуз публикует правила приёма с марта по июль.',true],['DSU Università di Milano (Ломбардия). Суммы не нашёл.',true],['Не нашёл.',true]]),
         R('unimi-iple',2,'University of Milan','International Politics, Law and Economics (IPLE)',L('https://iple.unimi.it/','https://www.unimi.it/en','University+of+Milan'),
-          [['Не нашёл.',true],['Набор ограничен, есть вступительный тест. Какой именно, не нашёл.',true],['Не нашёл. Вуз публикует правила приёма с марта по июль.',true],['DSU Università di Milano (Ломбардия). Суммы не нашёл.',true],['Не нашёл.',true]]),
+          [['Балл IELTS не нашёл.',true],['Набор ограничен, есть вступительный тест. Какой именно, не нашёл.',true],['Не нашёл. Вуз публикует правила приёма с марта по июль.',true],['DSU Università di Milano (Ломбардия). Суммы не нашёл.',true],['Не нашёл.',true]]),
 
         R('unimib-phys',3,'University of Milano-Bicocca','Physical Sciences for Innovative Technologies',L('https://en.unimib.it/education/teaching/bachelors-and-masters-degrees/sciences-bachelor%E2%80%99s-degree-programmes','https://en.unimib.it/','University+of+Milano-Bicocca'),
-          [['Для non-EU с визой нужен B2. Балл IELTS не нашёл.',true],['Набор ограничен, есть вступительный тест. Какой именно, не нашёл.',true],['На 2027/28 не нашёл. В 2026/27 у других программ окно для non-EU было 18 фев – 31 мар 2026.',true],['DSU Bicocca (Ломбардия). Суммы не нашёл.',true],['Не нашёл.',true]]),
+          [['Балл IELTS не нашёл.',true],['Набор ограничен, есть вступительный тест. Какой именно, не нашёл.',true],['На 2027/28 не нашёл. В 2026/27 у других программ окно для non-EU было 18 фев – 31 мар 2026.',true],['DSU Bicocca (Ломбардия). Суммы не нашёл.',true],['Не нашёл.',true]]),
         R('unimib-env',3,'University of Milano-Bicocca','Economics and Science for Environmental Sustainability',L('https://en.unimib.it/education/teaching/bachelors-and-masters-degrees/economics-and-statistics-bachelors-degree-programmes','https://en.unimib.it/','University+of+Milano-Bicocca'),
-          [['Для non-EU с визой нужен B2. Балл IELTS не нашёл.',true],['Набор ограничен, есть вступительный тест. Какой именно, не нашёл. Название программы могло измениться.',true],['На 2027/28 не нашёл. В 2026/27 у других программ окно для non-EU было 18 фев – 31 мар 2026.',true],['DSU Bicocca (Ломбардия). Суммы не нашёл.',true],['Не нашёл.',true]]),
+          [['Балл IELTS не нашёл.',true],['Набор ограничен, есть вступительный тест. Какой именно, не нашёл. Название программы могло измениться.',true],['На 2027/28 не нашёл. В 2026/27 у других программ окно для non-EU было 18 фев – 31 мар 2026.',true],['DSU Bicocca (Ломбардия). Суммы не нашёл.',true],['Не нашёл.',true]]),
 
         R('unibs-be',0,'University of Brescia','Business and Economics',L('https://corsi.unibs.it/en/business-economics','https://www.unibs.it/en','University+of+Brescia'),
-          [['B2 по сертификату из списка вуза. Балл IELTS не нашёл. Итальянский не нужен.',true],['CEnT-S на английском, но не отборочный: если по математике меньше 11, дают дополнительное задание (OFA).',false],['Даты для non-EU на 2027/28 не нашёл.',true],['Стипендии на сайте вуза, суммы не нашёл.',true],['Суммы на странице программы нет.',true]]),
+          [['Балл IELTS не нашёл.',true],['CEnT-S на английском, но не отборочный: если по математике меньше 11, дают дополнительное задание (OFA).',false],['Даты для non-EU на 2027/28 не нашёл.',true],['Стипендии на сайте вуза, суммы не нашёл.',true],['Суммы на странице программы нет.',true]]),
 
         R('unibg-ba',1,'University of Bergamo','Business Administration, трек на английском',L('https://en.unibg.it/study/courses/undergraduate','https://en.unibg.it/','University+of+Bergamo'),
-          [['Общее правило вуза: B2. Балл IELTS не нашёл.',true],['Набор ограничен (805 мест на всю программу). Какой тест, не нашёл.',true],['Не нашёл. Non-EU подают через Universitaly.',true],['Не нашёл.',true],['Не нашёл.',true]]),
+          [['Балл IELTS не нашёл.',true],['Набор ограничен (805 мест на всю программу). Какой тест, не нашёл.',true],['Не нашёл. Non-EU подают через Universitaly.',true],['Не нашёл.',true],['Не нашёл.',true]]),
 
         R('insubria',2,'University of Insubria','Бакалавриата на английском не нашёл',L('','https://www.uninsubria.it/','University+of+Insubria+Varese'),
           [['—',true],['—',true],['—',true],['—',true],['Полностью на английском только магистратура. Linguistic and Cultural Mediation преподаётся на итальянском и английском.',true]]),
@@ -386,40 +387,40 @@ tr:last-child td{border-bottom:0}
         R('bocconi-wbb',0,'Bocconi','World Bachelor in Business',L(bcL,bcU,'Bocconi+University'),[bcI,bcE,['Партнёрская программа, свои сроки. '+bcD[0],true],bcS,bcT]),
 
         R('iulm-ccpr',1,'IULM','Corporate Communication and Public Relations',L('https://apply.iulm.it/en_GB/courses/course/32-ba-corporate-communication-and-public-relations','https://www.iulm.it/en','IULM+Milano'),
-          [['IELTS 6.0, сертификат выдан после 1 янв 2025. Либо тест IULM на B2.',false],['Есть вступительный тест IULM, отбор по тесту и школьным оценкам. Формат теста не нашёл.',true],['2027/28: заявка через apply.iulm.it до 22 апр 2027, начало учёбы 20 сен 2027.',false],['Частный вуз. Стипендии Ломбардии есть на сайте, условия не смотрел.',true],['€9 306 в год для иностранцев (2026/27), сбор за заявку €60.',false]]),
+          [['IELTS от 6.0, сертификат выдан после 1 янв 2025.',false],['Есть вступительный тест IULM, отбор по тесту и школьным оценкам. Формат теста не нашёл.',true],['2027/28: заявка через apply.iulm.it до 22 апр 2027, начало учёбы 20 сен 2027.',false],['Частный вуз. Стипендии Ломбардии есть на сайте, условия не смотрел.',true],['€9 306 в год для иностранцев (2026/27), сбор за заявку €60.',false]]),
         R('iulm-fashion',1,'IULM','Fashion and Creative Industries',L('https://www.iulm.it/en/offerta-formativa/corsi-di-lauree-triennali','https://www.iulm.it/en','IULM+Milano'),
-          [['Вероятно, как у других программ IULM: IELTS 6.0.',true],['Не нашёл.',true],['Не нашёл.',true],['Не нашёл.',true],['Есть ли трек на английском, не подтверждено.',true]]),
+          [['Вероятно IELTS от 6.0, как у других программ IULM.',true],['Не нашёл.',true],['Не нашёл.',true],['Не нашёл.',true],['Есть ли трек на английском, не подтверждено.',true]]),
 
         R('unisr',2,'Vita-Salute San Raffaele','Бакалавриата на английском нет',L('https://www.unisr.it/en/offerta-formativa/corsi-laurea-triennale','https://www.unisr.it/en','Universita+Vita-Salute+San+Raffaele'),
           [['—',true],['—',true],['—',true],['—',true],['Philosophy и Psychology преподаются только на итальянском. На английском только магистратура.',true]]),
 
         R('pavia',3,'University of Pavia','Social Sciences for Global Challenges',L('https://socialsciences.cdl.unipv.it/','https://en.unipv.it/','University+of+Pavia'),
-          [['Нужен сертификат B2: Cambridge FCE или CAE, PTE, Oxford Test и другие из списка на сайте. B2 можно подтвердить и школой на английском. Балл IELTS в источниках не нашёл.',true],
+          [['Балл IELTS не нашёл.',true],
            ['Вступительного теста для non-EU вне Италии не нашёл, программа с открытым доступом. Нужен документ о сдаче национального вступительного экзамена вашей страны, если он там обязателен.',true],
            ['2026/27: заявка на визу в Universitaly до 20 июля 2026. Из-за рубежа набор non-EU идёт, пока есть места. Зачисление на 2027/28 по сайту до 1 окт 2027.',true],
            ['EDiSU Pavia (Ломбардия): около €2 890 в год для живущих рядом с Павией. Это минимальные национальные суммы на 2026/27 из вторичного источника.',true],
            ['От €400 до €4 500 в год в зависимости от страны и области. На странице программы указано €3 500. Для 2026/27 не подтверждено.',true]]),
         R('pavia-ai',3,'University of Pavia','Artificial Intelligence (с Unimi и Bicocca)',L('https://en.unipv.it/en/education/bachelors-and-masters-degree-programs/first-cycle-degree-course/artificial-intelligence','https://en.unipv.it/','University+of+Pavia'),
-          [['B2, балл IELTS не указан.',true],['SAT от 979/1600, код вуза 62940. Набор ограничен, 180 мест, для non-EU отдельный рейтинг.',false],['2026/27: заявки non-EU 28 апр – 18 мая 2026, рейтинг 28 мая. Второй набор закрыт, мест нет. На 2027/28 не опубликовано.',true],['EDiSU Pavia (Ломбардия). Суммы не нашёл.',true],['Фиксированная или по доходу, суммы не нашёл. Сбор за заявку €35.',true]]),
+          [['Балл IELTS не указан.',true],['SAT от 979/1600, код вуза 62940. Набор ограничен, 180 мест, для non-EU отдельный рейтинг.',false],['2026/27: заявки non-EU 28 апр – 18 мая 2026, рейтинг 28 мая. Второй набор закрыт, мест нет. На 2027/28 не опубликовано.',true],['EDiSU Pavia (Ломбардия). Суммы не нашёл.',true],['Фиксированная или по доходу, суммы не нашёл. Сбор за заявку €35.',true]]),
         R('pavia-phys',3,'University of Pavia','Physical Sciences for Innovative Technologies',L('https://apply.unipv.eu/','https://en.unipv.it/','University+of+Pavia'),
-          [['Не нашёл.',true],['Не нашёл.',true],['Не нашёл.',true],['EDiSU Pavia (Ломбардия).',true],['Программа есть в каталоге apply.unipv.eu, в официальном списке не подтверждена.',true]]),
+          [['Балл IELTS не нашёл.',true],['Не нашёл.',true],['Не нашёл.',true],['EDiSU Pavia (Ломбардия).',true],['Программа есть в каталоге apply.unipv.eu, в официальном списке не подтверждена.',true]]),
 
         R('unifi-geo',0,'University of Florence','Geological Hazards and Environmental Sustainability',L('https://www.unifi.it/en/news/studying-english-florence','https://www.unifi.it/en','University+of+Florence'),
-          [['Для программ на английском обычно B2. Балл IELTS не нашёл.',true],['Не нашёл.',true],['Не нашёл.',true],dsuT,['Новая программа, первый семестр онлайн. Стоимость не нашёл.',true]]),
+          [['Балл IELTS не нашёл.',true],['Не нашёл.',true],['Не нашёл.',true],dsuT,['Новая программа, первый семестр онлайн. Стоимость не нашёл.',true]]),
 
         R('unipi-mbe',1,'University of Pisa','Management for Business and Economics',L('https://www.unipi.it/en/education/courses/bachelor-and-single-cycle-master-degree/management-for-business-and-economics-mber-l-en/','https://www.unipi.it/en/','University+of+Pisa'),
-          [['B2 обязателен, балл IELTS не указан. Сертификаты дают баллы в рейтинге.',true],['Рейтинг по тесту на выбор: TOLC-E, English TOLC-E, SAT, GMAT, ACT или CEnT. 50 мест для non-EU с визой.',true],['2026/27: заявка и предзачисление на Universitaly до 5 июл 2026. Даты на 2027/28 не опубликованы.',true],dsuT,['Для non-EU по группе страны: €290, €580, €1 160 или €2 900 в год (2026/27).',false]]),
+          [['Балл IELTS не указан.',true],['Рейтинг по тесту на выбор: TOLC-E, English TOLC-E, SAT, GMAT, ACT или CEnT. 50 мест для non-EU с визой.',true],['2026/27: заявка и предзачисление на Universitaly до 5 июл 2026. Даты на 2027/28 не опубликованы.',true],dsuT,['Для non-EU по группе страны: €290, €580, €1 160 или €2 900 в год (2026/27).',false]]),
         R('unipi-iph',1,'University of Pisa','International Programme in Humanities (IPH)',L('https://www.unipi.it/en/international-students/programmes-taught-in-english/degree-programmes-held-in-english/','https://www.unipi.it/en/','University+of+Pisa'),
-          [['Не нашёл.',true],['Не нашёл.',true],['Не нашёл.',true],dsuT,['Для non-EU по группе страны: от €290 до €2 900 в год (2026/27).',true]]),
+          [['Балл IELTS не нашёл.',true],['Не нашёл.',true],['Не нашёл.',true],dsuT,['Для non-EU по группе страны: от €290 до €2 900 в год (2026/27).',true]]),
 
         R('siena',2,'University of Siena','Economics and Management',L('https://apply.unisi.it/courses/course/42-ba-economics-and-management','https://www.unisi.it/','University+of+Siena'),
-          [['Нужен английский уровня B2, программа полностью на английском. IELTS принимается, минимальный балл для бакалавриата я не нашёл.',true],
+          [['IELTS принимается, минимальный балл не нашёл.',true],
            ['Для non-EU с визой на 2026/27 CEnT-S и другие тесты не требуются. Для non-EU набор ограничен по местам.',false],
            ['Заявка через DreamApply (apply.unisi.it) и предзачисление на Universitaly. Даты на 2027/28 пока не опубликованы.',true],
            ['DSU Toscana: до €3 338 наличными, плюс 2 питания и бесплатное жильё для живущих не дома. Порог ISEE €27 000, ISPE €60 000. Приём заявок на 2026/27 закрылся 7 сен 2026.',true],
            ['Зависит от ISEE. Если ISEE не подходит, берут максимальный взнос. Точную сумму на 2026/27 не нашёл, на сайте Siena есть калькулятор.',true]]),
         R('siena-bio',2,'University of Siena','Biotech Engineering for Health',L('https://apply.unisi.it/courses/course/145-b-biotech-engineering-health','https://www.unisi.it/','University+of+Siena'),
-          [['B2, балл IELTS не указан.',true],['CEnT-S (CISIA) обязателен, для non-EU ещё онлайн-собеседование. 80 мест.',false],['Заявка через apply.unisi.it, сбор €64,90. Набор 2026/27 закрыт, даты на 2027/28 не опубликованы.',true],dsuT,['Не нашёл.',true]])
+          [['Балл IELTS не указан.',true],['CEnT-S (CISIA) обязателен, для non-EU ещё онлайн-собеседование. 80 мест.',false],['Заявка через apply.unisi.it, сбор €64,90. Набор 2026/27 закрыт, даты на 2027/28 не опубликованы.',true],dsuT,['Не нашёл.',true]])
         ,
         R('unime-bm',3,'University of Messina','Business Management',L('https://management-impresa.cdl.unime.it/en',meU,'University+of+Messina'),[meI,meE,meD,meS,meT]),
         R('unime-ce',3,'University of Messina','Civil Engineering',L('https://ingegneria-civile.cdl.unime.it/en',meU,'University+of+Messina'),[meI,meE,meD,meS,meT]),
@@ -430,13 +431,13 @@ tr:last-child td{border-bottom:0}
         R('unime-law',3,'University of Messina','Transnational and European Legal Studies',L('https://transnational-european-legal-studies.cdl.unime.it/en',meU,'University+of+Messina'),[meI,meE,meD,meS,meT]),
 
         R('unicam-bb',0,'University of Camerino','Biosciences and Biotechnology',L('https://international.unicam.it/courses/undergraduate','https://international.unicam.it/','University+of+Camerino'),
-          [['Нужен сертификат Cambridge, IELTS или TOEFL, письмо MOI не принимают. Минимальный балл не указан.',true],['Вступительного теста не нашёл. Предварительная оценка документов комиссией, возможны требования: средний балл выше 75%, профильные предметы.',true],['2027/28: предварительная оценка для non-EU до 31 мар 2027 через didattica.unicam.it, сбор €20. Затем Universitaly.',false],['ERDIS Marche: освобождение от платы, бесплатное жильё и питание, иногда деньги. Суммы и сроки на 2027/28 не нашёл.',true],['Для non-EU €556 в год, для бедных стран €456 (2026/27).',false]]),
+          [['IELTS принимается, минимальный балл не указан.',true],['Вступительного теста не нашёл. Предварительная оценка документов комиссией, возможны требования: средний балл выше 75%, профильные предметы.',true],['2027/28: предварительная оценка для non-EU до 31 мар 2027 через didattica.unicam.it, сбор €20. Затем Universitaly.',false],['ERDIS Marche: освобождение от платы, бесплатное жильё и питание, иногда деньги. Суммы и сроки на 2027/28 не нашёл.',true],['Для non-EU €556 в год, для бедных стран €456 (2026/27).',false]]),
 
         R('univpm-escp',1,'Università Politecnica delle Marche','Environmental Sciences and Civil Protection (Анкона)',L('https://disva.univpm.it/en/node/52','https://www.international.univpm.it/','Universita+Politecnica+delle+Marche+Ancona'),
-          [['B2, балл IELTS не нашёл.',true],['Свободный доступ, отборочного теста нет. Открыт для non-EU с визой.',true],['Сроки в правилах приёма UNIVPM на 2027/28, не смотрел.',true],['ERDIS Marche. Суммы не нашёл.',true],['По сторонним данным около €156 в год, официально не подтверждено.',true]]),
+          [['Балл IELTS не нашёл.',true],['Свободный доступ, отборочного теста нет. Открыт для non-EU с визой.',true],['Сроки в правилах приёма UNIVPM на 2027/28, не смотрел.',true],['ERDIS Marche. Суммы не нашёл.',true],['По сторонним данным около €156 в год, официально не подтверждено.',true]]),
 
         R('uniba-esgc',2,'University of Bari Aldo Moro','Earth System and Global Changes',L('https://www.uniba.it/en/education/degree-programs','https://www.uniba.it/en','University+of+Bari'),
-          [['Не нашёл.',true],['Свободный ли доступ, не подтверждено.',true],['Не нашёл.',true],['ADISU Puglia. Не смотрел.',true],['Для программ на английском своя плата, суммы не нашёл.',true]])
+          [['Балл IELTS не нашёл.',true],['Свободный ли доступ, не подтверждено.',true],['Не нашёл.',true],['ADISU Puglia. Не смотрел.',true],['Для программ на английском своя плата, суммы не нашёл.',true]])
       ],
       events:[
         {id:'e1',date:'2026-07-20',title:'Universitaly: заявка на визу non-EU (2026/27)',row:'pavia'},
@@ -472,6 +473,10 @@ tr:last-child td{border-bottom:0}
     SEED.events.forEach(function(e){if(!seen[e.id])S.events.push(e)});
   }
   S.seen=SEED.rows.map(function(r){return r.id}).concat(SEED.events.map(function(e){return e.id}));
+  if((S.mig||0)<1){
+    S.rows.forEach(function(r){var sr=null;SEED.rows.forEach(function(x){if(x.id===r.id)sr=x});if(sr)r.ielts=sr.ielts});
+  }
+  S.mig=1;
   function linkSeed(id){
     if(id==='siena')return [
       {label:'Сайт программы',url:'https://apply.unisi.it/courses/course/42-ba-economics-and-management'},
@@ -491,7 +496,7 @@ tr:last-child td{border-bottom:0}
   S.sel=TODAY;
 
   function save(){
-    try{localStorage.setItem(KEY,JSON.stringify({rows:S.rows,events:S.events,seen:S.seen}))}catch(e){}
+    try{localStorage.setItem(KEY,JSON.stringify({rows:S.rows,events:S.events,seen:S.seen,mig:S.mig}))}catch(e){}
   }
   function rowById(id){for(var i=0;i<S.rows.length;i++){if(S.rows[i].id===id)return S.rows[i]}return null}
   function colorOf(id){var r=rowById(id);return r?PAL[r.pal%PAL.length].dot:'#d6d6dc'}
@@ -564,9 +569,17 @@ tr:last-child td{border-bottom:0}
       '<button type="button" class="chk'+(d.c?'':' off')+'" data-chk="'+f+'">'+(d.c?'уточнить':'проверено')+'</button></td>';
   }
 
+  function linkIcon(a){
+    var u=String(a.url||'').toLowerCase(),l=String(a.label||'').toLowerCase();
+    if(u.indexOf('google.com/maps')>=0||u.indexOf('maps.app.goo.gl')>=0||l.indexOf('map')>=0||l.indexOf('карт')>=0)return '📍';
+    if(l.indexOf('программ')>=0||l.indexOf('program')>=0)return '🎓';
+    if(l.indexOf('вуз')>=0||l.indexOf('универ')>=0||l.indexOf('univers')>=0)return '🏛️';
+    return '🔗';
+  }
+
   function linksCell(r,p){
     var tags=(r.links||[]).map(function(a,i){
-      return '<span class="tagw"><a class="tag" href="'+esc(a.url)+'" target="_blank" rel="noopener noreferrer">'+esc(a.label)+'</a>'+
+      return '<span class="tagw"><a class="tag" href="'+esc(a.url)+'" target="_blank" rel="noopener noreferrer"><span class="tag-i" aria-hidden="true">'+linkIcon(a)+'</span>'+esc(a.label)+'</a>'+
         '<button type="button" class="tag-x" data-rmlink="'+i+'" aria-label="Убрать ссылку '+esc(a.label)+'">×</button></span>';
     }).join('');
     return '<td><div class="tags">'+tags+'<button type="button" class="tag-add" data-addlink aria-label="Добавить ссылку">+</button></div>'+
