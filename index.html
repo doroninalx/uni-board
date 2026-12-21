@@ -100,6 +100,10 @@ button{cursor:pointer}
 .pill{background:#070806;color:#fff;border-radius:10px;padding:4px 10px;font-weight:500;font-size:11px}
 .btn-dark{background:var(--btn);color:#fff;border:0;border-radius:11px;padding:10px 18px;font-weight:500;font-size:12px}
 .btn-dark:hover{background:#26282c}
+.head-r{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.auth{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.auth input{border:1px solid #d9d9e2;border-radius:11px;padding:9px 12px;font-size:12px;background:#fff;color:var(--sheet-text);width:220px;max-width:100%}
+.auth-msg{margin:0;font-size:11px;color:#b3261e}
 .tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
 .lead{margin:0;font-size:12px;color:#354650;max-width:56ch}
 .seg{display:inline-flex;background:#fff;border-radius:11px;padding:3px;gap:2px;flex-wrap:wrap}
@@ -207,8 +211,17 @@ tr:last-child td{border-bottom:0}
         <h1>Вузы и программы</h1>
         <span class="pill" id="countPill"></span>
       </div>
-      <button class="btn-dark" id="addRow">Добавить вуз</button>
+      <div class="head-r">
+        <span class="pill" id="syncPill" role="status"></span>
+        <button class="btn-dark" id="authBtn" hidden>Войти</button>
+        <button class="btn-dark" id="addRow">Добавить вуз</button>
+      </div>
     </div>
+    <form class="auth" id="authForm" hidden>
+      <input type="password" id="authPass" placeholder="Пароль для правок" aria-label="Пароль для правок" autocomplete="current-password">
+      <button class="btn-dark" type="submit">Войти</button>
+      <p class="auth-msg" id="authMsg" role="status"></p>
+    </form>
 
     <div class="tools">
       <div class="seg" role="group" aria-label="Фильтр по стране" id="seg">
@@ -459,24 +472,30 @@ tr:last-child td{border-bottom:0}
     };
   }
 
-  var S=seed();
-  var SEED=S;
+  var SEED=seed();
+  function clone(x){return JSON.parse(JSON.stringify(x))}
+  /* bring a saved board (local or from the server) up to date with seed():
+     add seed rows and events that appeared after it was saved, skipping ids already seen (so deleted rows stay deleted),
+     and run one-time migrations */
+  function normalize(b){
+    var seen={};
+    (b.seen||[]).concat(b.rows.map(function(r){return r.id}),b.events.map(function(e){return e.id})).forEach(function(id){seen[id]=1});
+    SEED.rows.forEach(function(r){if(!seen[r.id])b.rows.push(clone(r))});
+    SEED.events.forEach(function(e){if(!seen[e.id])b.events.push(clone(e))});
+    b.seen=SEED.rows.map(function(r){return r.id}).concat(SEED.events.map(function(e){return e.id}));
+    if((b.mig||0)<1){
+      b.rows.forEach(function(r){var sr=null;SEED.rows.forEach(function(x){if(x.id===r.id)sr=x});if(sr)r.ielts=clone(sr.ielts)});
+    }
+    b.mig=1;
+    b.rows.forEach(function(r){if(!Array.isArray(r.links))r.links=linkSeed(r.id);if(!r.country)r.country='it'});
+    return b;
+  }
+  var S=clone(SEED);
   try{
     var raw=localStorage.getItem(KEY);
     if(raw){var p=JSON.parse(raw); if(p&&p.rows&&p.events){S=p}}
   }catch(e){}
-  /* add seed rows and events that were added after the user's state was saved; skip ones already seen (so deleted rows stay deleted) */
-  if(S!==SEED){
-    var seen={};
-    (S.seen||[]).concat(S.rows.map(function(r){return r.id}),S.events.map(function(e){return e.id})).forEach(function(id){seen[id]=1});
-    SEED.rows.forEach(function(r){if(!seen[r.id])S.rows.push(r)});
-    SEED.events.forEach(function(e){if(!seen[e.id])S.events.push(e)});
-  }
-  S.seen=SEED.rows.map(function(r){return r.id}).concat(SEED.events.map(function(e){return e.id}));
-  if((S.mig||0)<1){
-    S.rows.forEach(function(r){var sr=null;SEED.rows.forEach(function(x){if(x.id===r.id)sr=x});if(sr)r.ielts=sr.ielts});
-  }
-  S.mig=1;
+  S=normalize(S);
   function linkSeed(id){
     if(id==='siena')return [
       {label:'Сайт программы',url:'https://apply.unisi.it/courses/course/42-ba-economics-and-management'},
@@ -488,16 +507,92 @@ tr:last-child td{border-bottom:0}
       {label:'Google Maps',url:'https://www.google.com/maps/search/?api=1&query=University+of+Pavia'}];
     return [];
   }
-  S.rows.forEach(function(r){if(!Array.isArray(r.links))r.links=linkSeed(r.id);if(!r.country)r.country='it'});
   S.hidden={};
   S.filter='all';
   var t0=parse(TODAY);
   S.view={y:t0.getFullYear(),m:t0.getMonth()};
   S.sel=TODAY;
 
-  function save(){
-    try{localStorage.setItem(KEY,JSON.stringify({rows:S.rows,events:S.events,seen:S.seen,mig:S.mig}))}catch(e){}
+  /* shared storage: /api/board on Vercel (see api/board.js). Without it the board works from localStorage only. */
+  var PASS_KEY='uni-board-pass',DIRTY_KEY='uni-board-dirty';
+  var SY={online:false,pass:'',timer:null,busy:false,again:false,empty:false};
+  try{SY.pass=localStorage.getItem(PASS_KEY)||''}catch(e){}
+  function boardData(){return {rows:S.rows,events:S.events,seen:S.seen,mig:S.mig}}
+  function saveLocal(){try{localStorage.setItem(KEY,JSON.stringify(boardData()))}catch(e){}}
+  function setDirty(v){try{if(v)localStorage.setItem(DIRTY_KEY,'1');else localStorage.removeItem(DIRTY_KEY)}catch(e){}}
+  function isDirty(){try{return localStorage.getItem(DIRTY_KEY)==='1'}catch(e){return false}}
+  function setSync(t){$('syncPill').textContent=t;$('syncPill').hidden=!t}
+  function updateAuthUi(msg){
+    var b=$('authBtn');
+    b.hidden=!SY.online;
+    b.textContent=SY.pass?'Выйти':'Войти';
+    if(msg!==undefined)setSync(msg);
+    else if(!SY.online)setSync('');
+    else setSync(SY.pass?'Сохранено':'Только просмотр');
   }
+  function save(){
+    saveLocal();
+    if(!SY.online)return;
+    if(!SY.pass){setDirty(true);setSync('Правки только в этом браузере, войдите');return}
+    setDirty(true);
+    clearTimeout(SY.timer);
+    SY.timer=setTimeout(push,800);
+    setSync('Сохраняю…');
+  }
+  function push(){
+    if(SY.busy){SY.again=true;return}
+    SY.busy=true;
+    function done(){SY.busy=false;if(SY.again){SY.again=false;push()}}
+    fetch('/api/board',{method:'PUT',headers:{'Content-Type':'application/json','x-edit-password':SY.pass},body:JSON.stringify(boardData())})
+      .then(function(r){
+        if(r.status===401){logout();updateAuthUi('Неверный пароль, войдите снова');return}
+        if(!r.ok)throw new Error(r.status);
+        setDirty(false);
+        if(!SY.again)setSync('Сохранено');
+      })
+      .catch(function(){setSync('Не сохранено, повторю');clearTimeout(SY.timer);SY.timer=setTimeout(push,5000)})
+      .then(done,done);
+  }
+  function logout(){SY.pass='';try{localStorage.removeItem(PASS_KEY)}catch(e){}}
+  function loadServer(){
+    fetch('/api/board',{cache:'no-store'})
+      .then(function(r){if(!r.ok)throw new Error(r.status);return r.json()})
+      .then(function(j){
+        SY.online=true;SY.empty=!j.data;
+        if(j.data&&Array.isArray(j.data.rows)&&Array.isArray(j.data.events)&&!(SY.pass&&isDirty())){
+          var b=normalize(j.data);
+          S.rows=b.rows;S.events=b.events;S.seen=b.seen;S.mig=b.mig;
+          saveLocal();setDirty(false);
+          renderAll();
+          updateAuthUi();
+        }else if(SY.pass){
+          updateAuthUi();push();
+        }else updateAuthUi();
+      })
+      .catch(function(){SY.online=false;updateAuthUi()});
+  }
+  $('authBtn').onclick=function(){
+    if(SY.pass){logout();$('authForm').hidden=true;updateAuthUi();return}
+    var f=$('authForm');f.hidden=!f.hidden;
+    if(!f.hidden){$('authMsg').textContent='';$('authPass').focus()}
+  };
+  $('authForm').addEventListener('submit',function(e){
+    e.preventDefault();
+    var pw=$('authPass').value;
+    if(!pw){$('authMsg').textContent='Введите пароль.';return}
+    $('authMsg').textContent='';
+    fetch('/api/board?check=1',{method:'POST',headers:{'x-edit-password':pw}})
+      .then(function(r){
+        if(r.status===401){$('authMsg').textContent='Неверный пароль.';return}
+        if(r.status===503){$('authMsg').textContent='На сервере не подключено хранилище или пароль.';return}
+        if(!r.ok)throw new Error(r.status);
+        SY.pass=pw;try{localStorage.setItem(PASS_KEY,pw)}catch(err){}
+        $('authPass').value='';$('authForm').hidden=true;
+        updateAuthUi();
+        if(isDirty()||SY.empty)push();
+      })
+      .catch(function(){$('authMsg').textContent='Сервер недоступен, попробуйте позже.'});
+  });
   function rowById(id){for(var i=0;i<S.rows.length;i++){if(S.rows[i].id===id)return S.rows[i]}return null}
   function colorOf(id){var r=rowById(id);return r?PAL[r.pal%PAL.length].dot:'#d6d6dc'}
   function visibleEvents(){return S.events.filter(function(e){if(S.filter==='all')return true;var r=rowById(e.row);return !!r&&r.country===S.filter})}
@@ -755,5 +850,7 @@ tr:last-child td{border-bottom:0}
 
   $('evDate').value=S.sel;
   renderAll();
+  updateAuthUi();
+  loadServer();
 })();
 </script>

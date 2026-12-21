@@ -1,0 +1,94 @@
+// Shared board storage for uni-board.
+// GET  /api/board          -> { data, updatedAt }   (anyone can read)
+// PUT  /api/board          -> saves { rows, events, seen, mig }, needs header x-edit-password = EDIT_PASSWORD
+// POST /api/board?check=1  -> { ok: true } if the password is right (used by the login form)
+// Storage: Upstash Redis REST API. Vercel's Upstash integration sets KV_REST_API_URL / KV_REST_API_TOKEN
+// (older setups use UPSTASH_REDIS_REST_URL / UPSTASH_REDIS_REST_TOKEN).
+
+const crypto = require('crypto');
+
+const KEY = 'uni-board:board';
+const MAX_BYTES = 2 * 1024 * 1024;
+
+function env() {
+  return {
+    url: process.env.KV_REST_API_URL || process.env.UPSTASH_REDIS_REST_URL,
+    token: process.env.KV_REST_API_TOKEN || process.env.UPSTASH_REDIS_REST_TOKEN,
+    password: process.env.EDIT_PASSWORD
+  };
+}
+
+async function redis(cmd) {
+  const { url, token } = env();
+  const r = await fetch(url, {
+    method: 'POST',
+    headers: { Authorization: 'Bearer ' + token, 'Content-Type': 'application/json' },
+    body: JSON.stringify(cmd)
+  });
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok || j.error) throw new Error('redis: ' + (j.error || r.status));
+  return j.result;
+}
+
+function passwordOk(given) {
+  const real = env().password;
+  if (!real || typeof given !== 'string' || !given) return false;
+  const a = crypto.createHash('sha256').update(given).digest();
+  const b = crypto.createHash('sha256').update(real).digest();
+  return crypto.timingSafeEqual(a, b);
+}
+
+function validBoard(b) {
+  return b && typeof b === 'object' && Array.isArray(b.rows) && Array.isArray(b.events) &&
+    b.rows.every(r => r && typeof r === 'object' && typeof r.id === 'string') &&
+    b.events.every(e => e && typeof e === 'object' && typeof e.id === 'string' && typeof e.date === 'string');
+}
+
+function send(res, status, obj) {
+  res.statusCode = status;
+  res.setHeader('Content-Type', 'application/json; charset=utf-8');
+  res.setHeader('Cache-Control', 'no-store');
+  res.end(JSON.stringify(obj));
+}
+
+async function readBody(req) {
+  if (req.body !== undefined) return typeof req.body === 'string' ? JSON.parse(req.body || 'null') : req.body;
+  let size = 0; const chunks = [];
+  for await (const c of req) { size += c.length; if (size > MAX_BYTES) throw new Error('too large'); chunks.push(c); }
+  return JSON.parse(Buffer.concat(chunks).toString('utf8') || 'null');
+}
+
+module.exports = async function handler(req, res) {
+  const { url, token, password } = env();
+  if (!url || !token) return send(res, 503, { error: 'storage-not-configured' });
+
+  try {
+    if (req.method === 'GET') {
+      const raw = await redis(['GET', KEY]);
+      if (!raw) return send(res, 200, { data: null, updatedAt: null });
+      const stored = JSON.parse(raw);
+      return send(res, 200, { data: stored.data, updatedAt: stored.updatedAt });
+    }
+
+    if (req.method === 'POST' || req.method === 'PUT') {
+      if (!password) return send(res, 503, { error: 'password-not-configured' });
+      if (!passwordOk(req.headers['x-edit-password'])) return send(res, 401, { error: 'bad-password' });
+      if (req.method === 'POST') return send(res, 200, { ok: true });
+
+      let body;
+      try { body = await readBody(req); } catch (e) { return send(res, 400, { error: 'bad-body' }); }
+      if (!validBoard(body)) return send(res, 400, { error: 'bad-board' });
+      const data = { rows: body.rows, events: body.events, seen: Array.isArray(body.seen) ? body.seen : [], mig: body.mig || 0 };
+      const updatedAt = new Date().toISOString();
+      const value = JSON.stringify({ data, updatedAt });
+      if (Buffer.byteLength(value) > MAX_BYTES) return send(res, 413, { error: 'too-large' });
+      await redis(['SET', KEY, value]);
+      return send(res, 200, { ok: true, updatedAt });
+    }
+
+    res.setHeader('Allow', 'GET, PUT, POST');
+    return send(res, 405, { error: 'method-not-allowed' });
+  } catch (e) {
+    return send(res, 500, { error: 'server-error' });
+  }
+};
