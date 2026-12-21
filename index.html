@@ -118,7 +118,7 @@ button{cursor:pointer}
 
 .sheet{background:var(--sheet);border-radius:16px;overflow:hidden;min-width:0;flex:1;min-height:0;display:flex;flex-direction:column}
 .scroll{overflow:auto;flex:1;min-height:0;scrollbar-width:thin}
-table{border-collapse:separate;border-spacing:0;width:100%;min-width:1790px;table-layout:fixed}
+table{border-collapse:separate;border-spacing:0;width:100%;min-width:1930px;table-layout:fixed}
 th{position:sticky;top:0;z-index:2;text-align:left;font-weight:500;font-size:11px;color:var(--sheet-muted);padding:14px 12px;border-bottom:1px solid var(--hair);background:var(--sheet);vertical-align:bottom}
 td{padding:12px;vertical-align:top;border-bottom:1px solid var(--hair);font-size:12.5px;line-height:1.5;color:var(--sheet-text)}
 tr:last-child td{border-bottom:0}
@@ -216,7 +216,7 @@ tr:last-child td{border-bottom:0}
     <div class="sheet">
       <div class="scroll">
         <table>
-          <colgroup><col style="width:220px"><col style="width:230px"><col style="width:210px"><col style="width:210px"><col style="width:230px"><col style="width:230px"><col style="width:210px"><col style="width:130px"><col style="width:220px"></colgroup>
+          <colgroup><col style="width:220px"><col style="width:230px"><col style="width:210px"><col style="width:210px"><col style="width:230px"><col style="width:230px"><col style="width:210px"><col style="width:130px"><col style="width:140px"><col style="width:220px"></colgroup>
           <thead><tr>
             <th scope="col">Университет</th>
             <th scope="col">Ссылки</th>
@@ -226,6 +226,7 @@ tr:last-child td{border-bottom:0}
             <th scope="col">Региональные стипендии DSU</th>
             <th scope="col">Стоимость обучения на 2026/27</th>
             <th scope="col">Приоритет</th>
+            <th scope="col">Рейтинг QS 2027</th>
             <th scope="col">Комментарий</th>
           </tr></thead>
           <tbody id="tbody"></tbody>
@@ -248,6 +249,14 @@ tr:last-child td{border-bottom:0}
   var MG=['янв','фев','мар','апр','мая','июн','июл','авг','сен','окт','ноя','дек'];
   var KEY='uni-board-v2';
   var FIELDS=['ielts','exams','deadline','dsu','tuition'];
+  /* QS World University Rankings 2027 (topuniversities.com, published 18 Jun 2026), overall rank by university name.
+     Filled into rows that have no 'qs' field yet; the cell is editable like the others. */
+  var QS={
+    'Politecnico di Milano':'87','University of Bologna':'123','University of Milan':'270','University of Pisa':'341',
+    'University of Pavia':'395','University of Florence':'409','University of Milano-Bicocca':'544','University of Siena':'572',
+    'University of Brescia':'581','Università Politecnica delle Marche':'662','University of Bari Aldo Moro':'741–750',
+    'University of Messina':'761–770','University of Bergamo':'Нет в рейтинге','University of Insubria':'Нет в рейтинге'};
+  function qsFor(uni){var v=QS[(uni||'').trim()];return v?{t:v,c:false}:{t:'',c:true}}
   var PRIO={'':'Не задан',high:'Высокий',mid:'Средний',low:'Низкий'};
 
   function pad(n){return (n<10?'0':'')+n}
@@ -455,8 +464,8 @@ tr:last-child td{border-bottom:0}
       var top=b.rows.filter(function(r){return r.id==='siena'});
       b.rows=top.concat(b.rows.filter(function(r){return r.id!=='siena'}));
     }
-    b.mig=8;
-    b.rows.forEach(function(r){if(!Array.isArray(r.links))r.links=linkSeed(r.id);if(!r.country)r.country='it'});
+    b.mig=9; /* 9: QS 2027 column (filled below for rows without 'qs'); bumping it makes the page save the board once */
+    b.rows.forEach(function(r){if(!Array.isArray(r.links))r.links=linkSeed(r.id);if(!r.country)r.country='it';if(!r.qs||typeof r.qs!=='object')r.qs=qsFor(r.uni)});
     return b;
   }
   var S=clone(SEED);
@@ -620,7 +629,7 @@ tr:last-child td{border-bottom:0}
 
   function renderTable(){
     var rows=S.rows.filter(function(r){return S.filter==='all'||r.country===S.filter});
-    if(!rows.length){$('tbody').innerHTML='<tr class="none"><td colspan="9">Нет вузов в этой стране.</td></tr>';return}
+    if(!rows.length){$('tbody').innerHTML='<tr class="none"><td colspan="10">Нет вузов в этой стране.</td></tr>';return}
     $('tbody').innerHTML=rows.map(function(r){
       var p=PAL[r.pal%PAL.length];
       return '<tr data-id="'+esc(r.id)+'">'+
@@ -635,6 +644,7 @@ tr:last-child td{border-bottom:0}
         '<td><select class="prio" data-p="'+r.prio+'" aria-label="Приоритет">'+
           Object.keys(PRIO).map(function(k){return '<option value="'+k+'"'+(k===r.prio?' selected':'')+'>'+PRIO[k]+'</option>'}).join('')+
         '</select></td>'+
+        cellHtml(r,'qs')+
         '<td><div class="cell" contenteditable="true" spellcheck="false" data-f="comment" data-ph="Ваш комментарий">'+esc(r.comment)+'</div></td>'+
       '</tr>';
     }).join('');
@@ -687,7 +697,7 @@ tr:last-child td{border-bottom:0}
     var c=e.target.closest('.cell');if(!c)return;
     var r=rowOf(c);if(!r)return;
     var f=c.getAttribute('data-f'),v=c.innerText.replace(/\u00a0/g,' ').replace(/\n+$/,'');
-    if(FIELDS.indexOf(f)>=0)r[f].t=v;else r[f]=v;
+    if(FIELDS.indexOf(f)>=0||f==='qs')r[f].t=v;else r[f]=v;
     save();
   });
   $('tbody').addEventListener('focusout',function(e){
@@ -728,7 +738,7 @@ tr:last-child td{border-bottom:0}
 
   $('addRow').onclick=function(){
     var r={id:'r'+Date.now(),pal:S.rows.length,uni:'',prog:'',prio:'',comment:'',links:[],country:'it'};
-    FIELDS.forEach(function(f){r[f]={t:'',c:true}});
+    FIELDS.forEach(function(f){r[f]={t:'',c:true}});r.qs={t:'',c:true};
     S.rows.push(r);
     save();renderLegend();renderStats();renderTable();
     var el=$('tbody').querySelector('tr[data-id="'+r.id+'"] [data-f="uni"]');
