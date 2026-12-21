@@ -343,8 +343,6 @@ tr:last-child td{border-bottom:0}
         R('insubria',2,'University of Insubria','Бакалавриата на английском не нашёл',L('','https://www.uninsubria.it/','University+of+Insubria+Varese'),
           [['—',true],['—',true],['—',true],['—',true],['Полностью на английском только магистратура. Linguistic and Cultural Mediation преподаётся на итальянском и английском.',true]]),
 
-        R('iulm-fashion',1,'IULM','Fashion and Creative Industries',L('https://www.iulm.it/en/offerta-formativa/corsi-di-lauree-triennali','https://www.iulm.it/en','IULM+Milano'),
-          [['Вероятно IELTS от 6.0, как у других программ IULM.',true],['Не нашёл.',true],['Не нашёл.',true],['Не нашёл.',true],['Есть ли трек на английском, не подтверждено.',true]]),
 
         R('pavia',3,'University of Pavia','Social Sciences for Global Challenges',L('https://socialsciences.cdl.unipv.it/','https://en.unipv.it/','University+of+Pavia'),
           [['Балл IELTS не нашёл.',true],
@@ -354,8 +352,6 @@ tr:last-child td{border-bottom:0}
            ['От €400 до €4 500 в год в зависимости от страны и области. На странице программы указано €3 500. Для 2026/27 не подтверждено.',true]]),
         R('pavia-ai',3,'University of Pavia','Artificial Intelligence (с Unimi и Bicocca)',L('https://en.unipv.it/en/education/bachelors-and-masters-degree-programs/first-cycle-degree-course/artificial-intelligence','https://en.unipv.it/','University+of+Pavia'),
           [['Балл IELTS не указан.',true],['SAT от 979/1600, код вуза 62940. Набор ограничен, 180 мест, для non-EU отдельный рейтинг.',false],['2026/27: заявки non-EU 28 апр – 18 мая 2026, рейтинг 28 мая. Второй набор закрыт, мест нет. На 2027/28 не опубликовано.',true],['EDiSU Pavia (Ломбардия). Суммы не нашёл.',true],['Фиксированная или по доходу, суммы не нашёл. Сбор за заявку €35.',true]]),
-        R('pavia-phys',3,'University of Pavia','Physical Sciences for Innovative Technologies',L('https://apply.unipv.eu/','https://en.unipv.it/','University+of+Pavia'),
-          [['Балл IELTS не нашёл.',true],['Не нашёл.',true],['Не нашёл.',true],['EDiSU Pavia (Ломбардия).',true],['Программа есть в каталоге apply.unipv.eu, в официальном списке не подтверждена.',true]]),
 
         R('unifi-geo',0,'University of Florence','Geological Hazards and Environmental Sustainability',L('https://www.unifi.it/en/news/studying-english-florence','https://www.unifi.it/en','University+of+Florence'),
           [['Балл IELTS не нашёл.',true],['Не нашёл.',true],['Не нашёл.',true],dsuT,['Новая программа, первый семестр онлайн. Стоимость не нашёл.',true]]),
@@ -448,7 +444,13 @@ tr:last-child td{border-bottom:0}
       b.rows=b.rows.filter(function(r){return r.id!=='siena-bio'});
       b.events=b.events.filter(function(e){return e.row!=='siena-bio'});
     }
-    b.mig=6;
+    if((b.mig||0)<7){
+      /* removed by the user: IULM Fashion and Creative Industries, Pavia Physical Sciences for Innovative Technologies */
+      var gone7={'iulm-fashion':1,'pavia-phys':1};
+      b.rows=b.rows.filter(function(r){return !gone7[r.id]});
+      b.events=b.events.filter(function(e){return !gone7[e.row]});
+    }
+    b.mig=7;
     b.rows.forEach(function(r){if(!Array.isArray(r.links))r.links=linkSeed(r.id);if(!r.country)r.country='it'});
     return b;
   }
