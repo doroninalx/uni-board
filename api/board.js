@@ -5,7 +5,7 @@
 // Storage: Upstash Redis REST API. Vercel's Upstash integration sets KV_REST_API_URL / KV_REST_API_TOKEN
 // (older setups use UPSTASH_REDIS_REST_URL / UPSTASH_REDIS_REST_TOKEN).
 
-const crypto = require('crypto');
+import crypto from 'node:crypto';
 
 const KEY = 'uni-board:board';
 const MAX_BYTES = 2 * 1024 * 1024;
@@ -73,7 +73,7 @@ async function readBody(req) {
   return JSON.parse(Buffer.concat(chunks).toString('utf8') || 'null');
 }
 
-module.exports = async function handler(req, res) {
+export default async function handler(req, res) {
   const { url, token, password } = env();
   if (!url || !token) return send(res, 503, { error: 'storage-not-configured', found: storageVarNames(), hasPassword: !!password });
 
@@ -106,4 +106,4 @@ module.exports = async function handler(req, res) {
   } catch (e) {
     return send(res, 500, { error: 'server-error' });
   }
-};
+}
