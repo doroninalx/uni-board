@@ -137,9 +137,7 @@ tr:last-child td{border-bottom:0}
 .uni .del:hover{opacity:1;background:rgba(255,255,255,.6)}
 .uni .del.armed{opacity:1;background:#111;color:#fff;font-size:10px;font-weight:600}
 .prio{appearance:none;border:1px dashed #c9c9d3;background:none;border-radius:12px;padding:7px 14px;font-weight:500;font-size:12px;color:var(--sheet-muted);width:100%;cursor:pointer;text-align:left}
-.prio[data-p="high"]{background:#c6bdf6;color:#483c70;border:0;padding:8px 15px}
-.prio[data-p="mid"]{background:#daebf1;color:#364e58;border:0;padding:8px 15px}
-.prio[data-p="low"]{background:#eaeaea;color:#4c4c54;border:0;padding:8px 15px}
+.prio[data-p="high"],.prio[data-p="mid"],.prio[data-p="low"]{color:var(--ink)} /* no fill: same outline as "not set", only darker text */
 .prio option{color:#111;background:#fff}
 .none td{text-align:center;color:var(--sheet-muted);padding:28px}
 .tags{display:flex;flex-wrap:wrap;gap:6px}
