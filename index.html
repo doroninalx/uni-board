@@ -450,7 +450,12 @@ tr:last-child td{border-bottom:0}
       b.rows=b.rows.filter(function(r){return !gone7[r.id]});
       b.events=b.events.filter(function(e){return !gone7[e.row]});
     }
-    b.mig=7;
+    if((b.mig||0)<8){
+      /* user's request: University of Siena, Economics and Management goes to the very top */
+      var top=b.rows.filter(function(r){return r.id==='siena'});
+      b.rows=top.concat(b.rows.filter(function(r){return r.id!=='siena'}));
+    }
+    b.mig=8;
     b.rows.forEach(function(r){if(!Array.isArray(r.links))r.links=linkSeed(r.id);if(!r.country)r.country='it'});
     return b;
   }
