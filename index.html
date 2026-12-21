@@ -489,6 +489,8 @@ tr:last-child td{border-bottom:0}
 
   /* shared storage: /api/board on Vercel (see api/board.js). Without it the board works from localStorage only. */
   var PASS_KEY='uni-board-pass',DIRTY_KEY='uni-board-dirty';
+  /* absolute URL: a page opened as https://user:pass@host/ cannot fetch relative URLs */
+  var API=location.origin+'/api/board';
   var SY={online:false,pass:'',timer:null,busy:false,again:false,empty:false};
   try{SY.pass=localStorage.getItem(PASS_KEY)||''}catch(e){}
   function boardData(){return {rows:S.rows,events:S.events,seen:S.seen,mig:S.mig}}
@@ -517,7 +519,7 @@ tr:last-child td{border-bottom:0}
     if(SY.busy){SY.again=true;return}
     SY.busy=true;
     function done(){SY.busy=false;if(SY.again){SY.again=false;push()}}
-    fetch('/api/board',{method:'PUT',headers:{'Content-Type':'application/json','x-edit-password':SY.pass},body:JSON.stringify(boardData())})
+    fetch(API,{method:'PUT',headers:{'Content-Type':'application/json','x-edit-password':SY.pass},body:JSON.stringify(boardData())})
       .then(function(r){
         if(r.status===401){logout();updateAuthUi('Неверный пароль, войдите снова');return}
         if(!r.ok)throw new Error(r.status);
@@ -529,7 +531,7 @@ tr:last-child td{border-bottom:0}
   }
   function logout(){SY.pass='';try{localStorage.removeItem(PASS_KEY)}catch(e){}}
   function loadServer(){
-    fetch('/api/board',{cache:'no-store'})
+    fetch(API,{cache:'no-store'})
       .then(function(r){if(!r.ok)throw new Error(r.status);return r.json()})
       .then(function(j){
         SY.online=true;SY.empty=!j.data;
@@ -557,7 +559,7 @@ tr:last-child td{border-bottom:0}
     var pw=$('authPass').value;
     if(!pw){$('authMsg').textContent='Введите пароль.';return}
     $('authMsg').textContent='';
-    fetch('/api/board?check=1',{method:'POST',headers:{'x-edit-password':pw}})
+    fetch(API+'?check=1',{method:'POST',headers:{'x-edit-password':pw}})
       .then(function(r){
         if(r.status===401){$('authMsg').textContent='Неверный пароль.';return}
         if(r.status===503){$('authMsg').textContent='На сервере не подключено хранилище или пароль.';return}
