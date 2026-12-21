@@ -255,7 +255,7 @@ tr:last-child td{border-bottom:0}
     'Politecnico di Milano':'87','University of Bologna':'123','University of Milan':'270','University of Pisa':'341',
     'University of Pavia':'395','University of Florence':'409','University of Milano-Bicocca':'544','University of Siena':'572',
     'University of Brescia':'581','Università Politecnica delle Marche':'662','University of Bari Aldo Moro':'741–750',
-    'University of Messina':'761–770','Ca\' Foscari University of Venice':'600','University of Palermo':'801–850','University of Bergamo':'Нет в рейтинге','University of Insubria':'Нет в рейтинге'};
+    'University of Messina':'761–770','Ca\' Foscari University of Venice':'600','University of Palermo':'801–850','University of Padova':'204','University of Bergamo':'Нет в рейтинге','University of Insubria':'Нет в рейтинге'};
   function qsFor(uni){var v=QS[(uni||'').trim()];return v?{t:v,c:false}:{t:'',c:true}}
   var PRIO={'':'Не задан',high:'Высокий',mid:'Средний',low:'Низкий'};
 
@@ -293,6 +293,12 @@ tr:last-child td{border-bottom:0}
     var paD=['2026/27: заявка на портале вуза 15 апр – 20 июл 2026, Universitaly до 9 авг 2026 (в другом месте сайта 23 авг), зачисление продлили до 31 янв 2027. Даты на 2027/28 пока не опубликованы.',true];
     var paS=['ERSU Palermo: ISEE до €23 000, ISPE до €52 500. Заявка в 2026 была 5 июн – 22 июл. Сумму не нашёл.',true];
     var paT=['Для non-EU фиксированно по списку стран: €211, €267 или €378 в год, включая региональный налог €156. Либо по ISEE Parificato (2026/27).',false];
+
+    /* University of Padova: shared fields, A.Y. 2027/28 calls (fees and regional grant from 2026/27) */
+    var pdU='https://www.unipd.it/en/',pdM='Universit%C3%A0+degli+Studi+di+Padova+Via+8+Febbraio';
+    var pdI=['Английский B2. Точный балл IELTS указан в списке сертификатов вуза (PDF), его не проверял. Сертификат можно сдать до 31.07.2027.',true];
+    var pdS=['Padua International Excellence: €8 000 в год плюс освобождение от платы, до 3 лет, 73 места, рассматривают по заявке на программу (лучше в первом приёме). Ещё 100 полных освобождений от платы. Региональная Veneto: ISEE до €26 306, заявка до 30 сен.',true];
+    var pdT=['Для non-EU фиксированно: €2 790 (гуманитарные) или €2 990 (научные) в год, для бедных стран €930–997 (2026/27). К какой группе относится программа, не уточнял.',true];
 
     /* Politecnico di Milano */
     var pmU='https://www.polimi.it/en',pmL='https://www.polimi.it/en/education/laurea-programmes';
@@ -429,7 +435,19 @@ tr:last-child td{border-bottom:0}
         /* University of Palermo (UniPa), English track */
         R('unipa-egm',3,'University of Palermo','Economics and Global Markets (направление Economics and Finance)',L('https://www.unipa.it/mobilita/en/new-students/international-master-degrees/bachelor-degree-in-economics-and-global-markets/',paU,paM),[paI,paE,paD,paS,paT]),
         R('unipa-eicsd',3,'University of Palermo','Economics and International Cooperation for Sustainable Development',L('https://www.unipa.it/mobilita/en/new-students/international-master-degrees/',paU,paM),[paI,paE,paD,paS,paT]),
-        R('unipa-iie',3,'University of Palermo','Industrial and Information Engineering',L('https://www.unipa.it/mobilita/en/new-students/international-master-degrees/bachelor-degree-in-industrial-and-information-engineering/',paU,paM),[paI,paE,paD,paS,paT])
+        R('unipa-iie',3,'University of Palermo','Industrial and Information Engineering',L('https://www.unipa.it/mobilita/en/new-students/international-master-degrees/bachelor-degree-in-industrial-and-information-engineering/',paU,paM),[paI,paE,paD,paS,paT]),
+
+        /* University of Padova */
+        R('unipd-ecd',1,'University of Padova','Earth and Climate Dynamics',L('https://www.unipd.it/en/corsi-di-laurea/earth-and-climate-dynamics',pdU,pdM),
+          [pdI,
+           ['Открытый доступ с требованиями к документам, отборочного теста на странице нет.',true],
+           ['2027/28 уже идёт: второй приём для non-EU до 1 мар 2027 (первый был 15 сен – 15 ноя 2026). Подача на apply.unipd.it, сбор €60. Universitaly до 15 июл 2027.',false],
+           pdS,pdT]),
+        R('unipd-mafa',1,'University of Padova','Management, Finance and Business Analytics (MAFA), новая с 2027/28',L('https://www.unipd.it/en/corsi-di-laurea/management-finance-and-business-analytics',pdU,pdM),
+          [pdI,
+           ['Открытый доступ, но с проверочным тестом, какой именно, не указано. Программа ещё ждёт аккредитации.',true],
+           ['2027/28: приём для non-EU 7 янв – 7 мар 2027. Подача на apply.unipd.it, сбор €60. Universitaly до 15 июл 2027.',false],
+           pdS,pdT])
       ],
       events:[
         {id:'e1',date:'2026-07-20',title:'Universitaly: заявка на визу non-EU (2026/27)',row:'pavia'},
@@ -439,7 +457,10 @@ tr:last-child td{border-bottom:0}
         {id:'e10',date:'2027-06-03',title:'Polimi: срок записи результата CEnT-S (уточнить)',row:'polimi-es'},
         {id:'e12',date:'2026-12-20',title:'Messina: конец первого окна non-EU (Early Bird)',row:'unime-bm'},
         {id:'e13',date:'2027-03-19',title:'Messina: конец второго окна non-EU',row:'unime-bm'},
-        {id:'e15',date:'2027-05-08',title:'Messina: конец третьего окна non-EU',row:'unime-bm'}
+        {id:'e15',date:'2027-05-08',title:'Messina: конец третьего окна non-EU',row:'unime-bm'},
+        {id:'e16',date:'2027-03-01',title:'Padova Earth and Climate: конец второго приёма non-EU',row:'unipd-ecd'},
+        {id:'e17',date:'2027-01-07',title:'Padova MAFA: начало приёма non-EU',row:'unipd-mafa'},
+        {id:'e18',date:'2027-03-07',title:'Padova MAFA: конец приёма non-EU',row:'unipd-mafa'}
       ]
     };
   }
@@ -521,7 +542,12 @@ tr:last-child td{border-bottom:0}
       /* new University of Palermo rows: no entrance test, so into the IELTS-only group */
       moveAfter(['unipa-egm','unipa-eicsd','unipa-iie'],['unive-ims','univpm-escp','unime-law']);
     }
-    b.mig=11; /* 9: QS 2027 column (filled below for rows without 'qs'); bumping it makes the page save the board once */
+    if((b.mig||0)<12){
+      /* new University of Padova rows: Earth and Climate (no test) into the IELTS-only group, MAFA (assessment test) into the test group */
+      moveAfter(['unipd-ecd'],['unipa-iie','unive-ims','univpm-escp']);
+      moveAfter(['unipd-mafa'],['unimib-env','unimi-iple','unibo-bce']);
+    }
+    b.mig=12; /* 9: QS 2027 column (filled below for rows without 'qs'); bumping it makes the page save the board once */
     b.rows.forEach(function(r){if(!Array.isArray(r.links))r.links=linkSeed(r.id);if(!r.country)r.country='it';if(!r.qs||typeof r.qs!=='object')r.qs=qsFor(r.uni)});
     return b;
   }
