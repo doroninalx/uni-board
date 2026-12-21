@@ -343,8 +343,6 @@ tr:last-child td{border-bottom:0}
         R('insubria',2,'University of Insubria','Бакалавриата на английском не нашёл',L('','https://www.uninsubria.it/','University+of+Insubria+Varese'),
           [['—',true],['—',true],['—',true],['—',true],['Полностью на английском только магистратура. Linguistic and Cultural Mediation преподаётся на итальянском и английском.',true]]),
 
-        R('iulm-ccpr',1,'IULM','Corporate Communication and Public Relations',L('https://apply.iulm.it/en_GB/courses/course/32-ba-corporate-communication-and-public-relations','https://www.iulm.it/en','IULM+Milano'),
-          [['IELTS от 6.0, сертификат выдан после 1 янв 2025.',false],['Есть вступительный тест IULM, отбор по тесту и школьным оценкам. Формат теста не нашёл.',true],['2027/28: заявка через apply.iulm.it до 22 апр 2027, начало учёбы 20 сен 2027.',false],['Частный вуз. Стипендии Ломбардии есть на сайте, условия не смотрел.',true],['€9 306 в год для иностранцев (2026/27), сбор за заявку €60.',false]]),
         R('iulm-fashion',1,'IULM','Fashion and Creative Industries',L('https://www.iulm.it/en/offerta-formativa/corsi-di-lauree-triennali','https://www.iulm.it/en','IULM+Milano'),
           [['Вероятно IELTS от 6.0, как у других программ IULM.',true],['Не нашёл.',true],['Не нашёл.',true],['Не нашёл.',true],['Есть ли трек на английском, не подтверждено.',true]]),
 
@@ -396,7 +394,6 @@ tr:last-child td{border-bottom:0}
         {id:'e2',date:'2026-09-07',title:'DSU Toscana: заявка на стипендию (2026/27)',row:'siena'},
         {id:'e3',date:'2027-10-01',title:'Зачисление: последний срок по сайту программы',row:'pavia'},
         {id:'e8',date:'2027-04-01',title:'European Studies: заявка через KU Leuven',row:'unibo-es'},
-        {id:'e9',date:'2027-04-22',title:'IULM: заявка на Corporate Communication',row:'iulm-ccpr'},
         {id:'e10',date:'2027-06-03',title:'Polimi: срок записи результата CEnT-S (уточнить)',row:'polimi-es'},
         {id:'e12',date:'2026-12-20',title:'Messina: конец первого окна non-EU (Early Bird)',row:'unime-bm'},
         {id:'e13',date:'2027-03-19',title:'Messina: конец второго окна non-EU',row:'unime-bm'},
@@ -444,7 +441,12 @@ tr:last-child td{border-bottom:0}
       b.rows=b.rows.filter(function(r){return r.id!=='unicam-bb'});
       b.events=b.events.filter(function(e){return e.row!=='unicam-bb'&&e.id!=='e14'});
     }
-    b.mig=4;
+    if((b.mig||0)<5){
+      /* removed by the user: IULM, Corporate Communication and Public Relations (row and its deadline) */
+      b.rows=b.rows.filter(function(r){return r.id!=='iulm-ccpr'});
+      b.events=b.events.filter(function(e){return e.row!=='iulm-ccpr'&&e.id!=='e9'});
+    }
+    b.mig=5;
     b.rows.forEach(function(r){if(!Array.isArray(r.links))r.links=linkSeed(r.id);if(!r.country)r.country='it'});
     return b;
   }
