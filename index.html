@@ -205,11 +205,11 @@ tr:last-child td{border-bottom:0}
   <main class="main">
     <div class="head">
       <div class="head-l">
-        <h1>Universities &amp; Programs</h1>
+        <h1>🇮🇹 Universities &amp; Programs</h1>
         <span class="pill" id="countPill"></span>
       </div>
       <div class="head-r">
-        <button class="btn-dark" id="addRow">Добавить вуз</button>
+        <button class="btn-dark" id="addRow">Add university</button>
       </div>
     </div>
 
@@ -568,10 +568,9 @@ tr:last-child td{border-bottom:0}
   }
 
   function renderStats(){
-    function pl(n,a,b,c){return n+' '+(n%10===1&&n%100!==11?a:(n%10>=2&&n%10<=4&&(n%100<10||n%100>=20)?b:c))}
     var u={};S.rows.forEach(function(r){u[(r.uni||'').trim().toLowerCase()||r.id]=1});
     var n=Object.keys(u).length,m=S.rows.length;
-    $('countPill').textContent=pl(n,'вуз','вуза','вузов')+' · '+pl(m,'программа','программы','программ');
+    $('countPill').textContent=n+(n===1?' university':' universities')+' · '+m+(m===1?' program':' programs');
   }
 
   function cellHtml(r,f){
