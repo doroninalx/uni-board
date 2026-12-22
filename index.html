@@ -98,7 +98,10 @@ button{cursor:pointer}
     linear-gradient(177.6deg, rgb(226,216,250) 0%, rgb(221,208,248) 24%, rgb(232,208,243) 60%, rgb(245,214,234) 100%);
 }
 .head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 16px}
-.head{flex-shrink:0}
+.head,.seg{flex-shrink:0}
+.seg{display:inline-flex;align-self:flex-start;background:#fff;border-radius:11px;padding:3px;gap:2px}
+.seg button{background:none;border:0;border-radius:9px;padding:6px 14px;font-weight:500;font-size:12px;color:var(--sheet-muted)}
+.seg button[aria-selected="true"]{background:#eceaf8;color:var(--ink)}
 .head-l{display:flex;align-items:center;gap:10px;flex-wrap:wrap;min-width:0}
 .head h1{margin:0;font-weight:600;font-size:22px;color:var(--ink);letter-spacing:-.01em}
 .pill{background:#fff;color:var(--ink);border-radius:10px;padding:4px 10px;font-weight:500;font-size:11px}
@@ -139,7 +142,7 @@ tr:last-child td{border-bottom:0}
 .prio{appearance:none;border:1px dashed #c9c9d3;background:none;border-radius:12px;padding:7px 14px;font-weight:500;font-size:12px;color:var(--sheet-muted);width:100%;cursor:pointer;text-align:left}
 .prio[data-p="high"],.prio[data-p="mid"],.prio[data-p="low"]{color:var(--ink)} /* no fill: same outline as "not set", only darker text */
 .prio option{color:#111;background:#fff}
-.none td{text-align:center;color:var(--sheet-muted);padding:28px}
+.none td{text-align:left;color:var(--sheet-muted);padding:28px 14px}
 .tags{display:flex;flex-wrap:wrap;gap:6px}
 .tagw{display:inline-flex;align-items:center;border-radius:10px;font-weight:500;font-size:12px;background:#f3f3f6;color:#55555e}
 .tag{color:inherit;text-decoration:none;padding:5px 2px 5px 10px;border-radius:10px 0 0 10px}
@@ -203,12 +206,16 @@ tr:last-child td{border-bottom:0}
   <main class="main">
     <div class="head">
       <div class="head-l">
-        <h1>🇮🇹 Universities &amp; Programs</h1>
+        <h1><span id="flag">🇮🇹</span> Universities &amp; Programs</h1>
         <span class="pill" id="countPill"></span>
       </div>
       <div class="head-r">
         <button class="btn-dark" id="addRow">Add university</button>
       </div>
+    </div>
+    <div class="seg" role="tablist" aria-label="Страна" id="tabs">
+      <button type="button" role="tab" data-tab="it" aria-selected="true">🇮🇹 Италия</button>
+      <button type="button" role="tab" data-tab="de" aria-selected="false">🇩🇪 Германия</button>
     </div>
 
     <div class="sheet">
@@ -598,7 +605,10 @@ tr:last-child td{border-bottom:0}
     return [];
   }
   S.hidden={};
-  S.filter='all'; /* country filter UI was removed; kept so all rows show */
+  /* country tab: 'it' or 'de', remembered on this device only */
+  var TAB_KEY='uni-board-tab';
+  S.filter='it';
+  try{if(localStorage.getItem(TAB_KEY)==='de')S.filter='de'}catch(e){}
   var t0=parse(TODAY);
   S.view={y:t0.getFullYear(),m:t0.getMonth()};
   S.sel=TODAY;
@@ -649,7 +659,7 @@ tr:last-child td{border-bottom:0}
   }
   function rowById(id){for(var i=0;i<S.rows.length;i++){if(S.rows[i].id===id)return S.rows[i]}return null}
   function colorOf(id){var r=rowById(id);return r?PAL[r.pal%PAL.length].dot:'#d6d6dc'}
-  function visibleEvents(){return S.events.filter(function(e){if(S.filter==='all')return true;var r=rowById(e.row);return !!r&&r.country===S.filter})}
+  function visibleEvents(){return S.events.filter(function(e){var r=rowById(e.row);return !r||r.country===S.filter})}
   function $(id){return document.getElementById(id)}
 
   /* calendar */
@@ -706,8 +716,9 @@ tr:last-child td{border-bottom:0}
   }
 
   function renderStats(){
-    var u={};S.rows.forEach(function(r){u[(r.uni||'').trim().toLowerCase()||r.id]=1});
-    var n=Object.keys(u).length,m=S.rows.length;
+    var rows=S.rows.filter(function(r){return r.country===S.filter});
+    var u={};rows.forEach(function(r){u[(r.uni||'').trim().toLowerCase()||r.id]=1});
+    var n=Object.keys(u).length,m=rows.length;
     $('countPill').textContent=n+(n===1?' university':' universities')+' · '+m+(m===1?' program':' programs');
   }
 
@@ -740,7 +751,7 @@ tr:last-child td{border-bottom:0}
   }
 
   function renderTable(){
-    var rows=S.rows.filter(function(r){return S.filter==='all'||r.country===S.filter});
+    var rows=S.rows.filter(function(r){return r.country===S.filter});
     /* shown by priority: high, mid, low, not set; inside a priority the saved order (exam groups) stays */
     rows=rows.map(function(r,i){return {r:r,i:i}}).sort(function(a,b){return prank(a.r)-prank(b.r)||a.i-b.i}).map(function(x){return x.r});
     if(!rows.length){$('tbody').innerHTML='<tr class="none"><td colspan="10">Нет вузов в этой стране.</td></tr>';return}
@@ -855,7 +866,7 @@ tr:last-child td{border-bottom:0}
   });
 
   $('addRow').onclick=function(){
-    var r={id:'r'+Date.now(),pal:S.rows.length,uni:'',prog:'',prio:'',comment:'',links:[],country:'it'};
+    var r={id:'r'+Date.now(),pal:S.rows.length,uni:'',prog:'',prio:'',comment:'',links:[],country:S.filter};
     FIELDS.forEach(function(f){r[f]={t:'',c:true}});r.qs={t:'',c:true};
     S.rows.push(r);
     save();renderLegend();renderStats();renderTable();
@@ -867,9 +878,22 @@ tr:last-child td{border-bottom:0}
     var s=e.target.closest('.ctry');if(!s)return;
     var r=rowOf(s);if(!r)return;
     r.country=s.value;save();
-    if(S.filter!=='all')renderTable();
-    renderCal();renderList();
+    renderStats();renderTable();renderCal();renderList();
   });
+
+  function syncTabs(){
+    Array.prototype.forEach.call($('tabs').querySelectorAll('[data-tab]'),function(b){
+      b.setAttribute('aria-selected',String(b.getAttribute('data-tab')===S.filter));
+    });
+    $('flag').textContent=S.filter==='de'?'🇩🇪':'🇮🇹';
+  }
+  $('tabs').addEventListener('click',function(e){
+    var b=e.target.closest('[data-tab]');if(!b)return;
+    S.filter=b.getAttribute('data-tab');
+    try{localStorage.setItem(TAB_KEY,S.filter)}catch(err){}
+    syncTabs();renderStats();renderTable();renderCal();renderList();
+  });
+  syncTabs();
 
   /* link tags */
   $('tbody').addEventListener('click',function(e){
