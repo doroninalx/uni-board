@@ -126,7 +126,7 @@ button{cursor:pointer}
 
 .sheet{background:var(--sheet);border-radius:16px;overflow:hidden;min-width:0;flex:1;min-height:0;display:flex;flex-direction:column}
 .scroll{overflow:auto;flex:1;min-height:0;scrollbar-width:thin}
-table{border-collapse:separate;border-spacing:0;width:100%;min-width:1930px;table-layout:fixed}
+table{border-collapse:separate;border-spacing:0;width:100%;min-width:2130px;table-layout:fixed}
 th{position:sticky;top:0;z-index:2;text-align:left;font-weight:500;font-size:11px;color:var(--sheet-muted);padding:14px 12px;border-bottom:1px solid var(--hair);background:var(--sheet);vertical-align:bottom}
 td{padding:12px;vertical-align:top;border-bottom:1px solid var(--hair);font-size:12.5px;line-height:1.5;color:var(--sheet-text)}
 tr:last-child td{border-bottom:0}
@@ -227,7 +227,7 @@ tr:last-child td{border-bottom:0}
     <div class="sheet">
       <div class="scroll">
         <table>
-          <colgroup><col style="width:220px"><col style="width:130px"><col style="width:230px"><col style="width:210px"><col style="width:210px"><col style="width:230px"><col style="width:230px"><col style="width:210px"><col style="width:140px"><col style="width:220px"></colgroup>
+          <colgroup><col style="width:220px"><col style="width:130px"><col style="width:230px"><col style="width:210px"><col style="width:210px"><col style="width:230px"><col style="width:230px"><col style="width:210px"><col style="width:140px"><col style="width:200px"><col style="width:220px"></colgroup>
           <thead><tr>
             <th scope="col">Университет</th>
             <th scope="col">Приоритет</th>
@@ -237,7 +237,8 @@ tr:last-child td{border-bottom:0}
             <th scope="col">Дедлайны для non-EU с визой</th>
             <th scope="col">Региональные стипендии DSU</th>
             <th scope="col">Стоимость обучения на 2026/27</th>
-            <th scope="col">Рейтинг QS 2027</th>
+            <th scope="col">Рейтинг QS 2027, общий</th>
+            <th scope="col">Рейтинг QS 2026, по программе</th>
             <th scope="col">Комментарий</th>
           </tr></thead>
           <tbody id="tbody"></tbody>
@@ -268,6 +269,28 @@ tr:last-child td{border-bottom:0}
     'University of Brescia':'581','Università Politecnica delle Marche':'662','University of Bari Aldo Moro':'741–750',
     'University of Messina':'761–770','Ca\' Foscari University of Venice':'600','University of Palermo':'801–850','University of Padova':'204','University of Genoa':'502','University of Naples Parthenope':'1001–1200','University of Teramo':'Нет в рейтинге','University of Bergamo':'Нет в рейтинге','University of Insubria':'Нет в рейтинге'};
   function qsFor(uni){var v=QS[(uni||'').trim()];return v?{t:v,c:false}:{t:'',c:true}}
+  /* QS World University Rankings by Subject 2026 (topuniversities.com, published 25 Mar 2026), by row id.
+     The subject closest to the programme is our choice; [subject, place], NR = university is not in that subject list. */
+  var NR='нет в рейтинге',BUS='Business',ECO='Economics',POL='Politics',ENV='Environmental Sciences',ENG='Engineering and Technology',EM='Earth and Marine Sciences';
+  var QSP={
+    'polimi-es':[[ENG,'20']],'polimi-pe':[['Chemical Engineering','32']],'polimi-id':[['Art and Design','7']],
+    'unibo-ef':[[ECO,'78']],'unibo-clet':[['Hospitality and Leisure','51–100'],[ECO,'78']],'unibo-eposs':[[ECO,'78'],[POL,'70']],
+    'unibo-clame':[[BUS,'126'],[ECO,'78']],'unibo-is':[[POL,'70']],'unibo-es':[[POL,'70']],'unibo-bce':[['Civil Engineering','101–150']],
+    'unimi-anc':[['Classics and Ancient History','51–150']],'unimi-econ':[[ECO,'251–300']],'unimi-iple':[[POL,'101–150'],['Law','101–150'],[ECO,'251–300']],
+    'unimib-phys':[['Physics','151–200']],'unimib-env':[[ECO,'451–500'],[ENV,'501–550']],
+    'unibs-be':[[BUS,NR],[ECO,NR]],'unibg-ba':[[BUS,NR]],
+    'pavia':[[POL,NR]],'pavia-ai':[['Data Science and AI',NR]],
+    'unifi-geo':[['Geology','151–200']],'unipi-mbe':[[BUS,NR],[ECO,'401–450']],'unipi-iph':[['Arts and Humanities','237']],
+    'siena':[[ECO,'351–400'],[BUS,NR]],
+    'unime-bm':[[BUS,NR]],'unime-ce':[['Civil Engineering',NR]],'unime-da':[['Data Science and AI',NR]],'unime-hie':[[ENG,NR]],
+    'unime-mb':[[EM,NR]],'unime-pol':[[POL,NR]],'unime-law':[['Law',NR]],
+    'univpm-escp':[[ENV,NR]],'uniba-esgc':[[ENV,'501–550'],[EM,NR]],
+    'unive-ims':[['Arts and Humanities','128']],'unive-bam':[[BUS,'401–450']],'unive-eb':[[ECO,'201–250'],[BUS,'401–450']],'unive-dm':[[BUS,'401–450']],
+    'unipa-egm':[[ECO,NR]],'unipa-eicsd':[[ECO,NR]],'unipa-iie':[[ENG,NR]],
+    'unipd-ecd':[[EM,'51–100']],'unipd-mafa':[[BUS,'401–450']],
+    'unite-bm':[[BUS,NR]],'unige-ce':[['Computer Science','301–350']],'uniparth-ba':[[BUS,NR]]
+  };
+  function qspFor(id){return QSP.hasOwnProperty(id)?{t:QSP[id].map(function(x){return x[0]+': '+x[1]}).join('\n'),c:false}:{t:'',c:true}}
   var PRIO={'':'Не задан',high:'Высокий',mid:'Средний',low:'Низкий'};
   var PRANK={high:0,mid:1,low:2}; /* display order of priorities; not set goes last */
   function prank(r){return PRANK.hasOwnProperty(r.prio)?PRANK[r.prio]:3}
@@ -589,8 +612,8 @@ tr:last-child td{border-bottom:0}
       /* new Teramo, Genoa and Parthenope rows: open access, so into the IELTS-only group */
       moveAfter(['unite-bm','unige-ce','uniparth-ba'],['unipd-ecd','unipa-iie','unive-ims']);
     }
-    b.mig=13; /* 9: QS 2027 column (filled below for rows without 'qs'); bumping it makes the page save the board once */
-    b.rows.forEach(function(r){if(!Array.isArray(r.links))r.links=linkSeed(r.id);if(!r.country)r.country='it';if(!r.qs||typeof r.qs!=='object')r.qs=qsFor(r.uni)});
+    b.mig=14; /* 9: QS 2027 column, 14: QS by subject column (filled below for rows without 'qs' / 'qsp'); bumping it makes the page save the board once */
+    b.rows.forEach(function(r){if(!Array.isArray(r.links))r.links=linkSeed(r.id);if(!r.country)r.country='it';if(!r.qs||typeof r.qs!=='object')r.qs=qsFor(r.uni);if(!r.qsp||typeof r.qsp!=='object')r.qsp=qspFor(r.id)});
     return b;
   }
   var S=clone(SEED);
@@ -767,7 +790,7 @@ tr:last-child td{border-bottom:0}
     var rows=shownRows();
     /* shown by priority: high, mid, low, not set; inside a priority the saved order (exam groups) stays */
     rows=rows.map(function(r,i){return {r:r,i:i}}).sort(function(a,b){return prank(a.r)-prank(b.r)||a.i-b.i}).map(function(x){return x.r});
-    if(!rows.length){$('tbody').innerHTML='<tr class="none"><td colspan="10">'+(S.day?'На '+fmt(S.day)+' нет программ с дедлайном.':'Нет вузов в этой стране.')+'</td></tr>';return}
+    if(!rows.length){$('tbody').innerHTML='<tr class="none"><td colspan="11">'+(S.day?'На '+fmt(S.day)+' нет программ с дедлайном.':'Нет вузов в этой стране.')+'</td></tr>';return}
     $('tbody').innerHTML=rows.map(function(r){
       var p=PAL[r.pal%PAL.length];
       return '<tr data-id="'+esc(r.id)+'">'+
@@ -783,6 +806,7 @@ tr:last-child td{border-bottom:0}
         linksCell(r,p)+
         FIELDS.map(function(f){return cellHtml(r,f)}).join('')+
         cellHtml(r,'qs')+
+        cellHtml(r,'qsp')+
         '<td><div class="cell" contenteditable="true" spellcheck="false" data-f="comment" data-ph="Ваш комментарий">'+esc(r.comment)+'</div></td>'+
       '</tr>';
     }).join('');
@@ -862,7 +886,7 @@ tr:last-child td{border-bottom:0}
     var c=e.target.closest('.cell');if(!c)return;
     var r=rowOf(c);if(!r)return;
     var f=c.getAttribute('data-f'),v=c.innerText.replace(/\u00a0/g,' ').replace(/\n+$/,'');
-    if(FIELDS.indexOf(f)>=0||f==='qs')r[f].t=v;else r[f]=v;
+    if(FIELDS.indexOf(f)>=0||f==='qs'||f==='qsp')r[f].t=v;else r[f]=v;
     save();
   });
   $('tbody').addEventListener('focusout',function(e){
@@ -907,7 +931,7 @@ tr:last-child td{border-bottom:0}
 
   $('addRow').onclick=function(){
     var r={id:'r'+Date.now(),pal:S.rows.length,uni:'',prog:'',prio:'',comment:'',links:[],country:S.filter};
-    FIELDS.forEach(function(f){r[f]={t:'',c:true}});r.qs={t:'',c:true};
+    FIELDS.forEach(function(f){r[f]={t:'',c:true}});r.qs={t:'',c:true};r.qsp={t:'',c:true};
     S.rows.push(r);
     if(S.day){S.day=null;applyDay()} /* a new row has no deadlines yet, so the date filter would hide it */
     save();renderLegend();renderStats();renderTable();
