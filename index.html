@@ -47,6 +47,10 @@ button{cursor:pointer}
 /* mini calendar */
 .wd,.days{display:grid;grid-template-columns:repeat(7,1fr);gap:2px 0}
 .wd span{font-weight:500;font-size:10px;color:var(--text);text-align:center;padding:4px 0}
+.btn-reset{background:var(--line);color:#f1f1f1;border:0;border-radius:7px;padding:0 6px;height:21px;font-weight:500;font-size:10.5px}
+#calTitle{white-space:nowrap}
+.btn-reset:hover{background:#3a3a3a}
+.btn-reset[hidden]{display:none}
 .day{position:relative;aspect-ratio:1;border:0;border-radius:50%;background:none;font-weight:500;font-size:11px;color:#f1f1f1;padding:0}
 .day.out{color:var(--muted)}
 .day:hover{background:#222}
@@ -102,12 +106,8 @@ button{cursor:pointer}
     linear-gradient(177.6deg, rgb(226,216,250) 0%, rgb(221,208,248) 24%, rgb(232,208,243) 60%, rgb(245,214,234) 100%);
 }
 .head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 16px}
-.head,.tools{flex-shrink:0}
-.tools{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
-.btn-all{background:#fff;color:var(--ink);border:0;border-radius:11px;padding:9px 14px;font-weight:500;font-size:12px}
-.btn-all:hover{background:#eceaf8}
-.btn-all[hidden]{display:none}
-.seg{display:inline-flex;background:#fff;border-radius:11px;padding:3px;gap:2px}
+.head,.seg{flex-shrink:0}
+.seg{display:inline-flex;align-self:flex-start;background:#fff;border-radius:11px;padding:3px;gap:2px}
 .seg button{background:none;border:0;border-radius:9px;padding:6px 14px;font-weight:500;font-size:12px;color:var(--sheet-muted)}
 .seg button[aria-selected="true"]{background:#eceaf8;color:var(--ink)}
 .head-l{display:flex;align-items:center;gap:10px;flex-wrap:wrap;min-width:0}
@@ -186,7 +186,8 @@ tr:last-child td{border-bottom:0}
     <section class="card" aria-label="Календарь">
       <div class="card-h">
         <h2 class="card-t" id="calTitle"></h2>
-        <div style="display:flex;gap:6px">
+        <div style="display:flex;align-items:center;gap:2px">
+          <button type="button" class="btn-reset" id="resetDay" hidden>Сбросить</button>
           <button class="icon-btn" id="prevM" aria-label="Предыдущий месяц"><svg viewBox="0 0 13 13" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2.5 4 6.5l4 4"/></svg></button>
           <button class="icon-btn" id="nextM" aria-label="Следующий месяц"><svg viewBox="0 0 13 13" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m5 2.5 4 4-4 4"/></svg></button>
         </div>
@@ -221,12 +222,9 @@ tr:last-child td{border-bottom:0}
         <button class="btn-dark" id="addRow">Add university</button>
       </div>
     </div>
-    <div class="tools">
     <div class="seg" role="tablist" aria-label="Страна" id="tabs">
       <button type="button" role="tab" data-tab="it" aria-selected="true">🇮🇹 Италия</button>
       <button type="button" role="tab" data-tab="de" aria-selected="false">🇩🇪 Германия</button>
-    </div>
-    <button type="button" class="btn-all" id="showAll" hidden>← Все программы</button>
     </div>
 
     <div class="sheet">
@@ -812,11 +810,11 @@ tr:last-child td{border-bottom:0}
     selectDate(k);applyDay();
   });
   function applyDay(){
-    $('showAll').hidden=!S.day;
+    $('resetDay').hidden=!S.day;
     renderList();renderStats();renderTable();
     document.querySelector('.scroll').scrollTop=0;
   }
-  $('showAll').onclick=function(){S.day=null;applyDay()};
+  $('resetDay').onclick=function(){S.day=null;applyDay()};
   /* scroll the table so the row sits right under the sticky column header */
   function scrollToRow(rowId){
     var tr=Array.prototype.filter.call($('tbody').children,function(t){return t.getAttribute('data-id')===rowId})[0];
