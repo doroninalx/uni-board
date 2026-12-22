@@ -102,8 +102,12 @@ button{cursor:pointer}
     linear-gradient(177.6deg, rgb(226,216,250) 0%, rgb(221,208,248) 24%, rgb(232,208,243) 60%, rgb(245,214,234) 100%);
 }
 .head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 16px}
-.head,.seg{flex-shrink:0}
-.seg{display:inline-flex;align-self:flex-start;background:#fff;border-radius:11px;padding:3px;gap:2px}
+.head,.tools{flex-shrink:0}
+.tools{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.btn-all{background:#fff;color:var(--ink);border:0;border-radius:11px;padding:9px 14px;font-weight:500;font-size:12px}
+.btn-all:hover{background:#eceaf8}
+.btn-all[hidden]{display:none}
+.seg{display:inline-flex;background:#fff;border-radius:11px;padding:3px;gap:2px}
 .seg button{background:none;border:0;border-radius:9px;padding:6px 14px;font-weight:500;font-size:12px;color:var(--sheet-muted)}
 .seg button[aria-selected="true"]{background:#eceaf8;color:var(--ink)}
 .head-l{display:flex;align-items:center;gap:10px;flex-wrap:wrap;min-width:0}
@@ -217,9 +221,12 @@ tr:last-child td{border-bottom:0}
         <button class="btn-dark" id="addRow">Add university</button>
       </div>
     </div>
+    <div class="tools">
     <div class="seg" role="tablist" aria-label="Страна" id="tabs">
       <button type="button" role="tab" data-tab="it" aria-selected="true">🇮🇹 Италия</button>
       <button type="button" role="tab" data-tab="de" aria-selected="false">🇩🇪 Германия</button>
+    </div>
+    <button type="button" class="btn-all" id="showAll" hidden>← Все программы</button>
     </div>
 
     <div class="sheet">
@@ -616,6 +623,7 @@ tr:last-child td{border-bottom:0}
   var t0=parse(TODAY);
   S.view={y:t0.getFullYear(),m:t0.getMonth()};
   S.sel=TODAY;
+  S.day=null; /* date filter: only programmes and deadlines of this day; null = all */
 
   /* shared storage: /api/board on Vercel (see api/board.js). The whole site is behind the browser password prompt
      (middleware.js), and the browser sends that login with every request, so saving needs no separate sign-in.
@@ -664,6 +672,10 @@ tr:last-child td{border-bottom:0}
   function rowById(id){for(var i=0;i<S.rows.length;i++){if(S.rows[i].id===id)return S.rows[i]}return null}
   function colorOf(id){var r=rowById(id);return r?PAL[r.pal%PAL.length].dot:'#d6d6dc'}
   function visibleEvents(){return S.events.filter(function(e){var r=rowById(e.row);return !r||r.country===S.filter})}
+  function shownRows(){
+    var on={};if(S.day)S.events.forEach(function(e){if(e.date===S.day)on[e.row]=1});
+    return S.rows.filter(function(r){return r.country===S.filter&&(!S.day||on[r.id]===1)});
+  }
   function $(id){return document.getElementById(id)}
 
   /* calendar */
@@ -700,10 +712,10 @@ tr:last-child td{border-bottom:0}
   }
 
   function renderList(){
-    var ev=visibleEvents().slice().sort(function(a,b){return a.date<b.date?-1:a.date>b.date?1:0});
+    var ev=visibleEvents().filter(function(e){return !S.day||e.date===S.day}).sort(function(a,b){return a.date<b.date?-1:a.date>b.date?1:0});
     var onSel=ev.filter(function(e){return e.date===S.sel}).length;
     $('selInfo').textContent=fmt(S.sel)+(onSel?': дедлайнов '+onSel:': дедлайнов нет');
-    if(!ev.length){$('evList').innerHTML='<li><p class="empty">Дедлайнов пока нет. Добавьте первый ниже.</p></li>';return}
+    if(!ev.length){$('evList').innerHTML=S.day?'':'<li><p class="empty">Дедлайнов пока нет. Добавьте первый ниже.</p></li>';return}
     $('evList').innerHTML=ev.map(function(e){
       var r=rowById(e.row);
       var past=e.date<TODAY;
@@ -722,7 +734,7 @@ tr:last-child td{border-bottom:0}
   }
 
   function renderStats(){
-    var rows=S.rows.filter(function(r){return r.country===S.filter});
+    var rows=shownRows();
     var u={};rows.forEach(function(r){u[(r.uni||'').trim().toLowerCase()||r.id]=1});
     var n=Object.keys(u).length,m=rows.length;
     $('countPill').textContent=n+(n===1?' university':' universities')+' · '+m+(m===1?' program':' programs');
@@ -757,10 +769,10 @@ tr:last-child td{border-bottom:0}
   }
 
   function renderTable(){
-    var rows=S.rows.filter(function(r){return r.country===S.filter});
+    var rows=shownRows();
     /* shown by priority: high, mid, low, not set; inside a priority the saved order (exam groups) stays */
     rows=rows.map(function(r,i){return {r:r,i:i}}).sort(function(a,b){return prank(a.r)-prank(b.r)||a.i-b.i}).map(function(x){return x.r});
-    if(!rows.length){$('tbody').innerHTML='<tr class="none"><td colspan="10">Нет вузов в этой стране.</td></tr>';return}
+    if(!rows.length){$('tbody').innerHTML='<tr class="none"><td colspan="10">'+(S.day?'На '+fmt(S.day)+' нет программ с дедлайном.':'Нет вузов в этой стране.')+'</td></tr>';return}
     $('tbody').innerHTML=rows.map(function(r){
       var p=PAL[r.pal%PAL.length];
       return '<tr data-id="'+esc(r.id)+'">'+
@@ -793,8 +805,18 @@ tr:last-child td{border-bottom:0}
     renderCal();renderList();
   }
   $('days').addEventListener('click',function(e){
-    var b=e.target.closest('[data-d]');if(b)selectDate(b.getAttribute('data-d'));
+    var b=e.target.closest('[data-d]');if(!b)return;
+    var k=b.getAttribute('data-d');
+    /* a second click on the filtered day clears the filter */
+    S.day=S.day===k?null:k;
+    selectDate(k);applyDay();
   });
+  function applyDay(){
+    $('showAll').hidden=!S.day;
+    renderList();renderStats();renderTable();
+    document.querySelector('.scroll').scrollTop=0;
+  }
+  $('showAll').onclick=function(){S.day=null;applyDay()};
   /* scroll the table so the row sits right under the sticky column header */
   function scrollToRow(rowId){
     var tr=Array.prototype.filter.call($('tbody').children,function(t){return t.getAttribute('data-id')===rowId})[0];
@@ -819,7 +841,7 @@ tr:last-child td{border-bottom:0}
     if(x){armDelete(x,function(){
       var id=x.getAttribute('data-delev');
       S.events=S.events.filter(function(v){return v.id!==id});
-      save();renderCal();renderList();renderStats();
+      save();renderCal();renderList();renderStats();if(S.day)renderTable();
     })}
   });
 
@@ -836,7 +858,7 @@ tr:last-child td{border-bottom:0}
     $('evMsg').textContent='';
     S.events.push({id:'c'+Date.now(),date:d,title:t,row:$('evUni').value});
     $('evTitle').value='';
-    save();selectDate(d);renderStats();
+    save();if(S.day)S.day=d;selectDate(d);applyDay();
   });
 
   /* table editing */
@@ -892,6 +914,7 @@ tr:last-child td{border-bottom:0}
     var r={id:'r'+Date.now(),pal:S.rows.length,uni:'',prog:'',prio:'',comment:'',links:[],country:S.filter};
     FIELDS.forEach(function(f){r[f]={t:'',c:true}});r.qs={t:'',c:true};
     S.rows.push(r);
+    if(S.day){S.day=null;applyDay()} /* a new row has no deadlines yet, so the date filter would hide it */
     save();renderLegend();renderStats();renderTable();
     var el=$('tbody').querySelector('tr[data-id="'+r.id+'"] [data-f="uni"]');
     if(el)el.focus();
@@ -914,7 +937,7 @@ tr:last-child td{border-bottom:0}
     var b=e.target.closest('[data-tab]');if(!b)return;
     S.filter=b.getAttribute('data-tab');
     try{localStorage.setItem(TAB_KEY,S.filter)}catch(err){}
-    syncTabs();renderStats();renderTable();renderCal();renderList();
+    S.day=null;syncTabs();renderCal();applyDay();
   });
   syncTabs();
 
