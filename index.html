@@ -789,9 +789,26 @@ tr:last-child td{border-bottom:0}
   $('days').addEventListener('click',function(e){
     var b=e.target.closest('[data-d]');if(b)selectDate(b.getAttribute('data-d'));
   });
+  /* scroll the table so the row sits right under the sticky column header */
+  function scrollToRow(rowId){
+    var tr=Array.prototype.filter.call($('tbody').children,function(t){return t.getAttribute('data-id')===rowId})[0];
+    if(!tr)return;
+    var box=tr.closest('.scroll'),head=box.querySelector('thead');
+    var smooth=window.matchMedia('(prefers-reduced-motion:no-preference)').matches?'smooth':'auto';
+    var top=box.scrollTop+tr.getBoundingClientRect().top-box.getBoundingClientRect().top-head.offsetHeight;
+    /* one column on phones: bring the table itself on screen first */
+    if(window.matchMedia('(max-width:860px)').matches)window.scrollTo({top:window.scrollY+box.closest('.main').getBoundingClientRect().top,behavior:smooth});
+    box.scrollTo({top:top,left:0,behavior:smooth});
+  }
   $('evList').addEventListener('click',function(e){
     var g=e.target.closest('[data-go]');
-    if(g){selectDate(g.getAttribute('data-go'));return}
+    if(g){
+      var id=g.closest('.ev').getAttribute('data-id');
+      var ev=S.events.filter(function(v){return v.id===id})[0];
+      selectDate(g.getAttribute('data-go'));
+      if(ev)scrollToRow(ev.row);
+      return;
+    }
     var x=e.target.closest('[data-delev]');
     if(x){armDelete(x,function(){
       var id=x.getAttribute('data-delev');
