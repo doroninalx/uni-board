@@ -267,7 +267,7 @@ tr:last-child td{border-bottom:0}
     'Politecnico di Milano':'87','University of Bologna':'123','University of Milan':'270','University of Pisa':'341',
     'University of Pavia':'395','University of Florence':'409','University of Milano-Bicocca':'544','University of Siena':'572',
     'University of Brescia':'581','Università Politecnica delle Marche':'662','University of Bari Aldo Moro':'741–750',
-    'University of Messina':'761–770','Ca\' Foscari University of Venice':'600','University of Palermo':'801–850','University of Padova':'204','University of Genoa':'502','University of Naples Parthenope':'1001–1200','University of Teramo':'Нет в рейтинге','University of Bergamo':'Нет в рейтинге','University of Insubria':'Нет в рейтинге'};
+    'University of Messina':'761–770','Ca\' Foscari University of Venice':'600','University of Palermo':'801–850','University of Padova':'204','University of Genoa':'502','University of Naples Parthenope':'1001–1200','University of Teramo':'Нет в рейтинге','University of Rome Tor Vergata':'342','University of Cassino and Southern Lazio':'1001–1200','University of Bergamo':'Нет в рейтинге','University of Insubria':'Нет в рейтинге'};
   function qsFor(uni){var v=QS[(uni||'').trim()];return v?{t:v,c:false}:{t:'',c:true}}
   /* QS World University Rankings by Subject 2026 (topuniversities.com, published 25 Mar 2026), by row id.
      The subject closest to the programme is our choice; [subject, place], NR = university is not in that subject list. */
@@ -288,7 +288,8 @@ tr:last-child td{border-bottom:0}
     'unive-ims':[['Arts and Humanities','128']],'unive-bam':[[BUS,'401–450']],'unive-eb':[[ECO,'201–250'],[BUS,'401–450']],'unive-dm':[[BUS,'401–450']],
     'unipa-egm':[[ECO,NR]],'unipa-eicsd':[[ECO,NR]],'unipa-iie':[[ENG,NR]],
     'unipd-ecd':[[EM,'51–100']],'unipd-mafa':[[BUS,'401–450']],
-    'unite-bm':[[BUS,NR]],'unige-ce':[['Computer Science','301–350']],'uniparth-ba':[[BUS,NR]]
+    'unite-bm':[[BUS,NR]],'unige-ce':[['Computer Science','301–350']],'uniparth-ba':[[BUS,NR]],
+    'uniroma2-es':[[ENG,'364']],'unicas-eds':[[ECO,NR]],'unicas-eb':[[ECO,NR],[BUS,NR]]
   };
   function qspFor(id){return QSP.hasOwnProperty(id)?{t:QSP[id].map(function(x){return x[0]+': '+x[1]}).join('\n'),c:false}:{t:'',c:true}}
   var PRIO={'':'Не задан',high:'Высокий',mid:'Средний',low:'Низкий'};
@@ -321,6 +322,13 @@ tr:last-child td{border-bottom:0}
     var vfU='https://www.unive.it/';
     var vfS=['Региональная стипендия Veneto: ISEE до €26 306, ISPE до €43 126, заявка до 30 сен (2026/27). Non-EU считаются «fuori sede», нужно снимать жильё от 10 месяцев. Сумма по условиям конкурса, не уточнял.',true];
     var vfT=['Для non-EU фиксированно, без ISEE: €700, €1 300 или €2 100 в год в зависимости от гражданства (2026/27).',false];
+
+    /* University of Cassino: shared fields */
+    var caU='https://www.unicas.it/',caM='Universit%C3%A0+degli+Studi+di+Cassino+Campus+Folcara';
+    var caI=['IELTS от 5.5. Сертификат должен проверяться онлайн.',false];
+    var caE=['Экзамена нет, отбор по документам: средний балл аттестата и математика от 70%, аттестат не старше 5 лет. На 2026/27 брали только родившихся в 2001–2008 годах, на 2027/28 нужно уточнить.',true];
+    var caS=['Стипендия LazioDiSCo при низком доходе семьи: до €5 231 в год, освобождение от оплаты, жильё в общежитии. Подавать после зачисления. Сумма на 2027/28 может измениться.',true];
+    var caT=['Для non-EU фиксированно по группе страны: €600, €1 000 или €1 400 в год, плюс €156 (региональный налог и гербовый сбор).',false];
 
     /* University of Palermo (UniPa): shared fields, data for 2026/27 */
     var paU='https://www.unipa.it/',paM='Universit%C3%A0+degli+Studi+di+Palermo+Viale+delle+Scienze';
@@ -507,7 +515,21 @@ tr:last-child td{border-bottom:0}
            ['Открытый доступ. Программа на итальянском и английском: на английском только направление Marketing and Finance, его и нужно выбрать.',true],
            ['Сроки для non-EU не нашёл.',true],
            ['Региональная стипендия ADISURC (Кампания) — уточнить.',true],
-           ['Стоимость для non-EU не нашёл.',true]])
+           ['Стоимость для non-EU не нашёл.',true]]),
+
+        /* University of Rome Tor Vergata */
+        R('uniroma2-es',0,'University of Rome Tor Vergata','Engineering Sciences',L('https://engineering-sciences.uniroma2.it/how-to-apply-menu/call-for-applications-2027-2028/','https://web.uniroma2.it/en/','Universit%C3%A0+di+Roma+Tor+Vergata+Facolt%C3%A0+di+Ingegneria'),
+          [['IELTS принимают, уровень не ниже B2, точный балл не указан. Сертификат с января 2023 по условиям приёма, но в FAQ написано «не старше 2 лет».',true],
+           ['Для тех, кому нужна виза: онлайн-тест (25 минут) и собеседование, базовая математика, английский, мотивация. На каждом этапе могут отказать. Пробный тест доступен в личном кабинете Delphi. TOLC и SAT не нужны.',false],
+           ['2027/28, если нужна виза: 11–29 янв 2027 (тест 10–19 фев) или 12–30 апр 2027 (тест 12–21 мая). Можно выбрать только одно окно. Подача на Delphi, сбор €30.',false],
+           ['Стипендия LazioDiSCo (Лацио): может покрыть обучение и часть расходов на жизнь. Сумму и сроки на 2027/28 не уточнял.',true],
+           ['Без декларации дохода €1 000 в год, для развивающихся стран €500, плюс €156. По доходу: примерно €1 000–3 100. Год на странице не указан.',true]]),
+
+        /* University of Cassino and Southern Lazio */
+        R('unicas-eds',1,'University of Cassino and Southern Lazio','Economics with Data Science',L('https://eds.unicas.it/',caU,caM),
+          [caI,caE,['Предварительный приём на 2027/28 откроется в январе 2027, точных дат пока нет. Подача на портале GOMP, сбор €15.',true],caS,caT]),
+        R('unicas-eb',1,'University of Cassino and Southern Lazio','Economics and Business',L('https://www.unicas.it/international-unicas/international-bachelor-master-and-phd-programs-enrollment-26-27-now-open/bachelors-degree-programs/economics-and-business/',caU,caM),
+          [caI,caE,['Даты на 2027/28 на странице программы пока не опубликованы. Подача на портале GOMP, сбор €15.',true],caS,caT])
       ],
       events:[
         {id:'e1',date:'2026-07-20',title:'Universitaly: заявка на визу non-EU (2026/27)',row:'pavia'},
@@ -521,7 +543,11 @@ tr:last-child td{border-bottom:0}
         {id:'e16',date:'2027-03-01',title:'Padova Earth and Climate: конец второго приёма non-EU',row:'unipd-ecd'},
         {id:'e17',date:'2027-01-07',title:'Padova MAFA: начало приёма non-EU',row:'unipd-mafa'},
         {id:'e18',date:'2027-03-07',title:'Padova MAFA: конец приёма non-EU',row:'unipd-mafa'},
-        {id:'e19',date:'2027-03-31',title:'Genova Computer Engineering: конец подачи для визы',row:'unige-ce'}
+        {id:'e19',date:'2027-03-31',title:'Genova Computer Engineering: конец подачи для визы',row:'unige-ce'},
+        {id:'e20',date:'2027-01-11',title:'Tor Vergata: начало первого окна для визы',row:'uniroma2-es'},
+        {id:'e21',date:'2027-01-29',title:'Tor Vergata: конец первого окна для визы',row:'uniroma2-es'},
+        {id:'e22',date:'2027-04-12',title:'Tor Vergata: начало второго окна для визы',row:'uniroma2-es'},
+        {id:'e23',date:'2027-04-30',title:'Tor Vergata: конец второго окна для визы',row:'uniroma2-es'}
       ]
     };
   }
@@ -612,7 +638,12 @@ tr:last-child td{border-bottom:0}
       /* new Teramo, Genoa and Parthenope rows: open access, so into the IELTS-only group */
       moveAfter(['unite-bm','unige-ce','uniparth-ba'],['unipd-ecd','unipa-iie','unive-ims']);
     }
-    b.mig=14; /* 9: QS 2027 column, 14: QS by subject column (filled below for rows without 'qs' / 'qsp'); bumping it makes the page save the board once */
+    if((b.mig||0)<15){
+      /* new rows: Cassino (documents only) into the IELTS-only group, Tor Vergata (own online test) into the test group */
+      moveAfter(['unicas-eds','unicas-eb'],['uniparth-ba','unige-ce','unite-bm','unipd-ecd']);
+      moveAfter(['uniroma2-es'],['unipd-mafa','unimib-env','unimi-iple']);
+    }
+    b.mig=15; /* 9: QS 2027 column, 14: QS by subject column (filled below for rows without 'qs' / 'qsp'); bumping it makes the page save the board once */
     b.rows.forEach(function(r){if(!Array.isArray(r.links))r.links=linkSeed(r.id);if(!r.country)r.country='it';if(!r.qs||typeof r.qs!=='object')r.qs=qsFor(r.uni);if(!r.qsp||typeof r.qsp!=='object')r.qsp=qspFor(r.id)});
     return b;
   }
