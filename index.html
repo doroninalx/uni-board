@@ -53,8 +53,12 @@ button{cursor:pointer}
 .day.today{box-shadow:inset 0 0 0 1px var(--lime);color:var(--lime)}
 .day.sel{background:var(--line)}
 .day.today.sel{background:var(--lime);color:var(--lime-ink)}
-.dots{position:absolute;left:0;right:0;bottom:1px;display:flex;justify-content:center;gap:2px;pointer-events:none}
-.dots i{width:4px;height:4px;border-radius:50%;display:block}
+/* day with deadlines: filled circle in the university colour (--c), split into sectors when there are several */
+.day.has{isolation:isolate;color:#111;font-weight:600}
+.day.has::before{content:"";position:absolute;inset:3px;border-radius:50%;background:var(--c);z-index:-1}
+.day.has.out{color:#f1f1f1}
+.day.has.out::before{opacity:.4}
+.day.has.sel:not(.today){background:none;box-shadow:inset 0 0 0 1.5px #fff}
 
 /* deadline list */
 .sel-info{margin:0 0 10px;font-size:11px;color:var(--muted)}
@@ -674,14 +678,16 @@ tr:last-child td{border-bottom:0}
       var d=new Date(S.view.y,S.view.m,1-off+i);
       var k=iso(d);
       var cls='day'+(d.getMonth()!==S.view.m?' out':'')+(k===TODAY?' today':'')+(k===S.sel?' sel':'');
-      var dots='';
+      var fill='';
       if(byDate[k]){
-        var seen={};
-        byDate[k].forEach(function(e){var c=colorOf(e.row);if(!seen[c]){seen[c]=1;dots+='<i style="background:'+c+'"></i>'}});
-        dots='<span class="dots">'+dots+'</span>';
+        var cols=[];
+        byDate[k].forEach(function(e){var c=colorOf(e.row);if(cols.indexOf(c)<0)cols.push(c)});
+        var step=100/cols.length;
+        fill=cols.length===1?cols[0]:'conic-gradient('+cols.map(function(c,j){return c+' '+j*step+'% '+(j+1)*step+'%'}).join(',')+')';
+        cls+=' has';
       }
       var n=byDate[k]?byDate[k].length:0;
-      html+='<button type="button" class="'+cls+'" data-d="'+k+'" aria-label="'+d.getDate()+' '+MG[d.getMonth()]+' '+d.getFullYear()+(n?', дедлайнов: '+n:'')+'"'+(k===S.sel?' aria-pressed="true"':'')+'>'+d.getDate()+dots+'</button>';
+      html+='<button type="button" class="'+cls+'"'+(fill?' style="--c:'+fill+'"':'')+' data-d="'+k+'" aria-label="'+d.getDate()+' '+MG[d.getMonth()]+' '+d.getFullYear()+(n?', дедлайнов: '+n:'')+'"'+(k===S.sel?' aria-pressed="true"':'')+'>'+d.getDate()+'</button>';
     }
     $('days').innerHTML=html;
   }
