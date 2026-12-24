@@ -267,7 +267,7 @@ tr:last-child td{border-bottom:0}
     'Politecnico di Milano':'87','University of Bologna':'123','University of Milan':'270','University of Pisa':'341',
     'University of Pavia':'395','University of Florence':'409','University of Milano-Bicocca':'544','University of Siena':'572',
     'University of Brescia':'581','Università Politecnica delle Marche':'662','University of Bari Aldo Moro':'741–750',
-    'University of Messina':'761–770','Ca\' Foscari University of Venice':'600','University of Palermo':'801–850','University of Padova':'204','University of Genoa':'502','University of Naples Parthenope':'1001–1200','University of Teramo':'Нет в рейтинге','University of Rome Tor Vergata':'342','University of Cassino and Southern Lazio':'1001–1200','Martin Luther University Halle-Wittenberg':'801–850','Fulda University of Applied Sciences':'Нет в рейтинге','Rosenheim Technical University of Applied Sciences':'Нет в рейтинге','University of Bergamo':'Нет в рейтинге','University of Insubria':'Нет в рейтинге'};
+    'University of Messina':'761–770','Ca\' Foscari University of Venice':'600','University of Palermo':'801–850','University of Padova':'204','University of Genoa':'502','University of Naples Parthenope':'1001–1200','University of Teramo':'Нет в рейтинге','University of Rome Tor Vergata':'342','University of Cassino and Southern Lazio':'1001–1200','Martin Luther University Halle-Wittenberg':'801–850','Fulda University of Applied Sciences':'Нет в рейтинге','Rosenheim Technical University of Applied Sciences':'Нет в рейтинге','Rhine-Waal University of Applied Sciences':'Нет в рейтинге','TH Köln – University of Applied Sciences':'Нет в рейтинге','University of Bergamo':'Нет в рейтинге','University of Insubria':'Нет в рейтинге'};
   function qsFor(uni){var v=QS[(uni||'').trim()];return v?{t:v,c:false}:{t:'',c:true}}
   /* QS World University Rankings by Subject 2026 (topuniversities.com, published 25 Mar 2026), by row id.
      The subject closest to the programme is our choice; [subject, place], NR = university is not in that subject list. */
@@ -290,7 +290,8 @@ tr:last-child td{border-bottom:0}
     'unipd-ecd':[[EM,'51–100']],'unipd-mafa':[[BUS,'401–450']],
     'unite-bm':[[BUS,NR]],'unige-ce':[['Computer Science','301–350']],'uniparth-ba':[[BUS,NR]],
     'uniroma2-es':[[ENG,'364']],'unicas-eds':[[ECO,NR]],'unicas-eb':[[ECO,NR],[BUS,NR]],
-    'halle-be':[[ECO,NR],[BUS,NR]],'fulda-ibm':[[BUS,NR]],'rosenheim-sim':[['Computer Science',NR],['Art and Design',NR]]
+    'halle-be':[[ECO,NR],[BUS,NR]],'fulda-ibm':[[BUS,NR]],'rosenheim-sim':[['Computer Science',NR],['Art and Design',NR]],
+    'hsrw-icd':[['Art and Design',NR]],'thkoeln-id':[['Art and Design',NR]]
   };
   function qspFor(id){return QSP.hasOwnProperty(id)?{t:QSP[id].map(function(x){return x[0]+': '+x[1]}).join('\n'),c:false}:{t:'',c:true}}
   var PRIO={'':'Не задан',high:'Высокий',mid:'Средний',low:'Низкий'};
@@ -556,7 +557,21 @@ tr:last-child td{border-bottom:0}
            ['Нужен сертификат немецкого A2 (Goethe, TELC, ÖSD и другие), его подают вместе с заявкой. Вступительный тест и ограничение мест на странице программы не указаны. Если аттестат не даёт прямой доступ к вузу, нужен Studienkolleg.',true],
            ['С иностранным аттестатом: 15 февраля – 15 июля 2027 через uni-assist. Все документы и сертификаты нужны до конца срока.',false],
            ['В Германии DSU нет. Госпомощь BAföG и кредиты доступны иностранцам только в отдельных случаях.',false],
-           ['Для non-EU €500 за семестр (€1000 в год) плюс взнос €97 за семестр. Освобождение от оплаты только в отдельных случаях.',false]])
+           ['Для non-EU €500 за семестр (€1000 в год) плюс взнос €97 за семестр. Освобождение от оплаты только в отдельных случаях.',false]]),
+
+        /* Germany: Rhine-Waal University of Applied Sciences, TH Köln */
+        D('hsrw-icd',0,'Rhine-Waal University of Applied Sciences','Information and Communication Design (Камп-Линтфорт)',L('https://www.hochschule-rhein-waal.de/en/information-and-communication-design-ba','https://www.hochschule-rhein-waal.de/en/','Hochschule+Rhein-Waal+Friedrich-Heinrich-Allee+25+Kamp-Lintfort'),
+          [['IELTS Academic от 5.5 (B2).',false],
+           ['Нужно пройти отбор по портфолио: 10 творческих работ в PDF, анкета и CV. Умение рисовать не обязательно. Мест без ограничения, немецкий не нужен. Если аттестат не даёт прямой доступ к вузу, нужен Studienkolleg.',false],
+           ['Два шага. Портфолио: 29 января – 15 марта. Заявка через uni-assist: 2 мая – 15 июля. Год на странице не указан, даты на 2027/28 нужно перепроверить.',true],
+           ['В Германии DSU нет. Есть Deutschlandstipendium, условия для иностранцев не уточнял.',true],
+           ['Семестровый сбор €365,10 (2026/27), проездной включён. Плата за обучение для non-EU на сайте не упомянута, подтвердить у вуза.',true]]),
+        D('thkoeln-id',1,'TH Köln – University of Applied Sciences','Integrated Design (KISD, Кёльн)',L('https://www.th-koeln.de/en/academics/integrated-design-bachelors-program---how-to-apply_77431.php','https://kisd.de/en/','K%C3%B6ln+International+School+of+Design+Ubierring+40'),
+          [['Требования к IELTS для бакалавриата на сайте не указаны. Обучение на немецком и английском.',true],
+           ['Нужен немецкий B1, в исключительных случаях его можно показать к 4-му семестру. Творческий отбор: домашнее задание, работа на время и интервью. До начала учёбы нужна практика в дизайне от 6 месяцев. Если аттестат не даёт прямой доступ к вузу, нужен Studienkolleg.',false],
+           ['Даты 2026 года: тема задания 30 марта, подача с заданием 27–30 апреля, интервью 18–21 мая, uni-assist до 31 мая. Даты на 2027 год пока не опубликованы.',true],
+           ['В Германии DSU нет. Вуз советует искать стипендии через DAAD.',false],
+           ['Стоимость для non-EU и размер семестрового сбора на сайте не нашёл.',true]])
       ],
       events:[
         {id:'e1',date:'2026-07-20',title:'Universitaly: заявка на визу non-EU (2026/27)',row:'pavia'},
@@ -578,7 +593,12 @@ tr:last-child td{border-bottom:0}
         {id:'e24',date:'2027-07-15',title:'Halle Business Economics: конец подачи через uni-assist (уточнить)',row:'halle-be'},
         {id:'e25',date:'2027-06-15',title:'Fulda International Business: конец подачи для non-EU (уточнить)',row:'fulda-ibm'},
         {id:'e26',date:'2027-02-15',title:'Rosenheim Smart Interactive Media: начало подачи через uni-assist',row:'rosenheim-sim'},
-        {id:'e27',date:'2027-07-15',title:'Rosenheim Smart Interactive Media: конец подачи через uni-assist',row:'rosenheim-sim'}
+        {id:'e27',date:'2027-07-15',title:'Rosenheim Smart Interactive Media: конец подачи через uni-assist',row:'rosenheim-sim'},
+        {id:'e28',date:'2027-01-29',title:'Rhine-Waal Design: начало приёма портфолио (уточнить)',row:'hsrw-icd'},
+        {id:'e29',date:'2027-03-15',title:'Rhine-Waal Design: конец приёма портфолио (уточнить)',row:'hsrw-icd'},
+        {id:'e30',date:'2027-07-15',title:'Rhine-Waal Design: конец подачи через uni-assist (уточнить)',row:'hsrw-icd'},
+        {id:'e31',date:'2027-04-30',title:'TH Köln Design: конец подачи с заданием (по датам 2026, уточнить)',row:'thkoeln-id'},
+        {id:'e32',date:'2027-05-31',title:'TH Köln Design: конец подачи через uni-assist (по датам 2026, уточнить)',row:'thkoeln-id'}
       ]
     };
   }
@@ -674,7 +694,7 @@ tr:last-child td{border-bottom:0}
       moveAfter(['unicas-eds','unicas-eb'],['uniparth-ba','unige-ce','unite-bm','unipd-ecd']);
       moveAfter(['uniroma2-es'],['unipd-mafa','unimib-env','unimi-iple']);
     }
-    b.mig=18; /* 16–18: Germany rows Halle, Fulda, Rosenheim; 9: QS 2027 column, 14: QS by subject column (filled below for rows without 'qs' / 'qsp'); bumping it makes the page save the board once */
+    b.mig=19; /* 16–19: Germany rows Halle, Fulda, Rosenheim, Rhine-Waal, Köln; 9: QS 2027 column, 14: QS by subject column (filled below for rows without 'qs' / 'qsp'); bumping it makes the page save the board once */
     b.rows.forEach(function(r){if(!Array.isArray(r.links))r.links=linkSeed(r.id);if(!r.country)r.country='it';if(!r.qs||typeof r.qs!=='object')r.qs=qsFor(r.uni);if(!r.qsp||typeof r.qsp!=='object')r.qsp=qspFor(r.id)});
     return b;
   }
