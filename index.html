@@ -267,7 +267,7 @@ tr:last-child td{border-bottom:0}
     'Politecnico di Milano':'87','University of Bologna':'123','University of Milan':'270','University of Pisa':'341',
     'University of Pavia':'395','University of Florence':'409','University of Milano-Bicocca':'544','University of Siena':'572',
     'University of Brescia':'581','Università Politecnica delle Marche':'662','University of Bari Aldo Moro':'741–750',
-    'University of Messina':'761–770','Ca\' Foscari University of Venice':'600','University of Palermo':'801–850','University of Padova':'204','University of Genoa':'502','University of Naples Parthenope':'1001–1200','University of Teramo':'Нет в рейтинге','University of Rome Tor Vergata':'342','University of Cassino and Southern Lazio':'1001–1200','Martin Luther University Halle-Wittenberg':'801–850','University of Bergamo':'Нет в рейтинге','University of Insubria':'Нет в рейтинге'};
+    'University of Messina':'761–770','Ca\' Foscari University of Venice':'600','University of Palermo':'801–850','University of Padova':'204','University of Genoa':'502','University of Naples Parthenope':'1001–1200','University of Teramo':'Нет в рейтинге','University of Rome Tor Vergata':'342','University of Cassino and Southern Lazio':'1001–1200','Martin Luther University Halle-Wittenberg':'801–850','Fulda University of Applied Sciences':'Нет в рейтинге','University of Bergamo':'Нет в рейтинге','University of Insubria':'Нет в рейтинге'};
   function qsFor(uni){var v=QS[(uni||'').trim()];return v?{t:v,c:false}:{t:'',c:true}}
   /* QS World University Rankings by Subject 2026 (topuniversities.com, published 25 Mar 2026), by row id.
      The subject closest to the programme is our choice; [subject, place], NR = university is not in that subject list. */
@@ -290,7 +290,7 @@ tr:last-child td{border-bottom:0}
     'unipd-ecd':[[EM,'51–100']],'unipd-mafa':[[BUS,'401–450']],
     'unite-bm':[[BUS,NR]],'unige-ce':[['Computer Science','301–350']],'uniparth-ba':[[BUS,NR]],
     'uniroma2-es':[[ENG,'364']],'unicas-eds':[[ECO,NR]],'unicas-eb':[[ECO,NR],[BUS,NR]],
-    'halle-be':[[ECO,NR],[BUS,NR]]
+    'halle-be':[[ECO,NR],[BUS,NR]],'fulda-ibm':[[BUS,NR]]
   };
   function qspFor(id){return QSP.hasOwnProperty(id)?{t:QSP[id].map(function(x){return x[0]+': '+x[1]}).join('\n'),c:false}:{t:'',c:true}}
   var PRIO={'':'Не задан',high:'Высокий',mid:'Средний',low:'Низкий'};
@@ -540,7 +540,15 @@ tr:last-child td{border-bottom:0}
            ['Теста нет, но места ограничены. Рейтинг до 100 баллов: аттестат до 60, английский до 30, опыт работы и поездок до 10. Аттестат должен давать прямой доступ к вузу в Германии, иначе нужен Studienkolleg.',false],
            ['Подача через uni-assist до 15 июля, начало примерно 1 мая. Год на странице не указан, даты и набор на 2027/28 подтвердят в мае 2027.',true],
            ['В Германии DSU нет. По сайту вуза, финансовая помощь иностранцам на бакалавриате очень ограничена.',false],
-           ['Обучение бесплатное. Семестровый сбор €333,30 зимой 2026/27, €336,80 летом 2027, проездной включён.',false]])
+           ['Обучение бесплатное. Семестровый сбор €333,30 зимой 2026/27, €336,80 летом 2027, проездной включён.',false]]),
+
+        /* Germany: Fulda University of Applied Sciences */
+        D('fulda-ibm',1,'Fulda University of Applied Sciences','International Business and Management',L('https://www.hs-fulda.de/en/studyprogramme/international-business-and-management-bsc','https://www.hs-fulda.de/en/','Hochschule+Fulda+Leipziger+Stra%C3%9Fe+123'),
+          [['IELTS Academic от 5.5 (B2). Сертификат не старше 3 лет, показать нужно к зачислению. Duolingo не принимают.',false],
+           ['Вступительный тест на странице не указан, но места ограничены: около 40 студентов в наборе. Как отбирают, не нашёл. Немецкий для поступления не нужен, но курс German for Business 1 обязателен. Если аттестат не даёт прямой доступ к вузу, нужен Studienkolleg.',true],
+           ['Для non-EU на зимний семестр: 1 мая – 15 июня через uni-assist, сбор €75. Год на странице не указан, даты на 2027/28 нужно перепроверить.',true],
+           ['В Германии DSU нет. Стипендии для иностранцев не уточнял.',true],
+           ['Обучение бесплатное. Семестровый сбор примерно €330–400, проездной включён.',false]])
       ],
       events:[
         {id:'e1',date:'2026-07-20',title:'Universitaly: заявка на визу non-EU (2026/27)',row:'pavia'},
@@ -559,7 +567,8 @@ tr:last-child td{border-bottom:0}
         {id:'e21',date:'2027-01-29',title:'Tor Vergata: конец первого окна для визы',row:'uniroma2-es'},
         {id:'e22',date:'2027-04-12',title:'Tor Vergata: начало второго окна для визы',row:'uniroma2-es'},
         {id:'e23',date:'2027-04-30',title:'Tor Vergata: конец второго окна для визы',row:'uniroma2-es'},
-        {id:'e24',date:'2027-07-15',title:'Halle Business Economics: конец подачи через uni-assist (уточнить)',row:'halle-be'}
+        {id:'e24',date:'2027-07-15',title:'Halle Business Economics: конец подачи через uni-assist (уточнить)',row:'halle-be'},
+        {id:'e25',date:'2027-06-15',title:'Fulda International Business: конец подачи для non-EU (уточнить)',row:'fulda-ibm'}
       ]
     };
   }
@@ -655,7 +664,7 @@ tr:last-child td{border-bottom:0}
       moveAfter(['unicas-eds','unicas-eb'],['uniparth-ba','unige-ce','unite-bm','unipd-ecd']);
       moveAfter(['uniroma2-es'],['unipd-mafa','unimib-env','unimi-iple']);
     }
-    b.mig=16; /* 16: first Germany row, Halle; 9: QS 2027 column, 14: QS by subject column (filled below for rows without 'qs' / 'qsp'); bumping it makes the page save the board once */
+    b.mig=17; /* 16, 17: Germany rows Halle, Fulda; 9: QS 2027 column, 14: QS by subject column (filled below for rows without 'qs' / 'qsp'); bumping it makes the page save the board once */
     b.rows.forEach(function(r){if(!Array.isArray(r.links))r.links=linkSeed(r.id);if(!r.country)r.country='it';if(!r.qs||typeof r.qs!=='object')r.qs=qsFor(r.uni);if(!r.qsp||typeof r.qsp!=='object')r.qsp=qspFor(r.id)});
     return b;
   }
