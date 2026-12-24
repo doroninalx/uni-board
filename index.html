@@ -267,7 +267,7 @@ tr:last-child td{border-bottom:0}
     'Politecnico di Milano':'87','University of Bologna':'123','University of Milan':'270','University of Pisa':'341',
     'University of Pavia':'395','University of Florence':'409','University of Milano-Bicocca':'544','University of Siena':'572',
     'University of Brescia':'581','Università Politecnica delle Marche':'662','University of Bari Aldo Moro':'741–750',
-    'University of Messina':'761–770','Ca\' Foscari University of Venice':'600','University of Palermo':'801–850','University of Padova':'204','University of Genoa':'502','University of Naples Parthenope':'1001–1200','University of Teramo':'Нет в рейтинге','University of Rome Tor Vergata':'342','University of Cassino and Southern Lazio':'1001–1200','Martin Luther University Halle-Wittenberg':'801–850','Fulda University of Applied Sciences':'Нет в рейтинге','Rosenheim Technical University of Applied Sciences':'Нет в рейтинге','Rhine-Waal University of Applied Sciences':'Нет в рейтинге','TH Köln – University of Applied Sciences':'Нет в рейтинге','Kaiserslautern University of Applied Sciences':'Нет в рейтинге','Stralsund University of Applied Sciences':'Нет в рейтинге','University of Bergamo':'Нет в рейтинге','University of Insubria':'Нет в рейтинге'};
+    'University of Messina':'761–770','Ca\' Foscari University of Venice':'600','University of Palermo':'801–850','University of Padova':'204','University of Genoa':'502','University of Naples Parthenope':'1001–1200','University of Teramo':'Нет в рейтинге','University of Rome Tor Vergata':'342','University of Cassino and Southern Lazio':'1001–1200','Martin Luther University Halle-Wittenberg':'801–850','Fulda University of Applied Sciences':'Нет в рейтинге','Rosenheim Technical University of Applied Sciences':'Нет в рейтинге','Rhine-Waal University of Applied Sciences':'Нет в рейтинге','TH Köln – University of Applied Sciences':'Нет в рейтинге','Kaiserslautern University of Applied Sciences':'Нет в рейтинге','Stralsund University of Applied Sciences':'Нет в рейтинге','Technical University of Applied Sciences Wildau':'Нет в рейтинге','Furtwangen University':'Нет в рейтинге','Heilbronn University of Applied Sciences':'Нет в рейтинге','Hamburg University of Applied Sciences (HAW Hamburg)':'Нет в рейтинге','University of Bergamo':'Нет в рейтинге','University of Insubria':'Нет в рейтинге'};
   function qsFor(uni){var v=QS[(uni||'').trim()];return v?{t:v,c:false}:{t:'',c:true}}
   /* QS World University Rankings by Subject 2026 (topuniversities.com, published 25 Mar 2026), by row id.
      The subject closest to the programme is our choice; [subject, place], NR = university is not in that subject list. */
@@ -292,7 +292,8 @@ tr:last-child td{border-bottom:0}
     'uniroma2-es':[[ENG,'364']],'unicas-eds':[[ECO,NR]],'unicas-eb':[[ECO,NR],[BUS,NR]],
     'halle-be':[[ECO,NR],[BUS,NR]],'fulda-ibm':[[BUS,NR]],'rosenheim-sim':[['Computer Science',NR],['Art and Design',NR]],
     'hsrw-icd':[['Art and Design',NR]],'thkoeln-id':[['Art and Design',NR]],
-    'hsrw-itl':[[BUS,NR],['Law',NR]],'hsrw-ibm':[[BUS,NR]],'hsrw-iba':[[BUS,NR]],'hskl-iba':[[BUS,NR]],'host-bms':[[BUS,NR]]
+    'hsrw-itl':[[BUS,NR],['Law',NR]],'hsrw-ibm':[[BUS,NR]],'hsrw-iba':[[BUS,NR]],'hskl-iba':[[BUS,NR]],'host-bms':[[BUS,NR]],
+    'hsrw-st':[['Hospitality and Leisure',NR]],'hsrw-ab':[[BUS,NR],['Agriculture and Forestry',NR]],'wildau-ebm':[[BUS,NR]],'hfu-ibm':[[BUS,NR]],'hhn-gdms':[[BUS,NR]],'haw-ib':[[BUS,NR]]
   };
   function qspFor(id){return QSP.hasOwnProperty(id)?{t:QSP[id].map(function(x){return x[0]+': '+x[1]}).join('\n'),c:false}:{t:'',c:true}}
   var PRIO={'':'Не задан',high:'Высокий',mid:'Средний',low:'Низкий'};
@@ -604,7 +605,45 @@ tr:last-child td{border-bottom:0}
            ['Сейчас мест без ограничения. Вступительный тест не указан, немецкий для поступления не нужен, его учат в программе. Учёба 4 года (8 семестров). Если аттестат не даёт прямой доступ к вузу, нужен Studienkolleg.',false],
            ['Подача на зиму 2027/28 через uni-assist откроется примерно в начале апреля 2027. Последний день для non-EU пока не опубликован.',true],
            ['В Германии DSU нет. Другие стипендии не уточнял.',true],
-           ['Обучение бесплатное. Семестровый сбор на сайте: €148 за первый семестр, дальше €124. Год суммы не указан.',true]])
+           ['Обучение бесплатное. Семестровый сбор на сайте: €148 за первый семестр, дальше €124. Год суммы не указан.',true]]),
+
+        /* Germany: more business programmes */
+        D('hsrw-st',0,'Rhine-Waal University of Applied Sciences','Sustainable Tourism (Клеве)',L('https://www.hochschule-rhein-waal.de/en/sustainable-tourism-ba','https://www.hochschule-rhein-waal.de/en/','Hochschule+Rhein-Waal+Marie-Curie-Stra%C3%9Fe+1+Kleve'),
+          [['IELTS Academic от 5.5 (B2).',false],
+           ['Мест без ограничения. Вступительный тест и требование немецкого на странице не указаны. Нужна практика от 8 недель, лучше в туризме, подтвердить к 4-му семестру. Если аттестат не даёт прямой доступ к вузу, нужен Studienkolleg.',false],
+           ['Через uni-assist, с мая до 15 июля. Точные даты на 2027/28 нужно перепроверить.',true],
+           ['В Германии DSU нет. Есть Deutschlandstipendium, условия для иностранцев не уточнял.',true],
+           ['Семестровый сбор €365,10 (2026/27), проездной включён. Плата за обучение для non-EU на сайте не упомянута, подтвердить у вуза.',true]]),
+        D('hsrw-ab',0,'Rhine-Waal University of Applied Sciences','Agribusiness (Клеве)',L('https://www.hochschule-rhein-waal.de/en/agribusiness-ba','https://www.hochschule-rhein-waal.de/en/','Hochschule+Rhein-Waal+Marie-Curie-Stra%C3%9Fe+1+Kleve'),
+          [['IELTS Academic от 5.5 (B2).',false],
+           ['Мест без ограничения. Вступительный тест и требование немецкого на странице не указаны. Если аттестат не даёт прямой доступ к вузу, нужен Studienkolleg.',false],
+           ['Через uni-assist, с мая до 15 июля. Точные даты на 2027/28 нужно перепроверить.',true],
+           ['В Германии DSU нет. Есть Deutschlandstipendium, условия для иностранцев не уточнял.',true],
+           ['Семестровый сбор €365,10 (2026/27), проездной включён. Плата за обучение для non-EU на сайте не упомянута, подтвердить у вуза.',true]]),
+        D('wildau-ebm',1,'Technical University of Applied Sciences Wildau','European Business Management (Вильдау, под Берлином)',L('https://en.th-wildau.de/study/programmes/european-business-management-ba','https://en.th-wildau.de/','Technische+Hochschule+Wildau+Hochschulring+1'),
+          [['IELTS Academic от 6.0 (B2.2). Сертификат должен быть действующим.',false],
+           ['Вступительный тест и требование немецкого на странице не указаны. Ограничены ли места, не нашёл. Если аттестат не даёт прямой доступ к вузу, нужен Studienkolleg.',true],
+           ['Через uni-assist: 1 мая – 15 июня. Это даты 2026 года, на 2027/28 нужно перепроверить.',true],
+           ['В Германии DSU нет. Другие стипендии не уточнял.',true],
+           ['Обучение бесплатное. Есть семестровый сбор, точную сумму не нашёл.',true]]),
+        D('hfu-ibm',3,'Furtwangen University','International Business Management (Филлинген-Швеннинген)',L('https://www.hs-furtwangen.de/en/study/programmes/international-business-management-bachelor','https://www.hs-furtwangen.de/en/','Hochschule+Furtwangen+Campus+Schwenningen'),
+          [['IELTS от 6.0.',false],
+           ['Немецкий не нужен. Есть Smart Admission: поступление без Studienkolleg для большинства выпускников школ не из Европы. В списке документов есть тест (SAT, ACT, TestAS, ITB) с пометкой «если есть», обязателен ли он, уточнить.',true],
+           ['Для non-EU: до 15 июня на зимний семестр, до 30 ноября на летний. Год не указан, на 2027/28 нужно перепроверить.',true],
+           ['В Германии DSU нет. Другие стипендии не уточнял.',true],
+           ['Для non-EU €1500 за семестр (€3000 в год) плюс сборы €176 за семестр.',false]]),
+        D('hhn-gdms',1,'Heilbronn University of Applied Sciences','Global Digital Marketing and Sales (Швебиш-Халль)',L('https://www.hs-heilbronn.de/en/global-digital-marketing-and-sales','https://www.hs-heilbronn.de/en','Hochschule+Heilbronn+Campus+Schw%C3%A4bisch+Hall'),
+          [['IELTS от 6.0 (B2).',false],
+           ['Вступительного экзамена нет, мест без ограничения. Немецкий для поступления не нужен, его преподают всю учёбу. Аттестат сначала признаёт Studienkolleg Konstanz.',false],
+           ['Для non-EU: заявка в Studienkolleg Konstanz до 1 июня. Срок подачи в сам вуз отличается, на 2027/28 нужно перепроверить.',true],
+           ['В Германии DSU нет. Другие стипендии не уточнял.',true],
+           ['Для non-EU €1500 за семестр (€3000 в год) плюс семестровый сбор, летом 2025 он был €159.',false]]),
+        D('haw-ib',3,'Hamburg University of Applied Sciences (HAW Hamburg)','International Business (Гамбург)',L('https://www.haw-hamburg.de/en/bachelor-international-business/','https://www.haw-hamburg.de/en/','HAW+Hamburg+Berliner+Tor+5'),
+          [['Английский B2, IELTS Academic принимают. Точный балл не указан.',true],
+           ['На странице программы немецкий не упомянут, но общие правила вуза требуют его от иностранцев. Для английских программ может понадобиться базовый уровень, уточнить у вуза. Вступительный тест не указан. Если аттестат не даёт прямой доступ к вузу, нужен Studienkolleg.',true],
+           ['1 июня – 15 июля на зимний семестр. На 2027/28 нужно перепроверить.',true],
+           ['В Германии DSU нет. Другие стипендии не уточнял.',true],
+           ['Семестровый сбор €400, проездной по Германии включён. Плату для non-EU подтвердить у вуза.',true]])
       ],
       events:[
         {id:'e1',date:'2026-07-20',title:'Universitaly: заявка на визу non-EU (2026/27)',row:'pavia'},
@@ -636,7 +675,13 @@ tr:last-child td{border-bottom:0}
         {id:'e34',date:'2027-07-15',title:'Rhine-Waal Business and Management: конец подачи (уточнить)',row:'hsrw-ibm'},
         {id:'e35',date:'2027-07-15',title:'Rhine-Waal Business Administration: конец подачи (уточнить)',row:'hsrw-iba'},
         {id:'e36',date:'2027-05-31',title:'Kaiserslautern Business: конец подачи (уточнить)',row:'hskl-iba'},
-        {id:'e37',date:'2027-04-01',title:'Stralsund BMS: примерное начало подачи (уточнить)',row:'host-bms'}
+        {id:'e37',date:'2027-04-01',title:'Stralsund BMS: примерное начало подачи (уточнить)',row:'host-bms'},
+        {id:'e38',date:'2027-07-15',title:'Rhine-Waal Sustainable Tourism: конец подачи (уточнить)',row:'hsrw-st'},
+        {id:'e39',date:'2027-07-15',title:'Rhine-Waal Agribusiness: конец подачи (уточнить)',row:'hsrw-ab'},
+        {id:'e40',date:'2027-06-15',title:'Wildau Business: конец подачи через uni-assist (по датам 2026, уточнить)',row:'wildau-ebm'},
+        {id:'e41',date:'2027-06-15',title:'Furtwangen Business: конец подачи для non-EU (уточнить)',row:'hfu-ibm'},
+        {id:'e42',date:'2027-06-01',title:'Heilbronn Marketing: заявка в Studienkolleg Konstanz (уточнить)',row:'hhn-gdms'},
+        {id:'e43',date:'2027-07-15',title:'HAW Hamburg Business: конец подачи (уточнить)',row:'haw-ib'}
       ]
     };
   }
@@ -732,7 +777,7 @@ tr:last-child td{border-bottom:0}
       moveAfter(['unicas-eds','unicas-eb'],['uniparth-ba','unige-ce','unite-bm','unipd-ecd']);
       moveAfter(['uniroma2-es'],['unipd-mafa','unimib-env','unimi-iple']);
     }
-    b.mig=20; /* 16–20: Germany rows Halle, Fulda, Rosenheim, Rhine-Waal, Köln, Kaiserslautern, Stralsund; 9: QS 2027 column, 14: QS by subject column (filled below for rows without 'qs' / 'qsp'); bumping it makes the page save the board once */
+    b.mig=21; /* 16–21: Germany rows Halle, Fulda, Rosenheim, Rhine-Waal, Köln, Kaiserslautern, Stralsund, Wildau, Furtwangen, Heilbronn, HAW Hamburg; 9: QS 2027 column, 14: QS by subject column (filled below for rows without 'qs' / 'qsp'); bumping it makes the page save the board once */
     b.rows.forEach(function(r){if(!Array.isArray(r.links))r.links=linkSeed(r.id);if(!r.country)r.country='it';if(!r.qs||typeof r.qs!=='object')r.qs=qsFor(r.uni);if(!r.qsp||typeof r.qsp!=='object')r.qsp=qspFor(r.id)});
     return b;
   }
