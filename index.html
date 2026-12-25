@@ -267,7 +267,7 @@ tr:last-child td{border-bottom:0}
     'Politecnico di Milano':'87','University of Bologna':'123','University of Milan':'270','University of Pisa':'341',
     'University of Pavia':'395','University of Florence':'409','University of Milano-Bicocca':'544','University of Siena':'572',
     'University of Brescia':'581','Università Politecnica delle Marche':'662','University of Bari Aldo Moro':'741–750',
-    'University of Messina':'761–770','Ca\' Foscari University of Venice':'600','University of Palermo':'801–850','University of Padova':'204','University of Genoa':'502','University of Naples Parthenope':'1001–1200','University of Teramo':'Нет в рейтинге','University of Rome Tor Vergata':'342','University of Cassino and Southern Lazio':'1001–1200','Martin Luther University Halle-Wittenberg':'801–850','Fulda University of Applied Sciences':'Нет в рейтинге','Rosenheim Technical University of Applied Sciences':'Нет в рейтинге','Rhine-Waal University of Applied Sciences':'Нет в рейтинге','TH Köln – University of Applied Sciences':'Нет в рейтинге','Kaiserslautern University of Applied Sciences':'Нет в рейтинге','Stralsund University of Applied Sciences':'Нет в рейтинге','Technical University of Applied Sciences Wildau':'Нет в рейтинге','Furtwangen University':'Нет в рейтинге','Heilbronn University of Applied Sciences':'Нет в рейтинге','Hamburg University of Applied Sciences (HAW Hamburg)':'Нет в рейтинге','University of Bergamo':'Нет в рейтинге','University of Insubria':'Нет в рейтинге'};
+    'University of Messina':'761–770','Ca\' Foscari University of Venice':'600','University of Palermo':'801–850','University of Padova':'204','University of Genoa':'502','University of Naples Parthenope':'1001–1200','University of Teramo':'Нет в рейтинге','University of Rome Tor Vergata':'342','University of Cassino and Southern Lazio':'1001–1200','Martin Luther University Halle-Wittenberg':'801–850','Fulda University of Applied Sciences':'Нет в рейтинге','Rosenheim Technical University of Applied Sciences':'Нет в рейтинге','Rhine-Waal University of Applied Sciences':'Нет в рейтинге','TH Köln – University of Applied Sciences':'Нет в рейтинге','Kaiserslautern University of Applied Sciences':'Нет в рейтинге','Stralsund University of Applied Sciences':'Нет в рейтинге','Technical University of Applied Sciences Wildau':'Нет в рейтинге','Furtwangen University':'Нет в рейтинге','Heilbronn University of Applied Sciences':'Нет в рейтинге','Hamburg University of Applied Sciences (HAW Hamburg)':'Нет в рейтинге','Technical University of Munich (TUM)':'25','University of Freiburg':'245','University of Bergamo':'Нет в рейтинге','University of Insubria':'Нет в рейтинге'};
   function qsFor(uni){var v=QS[(uni||'').trim()];return v?{t:v,c:false}:{t:'',c:true}}
   /* QS World University Rankings by Subject 2026 (topuniversities.com, published 25 Mar 2026), by row id.
      The subject closest to the programme is our choice; [subject, place], NR = university is not in that subject list. */
@@ -293,7 +293,8 @@ tr:last-child td{border-bottom:0}
     'halle-be':[[ECO,NR],[BUS,NR]],'fulda-ibm':[[BUS,NR]],'rosenheim-sim':[['Computer Science',NR],['Art and Design',NR]],
     'hsrw-icd':[['Art and Design',NR]],'thkoeln-id':[['Art and Design',NR]],
     'hsrw-itl':[[BUS,NR],['Law',NR]],'hsrw-ibm':[[BUS,NR]],'hsrw-iba':[[BUS,NR]],'hskl-iba':[[BUS,NR]],'host-bms':[[BUS,NR]],
-    'hsrw-st':[['Hospitality and Leisure',NR]],'hsrw-ab':[[BUS,NR],['Agriculture and Forestry',NR]],'wildau-ebm':[[BUS,NR]],'hfu-ibm':[[BUS,NR]],'hhn-gdms':[[BUS,NR]],'haw-ib':[[BUS,NR]]
+    'hsrw-st':[['Hospitality and Leisure',NR]],'hsrw-ab':[[BUS,NR],['Agriculture and Forestry',NR]],'wildau-ebm':[[BUS,NR]],'hfu-ibm':[[BUS,NR]],'hhn-gdms':[[BUS,NR]],'haw-ib':[[BUS,NR]],
+    'tum-mds':[[BUS,'91'],['Data Science and AI','26']],'freiburg-las':[['Arts and Humanities','149'],['Social Sciences and Management','401–450']]
   };
   function qspFor(id){return QSP.hasOwnProperty(id)?{t:QSP[id].map(function(x){return x[0]+': '+x[1]}).join('\n'),c:false}:{t:'',c:true}}
   var PRIO={'':'Не задан',high:'Высокий',mid:'Средний',low:'Низкий'};
@@ -643,7 +644,19 @@ tr:last-child td{border-bottom:0}
            ['На странице программы немецкий не упомянут, но общие правила вуза требуют его от иностранцев. Для английских программ может понадобиться базовый уровень, уточнить у вуза. Вступительный тест не указан. Если аттестат не даёт прямой доступ к вузу, нужен Studienkolleg.',true],
            ['1 июня – 15 июля на зимний семестр. На 2027/28 нужно перепроверить.',true],
            ['В Германии DSU нет. Другие стипендии не уточнял.',true],
-           ['Семестровый сбор €400, проездной по Германии включён. Плату для non-EU подтвердить у вуза.',true]])
+           ['Семестровый сбор €400, проездной по Германии включён. Плату для non-EU подтвердить у вуза.',true]]),
+        D('tum-mds',0,'Technical University of Munich (TUM)','Management and Data Science (Хайльбронн)',L('https://www.mgt.tum.de/programs/undergraduate-programs/bachelor-management-data-science','https://www.tum.de/en/','TUM+Campus+Heilbronn+Bildungscampus'),
+          [['Сертификат для заявки не обязателен: английский оценивают при отборе по школьному аттестату. По общим правилам TUM минимум IELTS 6.5, хватит ли 6.0 как дополнения, уточнить.',true],
+           ['Конкурсный отбор: баллы за аттестат, профильные предметы и опыт, возможно собеседование. Требование немецкого на странице не указано. Если аттестат не даёт прямой доступ к вузу, нужен Studienkolleg.',true],
+           ['15 мая – 15 июля, с иностранным аттестатом ещё и через uni-assist. На 2027/28 нужно перепроверить.',true],
+           ['В Германии DSU нет. Другие стипендии не уточнял.',true],
+           ['Обучение бесплатное, в том числе для non-EU. Семестровый сбор €97 (лето 2027).',false]]),
+        D('freiburg-las',1,'University of Freiburg','Liberal Arts and Sciences (Фрайбург)',L('https://uni-freiburg.de/ucf/las/apply/','https://uni-freiburg.de/en/','University+College+Freiburg'),
+          [['IELTS Academic от 5.5 (B2).',false],
+           ['Конкурсный отбор: аттестат, эссе и мотивационное письмо, около 80 мест. Нужен онлайн-тест для ориентации (OSA), он не вступительный. Требование немецкого на странице не указано. Если аттестат не даёт прямой доступ к вузу, нужен Studienkolleg.',true],
+           ['1 июня – 15 июля. Это даты 2026 года, на 2027/28 нужно перепроверить.',true],
+           ['В Германии DSU нет. Другие стипендии не уточнял.',true],
+           ['Для non-EU €1500 за семестр (€3000 в год) плюс сбор €190 за семестр.',false]])
       ],
       events:[
         {id:'e1',date:'2026-07-20',title:'Universitaly: заявка на визу non-EU (2026/27)',row:'pavia'},
@@ -681,7 +694,9 @@ tr:last-child td{border-bottom:0}
         {id:'e40',date:'2027-06-15',title:'Wildau Business: конец подачи через uni-assist (по датам 2026, уточнить)',row:'wildau-ebm'},
         {id:'e41',date:'2027-06-15',title:'Furtwangen Business: конец подачи для non-EU (уточнить)',row:'hfu-ibm'},
         {id:'e42',date:'2027-06-01',title:'Heilbronn Marketing: заявка в Studienkolleg Konstanz (уточнить)',row:'hhn-gdms'},
-        {id:'e43',date:'2027-07-15',title:'HAW Hamburg Business: конец подачи (уточнить)',row:'haw-ib'}
+        {id:'e43',date:'2027-07-15',title:'HAW Hamburg Business: конец подачи (уточнить)',row:'haw-ib'},
+        {id:'e44',date:'2027-07-15',title:'TUM Management and Data Science: конец подачи (уточнить)',row:'tum-mds'},
+        {id:'e45',date:'2027-07-15',title:'Freiburg Liberal Arts: конец подачи (по датам 2026, уточнить)',row:'freiburg-las'}
       ]
     };
   }
@@ -777,7 +792,7 @@ tr:last-child td{border-bottom:0}
       moveAfter(['unicas-eds','unicas-eb'],['uniparth-ba','unige-ce','unite-bm','unipd-ecd']);
       moveAfter(['uniroma2-es'],['unipd-mafa','unimib-env','unimi-iple']);
     }
-    b.mig=21; /* 16–21: Germany rows Halle, Fulda, Rosenheim, Rhine-Waal, Köln, Kaiserslautern, Stralsund, Wildau, Furtwangen, Heilbronn, HAW Hamburg; 9: QS 2027 column, 14: QS by subject column (filled below for rows without 'qs' / 'qsp'); bumping it makes the page save the board once */
+    b.mig=22; /* 16–22: Germany rows Halle, Fulda, Rosenheim, Rhine-Waal, Köln, Kaiserslautern, Stralsund, Wildau, Furtwangen, Heilbronn, HAW Hamburg, TUM, Freiburg; 9: QS 2027 column, 14: QS by subject column (filled below for rows without 'qs' / 'qsp'); bumping it makes the page save the board once */
     b.rows.forEach(function(r){if(!Array.isArray(r.links))r.links=linkSeed(r.id);if(!r.country)r.country='it';if(!r.qs||typeof r.qs!=='object')r.qs=qsFor(r.uni);if(!r.qsp||typeof r.qsp!=='object')r.qsp=qspFor(r.id)});
     return b;
   }
