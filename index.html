@@ -222,6 +222,7 @@ tr:last-child td{border-bottom:0}
     <div class="seg" role="tablist" aria-label="Страна" id="tabs">
       <button type="button" role="tab" data-tab="it" aria-selected="true">🇮🇹 Италия</button>
       <button type="button" role="tab" data-tab="de" aria-selected="false">🇩🇪 Германия</button>
+      <button type="button" role="tab" data-tab="at" aria-selected="false">🇦🇹 Австрия</button>
     </div>
 
     <div class="sheet">
@@ -267,7 +268,7 @@ tr:last-child td{border-bottom:0}
     'Politecnico di Milano':'87','University of Bologna':'123','University of Milan':'270','University of Pisa':'341',
     'University of Pavia':'395','University of Florence':'409','University of Milano-Bicocca':'544','University of Siena':'572',
     'University of Brescia':'581','Università Politecnica delle Marche':'662','University of Bari Aldo Moro':'741–750',
-    'University of Messina':'761–770','Ca\' Foscari University of Venice':'600','University of Palermo':'801–850','University of Padova':'204','University of Genoa':'502','University of Naples Parthenope':'1001–1200','University of Teramo':'Нет в рейтинге','University of Rome Tor Vergata':'342','University of Cassino and Southern Lazio':'1001–1200','Martin Luther University Halle-Wittenberg':'801–850','Fulda University of Applied Sciences':'Нет в рейтинге','Rosenheim Technical University of Applied Sciences':'Нет в рейтинге','Rhine-Waal University of Applied Sciences':'Нет в рейтинге','TH Köln – University of Applied Sciences':'Нет в рейтинге','Kaiserslautern University of Applied Sciences':'Нет в рейтинге','Stralsund University of Applied Sciences':'Нет в рейтинге','Technical University of Applied Sciences Wildau':'Нет в рейтинге','Furtwangen University':'Нет в рейтинге','Heilbronn University of Applied Sciences':'Нет в рейтинге','Hamburg University of Applied Sciences (HAW Hamburg)':'Нет в рейтинге','Technical University of Munich (TUM)':'25','University of Freiburg':'245','Bonn-Rhein-Sieg University of Applied Sciences (H-BRS)':'Нет в рейтинге','Niederrhein University of Applied Sciences':'Нет в рейтинге','Zittau/Görlitz University of Applied Sciences':'Нет в рейтинге','Pforzheim University':'Нет в рейтинге','University of Bergamo':'Нет в рейтинге','University of Insubria':'Нет в рейтинге'};
+    'University of Messina':'761–770','Ca\' Foscari University of Venice':'600','University of Palermo':'801–850','University of Padova':'204','University of Genoa':'502','University of Naples Parthenope':'1001–1200','University of Teramo':'Нет в рейтинге','University of Rome Tor Vergata':'342','University of Cassino and Southern Lazio':'1001–1200','Martin Luther University Halle-Wittenberg':'801–850','Fulda University of Applied Sciences':'Нет в рейтинге','Rosenheim Technical University of Applied Sciences':'Нет в рейтинге','Rhine-Waal University of Applied Sciences':'Нет в рейтинге','TH Köln – University of Applied Sciences':'Нет в рейтинге','Kaiserslautern University of Applied Sciences':'Нет в рейтинге','Stralsund University of Applied Sciences':'Нет в рейтинге','Technical University of Applied Sciences Wildau':'Нет в рейтинге','Furtwangen University':'Нет в рейтинге','Heilbronn University of Applied Sciences':'Нет в рейтинге','Hamburg University of Applied Sciences (HAW Hamburg)':'Нет в рейтинге','Technical University of Munich (TUM)':'25','University of Freiburg':'245','University of Applied Sciences Upper Austria (FH OÖ)':'Нет в рейтинге','WU Vienna University of Economics and Business':'Нет в рейтинге','Bonn-Rhein-Sieg University of Applied Sciences (H-BRS)':'Нет в рейтинге','Niederrhein University of Applied Sciences':'Нет в рейтинге','Zittau/Görlitz University of Applied Sciences':'Нет в рейтинге','Pforzheim University':'Нет в рейтинге','University of Bergamo':'Нет в рейтинге','University of Insubria':'Нет в рейтинге'};
   function qsFor(uni){var v=QS[(uni||'').trim()];return v?{t:v,c:false}:{t:'',c:true}}
   /* QS World University Rankings by Subject 2026 (topuniversities.com, published 25 Mar 2026), by row id.
      The subject closest to the programme is our choice; [subject, place], NR = university is not in that subject list. */
@@ -295,7 +296,8 @@ tr:last-child td{border-bottom:0}
     'hsrw-itl':[[BUS,NR],['Law',NR]],'hsrw-ibm':[[BUS,NR]],'hsrw-iba':[[BUS,NR]],'hskl-iba':[[BUS,NR]],'host-bms':[[BUS,NR]],
     'hsrw-st':[['Hospitality and Leisure',NR]],'hsrw-ab':[[BUS,NR],['Agriculture and Forestry',NR]],'wildau-ebm':[[BUS,NR]],'hfu-ibm':[[BUS,NR]],'hhn-gdms':[[BUS,NR]],'haw-ib':[[BUS,NR]],
     'tum-mds':[[BUS,'91'],['Data Science and AI','26']],'freiburg-las':[['Arts and Humanities','149'],['Social Sciences and Management','401–450']],
-    'hbrs-ib':[[BUS,NR]],'hsnr-sm':[[BUS,NR]],'hszg-eb':[[BUS,NR]],'pforzheim-dbm':[[BUS,NR]]
+    'hbrs-ib':[[BUS,NR]],'hsnr-sm':[[BUS,NR]],'hszg-eb':[[BUS,NR]],'pforzheim-dbm':[[BUS,NR]],
+    'fhooe-gsm':[[BUS,NR]],'wu-bbe':[[BUS,'69']]
   };
   function qspFor(id){return QSP.hasOwnProperty(id)?{t:QSP[id].map(function(x){return x[0]+': '+x[1]}).join('\n'),c:false}:{t:'',c:true}}
   var PRIO={'':'Не задан',high:'Высокий',mid:'Средний',low:'Низкий'};
@@ -320,6 +322,8 @@ tr:last-child td{border-bottom:0}
     }
     /* a row for the Germany tab */
     function D(id,pal,uni,prog,links,f){var r=R(id,pal,uni,prog,links,f);r.country='de';return r}
+    /* a row for the Austria tab */
+    function A(id,pal,uni,prog,links,f){var r=R(id,pal,uni,prog,links,f);r.country='at';return r}
     function R(id,pal,uni,prog,links,f){
       var r={id:id,pal:pal,uni:uni,prog:prog,prio:'',comment:'',country:'it',links:links};
       FIELDS.forEach(function(k,i){r[k]={t:f[i][0],c:f[i][1]}});
@@ -681,7 +685,19 @@ tr:last-child td{border-bottom:0}
            ['Для non-EU обязательное собеседование на английском, онлайн или очно. До него вуз или Studienkolleg Konstanz признаёт аттестат. Требование немецкого на странице не указано.',true],
            ['1 декабря – 31 мая. До 31 мая нужно подать и документы на признание аттестата. На 2027/28 нужно перепроверить.',true],
            ['В Германии DSU нет. Другие стипендии не уточнял.',true],
-           ['Для non-EU €1500 за семестр (€3000 в год) плюс сбор €211, всего €1711 за семестр.',false]])
+           ['Для non-EU €1500 за семестр (€3000 в год) плюс сбор €211, всего €1711 за семестр.',false]]),
+        A('fhooe-gsm',1,'University of Applied Sciences Upper Austria (FH OÖ)','Global Sales and Marketing (Штайр)',L('https://fh-ooe.at/en/degree-programs/global-sales-and-marketing-bachelor','https://fh-ooe.at/en','FH+Ober%C3%B6sterreich+Campus+Steyr'),
+          [['IELTS от 6.0, сертификат не старше 2 лет.',false],
+           ['Онлайн: собеседование в MS Teams и тест по английскому. После 11 классов вуз может назначить два дополнительных экзамена, год любого вуза их снимает.',true],
+           ['Подача в несколько этапов. В 2026: 31 янв, 31 мар, 15 мая, 30 июн, места по мере подачи. Из-за визы лучше ранний этап. Даты на 2027 уточнить.',true],
+           ['В Австрии DSU нет. Другие стипендии не уточнял.',true],
+           ['Для non-EU €726,72 за семестр плюс сбор ÖH €26,20.',false]]),
+        A('wu-bbe',3,'WU Vienna University of Economics and Business','Business and Economics (Вена)',L('https://www.wu.ac.at/en/programs/bachelors-programs/business-and-economics/overview','https://www.wu.ac.at/en/','WU+Wien+Welthandelsplatz+1'),
+          [['IELTS Academic от 6.0.',false],
+           ['240 мест. Если заявок больше: онлайн-тест OSA до 2 июня и очный экзамен в Вене 7 июля 2027, на английском. После 11 классов вуз может назначить два дополнительных экзамена, год любого вуза их снимает.',true],
+           ['Регистрация 1 марта – 24 мая 2027, взнос €90. Учёба с зимнего семестра.',false],
+           ['В Австрии DSU нет. Другие стипендии не уточнял.',true],
+           ['Для non-EU €726,72 за семестр плюс сбор ÖH €26,20.',false]])
       ],
       events:[
         {id:'e1',date:'2026-07-20',title:'Universitaly: заявка на визу non-EU (2026/27)',row:'pavia'},
@@ -725,7 +741,11 @@ tr:last-child td{border-bottom:0}
         {id:'e46',date:'2027-07-15',title:'H-BRS International Business: конец подачи через uni-assist (уточнить)',row:'hbrs-ib'},
         {id:'e47',date:'2027-06-15',title:'Niederrhein Sales and Marketing: конец подачи через uni-assist (уточнить)',row:'hsnr-sm'},
         {id:'e48',date:'2027-08-31',title:'Zittau European Business: конец подачи (уточнить)',row:'hszg-eb'},
-        {id:'e49',date:'2027-05-31',title:'Pforzheim Digital Business: конец подачи и признания аттестата (уточнить)',row:'pforzheim-dbm'}
+        {id:'e49',date:'2027-05-31',title:'Pforzheim Digital Business: конец подачи и признания аттестата (уточнить)',row:'pforzheim-dbm'},
+        {id:'e50',date:'2027-01-31',title:'Штайр Global Sales and Marketing: первый этап подачи (по датам 2026, уточнить)',row:'fhooe-gsm'},
+        {id:'e51',date:'2027-06-30',title:'Штайр Global Sales and Marketing: последний этап подачи (по датам 2026, уточнить)',row:'fhooe-gsm'},
+        {id:'e52',date:'2027-05-24',title:'WU Vienna: конец регистрации на отбор',row:'wu-bbe'},
+        {id:'e53',date:'2027-07-07',title:'WU Vienna: вступительный экзамен в Вене',row:'wu-bbe'}
       ]
     };
   }
@@ -821,7 +841,7 @@ tr:last-child td{border-bottom:0}
       moveAfter(['unicas-eds','unicas-eb'],['uniparth-ba','unige-ce','unite-bm','unipd-ecd']);
       moveAfter(['uniroma2-es'],['unipd-mafa','unimib-env','unimi-iple']);
     }
-    b.mig=23; /* 16–23: Germany rows Halle, Fulda, Rosenheim, Rhine-Waal, Köln, Kaiserslautern, Stralsund, Wildau, Furtwangen, Heilbronn, HAW Hamburg, TUM, Freiburg, H-BRS, Niederrhein, Zittau, Pforzheim; 9: QS 2027 column, 14: QS by subject column (filled below for rows without 'qs' / 'qsp'); bumping it makes the page save the board once */
+    b.mig=24; /* 24: Austria rows Steyr, WU Vienna; 16–23: Germany rows Halle, Fulda, Rosenheim, Rhine-Waal, Köln, Kaiserslautern, Stralsund, Wildau, Furtwangen, Heilbronn, HAW Hamburg, TUM, Freiburg, H-BRS, Niederrhein, Zittau, Pforzheim; 9: QS 2027 column, 14: QS by subject column (filled below for rows without 'qs' / 'qsp'); bumping it makes the page save the board once */
     b.rows.forEach(function(r){if(!Array.isArray(r.links))r.links=linkSeed(r.id);if(!r.country)r.country='it';if(!r.qs||typeof r.qs!=='object')r.qs=qsFor(r.uni);if(!r.qsp||typeof r.qsp!=='object')r.qsp=qspFor(r.id)});
     return b;
   }
@@ -843,10 +863,11 @@ tr:last-child td{border-bottom:0}
     return [];
   }
   S.hidden={};
-  /* country tab: 'it' or 'de', remembered on this device only */
+  /* country tab, remembered on this device only */
+  var CTRY={it:['🇮🇹','Италия'],de:['🇩🇪','Германия'],at:['🇦🇹','Австрия']};
   var TAB_KEY='uni-board-tab';
   S.filter='it';
-  try{if(localStorage.getItem(TAB_KEY)==='de')S.filter='de'}catch(e){}
+  try{var savedTab=localStorage.getItem(TAB_KEY);if(CTRY.hasOwnProperty(savedTab))S.filter=savedTab}catch(e){}
   var t0=parse(TODAY);
   S.view={y:t0.getFullYear(),m:t0.getMonth()};
   S.sel=TODAY;
@@ -1007,7 +1028,7 @@ tr:last-child td{border-bottom:0}
           '<button type="button" class="del" data-delrow aria-label="Удалить вуз">×</button>'+
           '<span class="u cell" contenteditable="true" spellcheck="false" data-f="uni" data-ph="Университет">'+esc(r.uni)+'</span>'+
           '<span class="p cell" contenteditable="true" spellcheck="false" data-f="prog" data-ph="Программа" style="color:'+p.sub+'">'+esc(r.prog)+'</span>'+
-          '<select class="ctry" aria-label="Страна"><option value="it"'+(r.country==='it'?' selected':'')+'>🇮🇹 Италия</option><option value="de"'+(r.country==='de'?' selected':'')+'>🇩🇪 Германия</option></select>'+
+          '<select class="ctry" aria-label="Страна">'+Object.keys(CTRY).map(function(k){return '<option value="'+k+'"'+(r.country===k?' selected':'')+'>'+CTRY[k][0]+' '+CTRY[k][1]+'</option>'}).join('')+'</select>'+
         '</div></td>'+
         '<td><select class="prio" data-p="'+r.prio+'" aria-label="Приоритет">'+
           Object.keys(PRIO).map(function(k){return '<option value="'+k+'"'+(k===r.prio?' selected':'')+'>'+PRIO[k]+'</option>'}).join('')+
@@ -1159,7 +1180,7 @@ tr:last-child td{border-bottom:0}
     Array.prototype.forEach.call($('tabs').querySelectorAll('[data-tab]'),function(b){
       b.setAttribute('aria-selected',String(b.getAttribute('data-tab')===S.filter));
     });
-    $('flag').textContent=S.filter==='de'?'🇩🇪':'🇮🇹';
+    $('flag').textContent=CTRY[S.filter][0];
   }
   $('tabs').addEventListener('click',function(e){
     var b=e.target.closest('[data-tab]');if(!b)return;
