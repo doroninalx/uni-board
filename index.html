@@ -126,7 +126,7 @@ button{cursor:pointer}
 
 .sheet{background:var(--sheet);border-radius:16px;overflow:hidden;min-width:0;flex:1;min-height:0;display:flex;flex-direction:column}
 .scroll{overflow:auto;flex:1;min-height:0;scrollbar-width:thin}
-table{border-collapse:separate;border-spacing:0;width:100%;min-width:2130px;table-layout:fixed}
+table{border-collapse:separate;border-spacing:0;width:100%;min-width:2390px;table-layout:fixed}
 th{position:sticky;top:0;z-index:2;text-align:left;font-weight:500;font-size:11px;color:var(--sheet-muted);padding:14px 12px;border-bottom:1px solid var(--hair);background:var(--sheet);vertical-align:bottom}
 td{padding:12px;vertical-align:top;border-bottom:1px solid var(--hair);font-size:12.5px;line-height:1.5;color:var(--sheet-text)}
 tr:last-child td{border-bottom:0}
@@ -163,6 +163,12 @@ tr:last-child td{border-bottom:0}
 .tag-btns{display:flex;gap:6px}
 .tag-ok{background:#c6bdf6;color:#483c70;border:0;border-radius:8px;padding:6px 12px;font-weight:600;font-size:12px}
 .tag-no{background:none;border:0;color:var(--sheet-muted);font-size:12px;padding:6px 8px;border-radius:8px}
+.docs{list-style:none;margin:0 0 6px;padding:0}
+.docs li{display:flex;align-items:flex-start;gap:4px}
+.docs label{flex:1;min-width:0;display:flex;align-items:flex-start;gap:8px;padding:3px 0;cursor:pointer;overflow-wrap:anywhere}
+.docs input{flex:none;width:15px;height:15px;margin:2px 0 0;accent-color:#483c70;color-scheme:light;cursor:pointer}
+.docs input:checked+span{color:var(--sheet-muted)}
+.docs .tag-x{padding:4px 6px}
 .src{margin:0;font-size:11px;color:#3b4a52;display:flex;flex-wrap:wrap;gap:4px 14px}
 .src b{font-weight:600;color:var(--ink)}
 .src a{color:#2c3a66}
@@ -228,10 +234,11 @@ tr:last-child td{border-bottom:0}
     <div class="sheet">
       <div class="scroll">
         <table>
-          <colgroup><col style="width:220px"><col style="width:220px"><col style="width:130px"><col style="width:230px"><col style="width:210px"><col style="width:210px"><col style="width:230px"><col style="width:230px"><col style="width:210px"><col style="width:140px"><col style="width:200px"></colgroup>
+          <colgroup><col style="width:220px"><col style="width:220px"><col style="width:260px"><col style="width:130px"><col style="width:230px"><col style="width:210px"><col style="width:210px"><col style="width:230px"><col style="width:230px"><col style="width:210px"><col style="width:140px"><col style="width:200px"></colgroup>
           <thead><tr>
             <th scope="col">Университет</th>
             <th scope="col">Комментарий</th>
+            <th scope="col">Документы для подачи</th>
             <th scope="col">Приоритет</th>
             <th scope="col">Ссылки</th>
             <th scope="col">Требования IELTS</th>
@@ -299,6 +306,49 @@ tr:last-child td{border-bottom:0}
     'hbrs-ib':[[BUS,NR]],'hsnr-sm':[[BUS,NR]],'hszg-eb':[[BUS,NR]],'pforzheim-dbm':[[BUS,NR]],
     'fhooe-gsm':[[BUS,NR]],'wu-bbe':[[BUS,'69']]
   };
+  /* Documents for the application: r.docs={c:«уточнить»?, items:[{k,t,d}]}, d = the user has it.
+     Items with the same key k are one physical document, so ticking it in one row ticks it in every row;
+     items without k (motivation letters, essays, own items) belong to their row only. */
+  var DOC={
+    pass:'Загранпаспорт',att:'Аттестат с приложением (оценки)',
+    tr:'Официальный перевод аттестата на английский или итальянский',trde:'Заверенный перевод аттестата на английский или немецкий',
+    year:'Если школа 11 классов: справка о 1-м курсе вуза со сданными экзаменами или Foundation',
+    copy:'Заверенная копия аттестата',yearde:'Если аттестат не даёт прямой доступ: справка об учёбе в вузе или Studienkolleg',
+    ielts:'Сертификат IELTS',cv:'CV',sat:'Результат SAT',tolce:'Результат TOLC-E',cents:'Результат CEnT-S',
+    konst:'Признание аттестата в Studienkolleg Konstanz'
+  };
+  var DOC_IT=['pass','att','tr','year','ielts'],DOC_DE=['pass','att','copy','trde','yearde','ielts','cv'],DOC_AT=['pass','att','trde','ielts'];
+  /* [list, true = «уточнить»]; a string that is not a DOC key is a document of this row only */
+  var DOCS={
+    'siena':[DOC_IT.concat('cv'),false],
+    'unipd-ecd':[DOC_IT.concat('cv','Мотивационное письмо'),false],'unipd-mafa':[DOC_IT.concat('cv','Мотивационное письмо'),false],
+    'unibo-fbm':[DOC_IT.concat('CV на бланке из правил приёма','По желанию: SAT, TOLC-E или CEnT-S','По желанию: подтверждение учёбы или работы за границей','По желанию: 1–2 рекомендации, баллов не дают'),false],
+    'uniroma2-es':[['pass','att','tr','year','ielts','Анкета Personal and School Profile на бланке программы'],false],
+    'unibo-es':[DOC_IT.concat('Эссе до 750 слов','Видео'),true],
+    'unibo-is':[DOC_IT.concat('Результат TOLC-E или SAT'),true],'unibo-bce':[DOC_IT.concat('cents'),true],
+    'unibo-ef':[DOC_IT.concat('sat'),true],'unibo-clet':[DOC_IT.concat('sat'),true],'unibo-eposs':[DOC_IT.concat('sat'),true],'unibo-clame':[DOC_IT.concat('sat'),true],
+    'pavia-ai':[DOC_IT.concat('sat'),true],
+    'polimi-es':[DOC_IT.concat('Результат TOL или CEnT-S'),true],'polimi-pe':[DOC_IT.concat('Результат TOL или CEnT-S'),true],
+    'unimi-anc':[DOC_IT.concat('Результат English test HUMANITIES (CISIA)'),true],
+    'unipi-mbe':[DOC_IT.concat('Результат теста на выбор: TOLC-E, SAT, GMAT, ACT или CEnT'),true],
+    'unibs-be':[DOC_IT.concat('cents'),true],
+    'unive-bam':[DOC_IT.concat('tolce'),true],'unive-eb':[DOC_IT.concat('tolce'),true],'unive-dm':[DOC_IT.concat('tolce'),true],
+    'unige-ce':[DOC_IT.concat('По желанию: CEnT, TOLC, SAT или ACT'),true],
+    'halle-be':[['att','copy','trde','yearde','ielts','Подтверждение опыта работы, если есть'],false],
+    'freiburg-las':[['att','trde','yearde','ielts','Эссе','Мотивационное письмо','Подтверждение авторства эссе и письма','Подтверждение онлайн-теста OSA'],false],
+    'rosenheim-sim':[DOC_DE.concat('Сертификат немецкого A2'),true],
+    'hsrw-icd':[DOC_DE.concat('Портфолио: 10 работ в PDF','Анкета к портфолио'),true],
+    'thkoeln-id':[DOC_DE.concat('Сертификат немецкого B1','Творческое домашнее задание','Подтверждение практики от 6 месяцев'),true],
+    'hfu-ibm':[DOC_DE.concat('konst','SAT, ACT, TestAS или ITB, если есть'),true],
+    'hhn-gdms':[DOC_DE.concat('konst'),true],'pforzheim-dbm':[DOC_DE.concat('konst'),true],
+    'fhooe-gsm':[DOC_AT.concat('cv','Мотивационное письмо'),true]
+  };
+  function docsFor(id,country){
+    var x=DOCS[id]||(/^unime-/.test(id)?[DOC_IT,false]:[country==='de'?DOC_DE:country==='at'?DOC_AT:DOC_IT,true]);
+    return {c:x[1],items:x[0].map(function(k){
+      if(!DOC.hasOwnProperty(k))return {t:k,d:false};
+      return {k:k,t:k==='pass'&&/^unime-/.test(id)?'Загранпаспорт, действует ещё не менее 18 месяцев':DOC[k],d:false}})};
+  }
   function qspFor(id){return QSP.hasOwnProperty(id)?{t:QSP[id].map(function(x){return x[0]+': '+x[1]}).join('\n'),c:false}:{t:'',c:true}}
   var PRIO={'':'Не задан',high:'Высокий',mid:'Средний',low:'Низкий'};
   var PRANK={high:0,mid:1,low:2}; /* display order of priorities; not set goes last */
@@ -858,8 +908,16 @@ tr:last-child td{border-bottom:0}
       /* user's request: high priority for Bologna Business Economics (Rimini) and Messina Business Management */
       b.rows.forEach(function(r){if(r.id==='unibo-fbm'||r.id==='unime-bm')r.prio='high'});
     }
-    b.mig=26; /* 26: two high priorities; 25: Rimini row, Messina test; 24: Austria rows Steyr, WU Vienna; 16–23: Germany rows Halle, Fulda, Rosenheim, Rhine-Waal, Köln, Kaiserslautern, Stralsund, Wildau, Furtwangen, Heilbronn, HAW Hamburg, TUM, Freiburg, H-BRS, Niederrhein, Zittau, Pforzheim; 9: QS 2027 column, 14: QS by subject column (filled below for rows without 'qs' / 'qsp'); bumping it makes the page save the board once */
+    b.mig=27; /* 27: documents column (filled below for rows without 'docs'); 26: two high priorities; 25: Rimini row, Messina test; 24: Austria rows Steyr, WU Vienna; 16–23: Germany rows Halle, Fulda, Rosenheim, Rhine-Waal, Köln, Kaiserslautern, Stralsund, Wildau, Furtwangen, Heilbronn, HAW Hamburg, TUM, Freiburg, H-BRS, Niederrhein, Zittau, Pforzheim; 9: QS 2027 column, 14: QS by subject column (filled below for rows without 'qs' / 'qsp'); bumping it makes the page save the board once */
     b.rows.forEach(function(r){if(!Array.isArray(r.links))r.links=linkSeed(r.id);if(!r.country)r.country='it';if(!r.qs||typeof r.qs!=='object')r.qs=qsFor(r.uni);if(!r.qsp||typeof r.qsp!=='object')r.qsp=qspFor(r.id)});
+    /* documents: a row added later takes over the ticks of the shared documents */
+    var have={};
+    b.rows.forEach(function(r){if(r.docs&&Array.isArray(r.docs.items))r.docs.items.forEach(function(i){if(i.k&&i.d)have[i.k]=1})});
+    b.rows.forEach(function(r){
+      if(r.docs&&Array.isArray(r.docs.items))return;
+      r.docs=/^r\d+$/.test(r.id)?{c:true,items:[]}:docsFor(r.id,r.country);
+      r.docs.items.forEach(function(i){if(i.k&&have[i.k])i.d=true});
+    });
     return b;
   }
   var S=clone(SEED);
@@ -1033,11 +1091,25 @@ tr:last-child td{border-bottom:0}
       '</form></td>';
   }
 
+  function docsCell(r){
+    var d=r.docs;
+    return '<td><ul class="docs">'+d.items.map(function(i,n){
+      return '<li><label><input type="checkbox" data-doc="'+n+'"'+(i.k?' data-dk="'+esc(i.k)+'"':'')+(i.d?' checked':'')+'><span>'+esc(i.t)+'</span></label>'+
+        '<button type="button" class="tag-x" data-rmdoc="'+n+'" aria-label="Убрать документ '+esc(i.t)+'">×</button></li>'}).join('')+'</ul>'+
+      '<button type="button" class="tag-add" data-adddoc aria-label="Добавить документ">+</button>'+
+      '<form class="tag-form" data-docform hidden>'+
+        '<input name="doc" placeholder="Документ" aria-label="Название документа" maxlength="160">'+
+        '<p class="tag-msg" role="status"></p>'+
+        '<div class="tag-btns"><button type="submit" class="tag-ok">Добавить</button><button type="button" class="tag-no" data-canceldoc>Отмена</button></div>'+
+      '</form>'+
+      '<div><button type="button" class="chk'+(d.c?'':' off')+'" data-chk="docs">'+(d.c?'уточнить':'проверено')+'</button></div></td>';
+  }
+
   function renderTable(){
     var rows=shownRows();
     /* shown by priority: high, mid, low, not set; inside a priority the saved order (exam groups) stays */
     rows=rows.map(function(r,i){return {r:r,i:i}}).sort(function(a,b){return prank(a.r)-prank(b.r)||a.i-b.i}).map(function(x){return x.r});
-    if(!rows.length){$('tbody').innerHTML='<tr class="none"><td colspan="11">'+(S.day?'На '+fmt(S.day)+' нет программ с дедлайном.':'Нет вузов в этой стране.')+'</td></tr>';return}
+    if(!rows.length){$('tbody').innerHTML='<tr class="none"><td colspan="12">'+(S.day?'На '+fmt(S.day)+' нет программ с дедлайном.':'Нет вузов в этой стране.')+'</td></tr>';return}
     $('tbody').innerHTML=rows.map(function(r){
       var p=PAL[r.pal%PAL.length];
       return '<tr data-id="'+esc(r.id)+'">'+
@@ -1048,6 +1120,7 @@ tr:last-child td{border-bottom:0}
           '<select class="ctry" aria-label="Страна">'+Object.keys(CTRY).map(function(k){return '<option value="'+k+'"'+(r.country===k?' selected':'')+'>'+CTRY[k][0]+' '+CTRY[k][1]+'</option>'}).join('')+'</select>'+
         '</div></td>'+
         '<td><div class="cell" contenteditable="true" spellcheck="false" data-f="comment" data-ph="Ваш комментарий">'+esc(r.comment)+'</div></td>'+
+        docsCell(r)+
         '<td><select class="prio" data-p="'+r.prio+'" aria-label="Приоритет">'+
           Object.keys(PRIO).map(function(k){return '<option value="'+k+'"'+(k===r.prio?' selected':'')+'>'+PRIO[k]+'</option>'}).join('')+
         '</select></td>'+
@@ -1178,7 +1251,7 @@ tr:last-child td{border-bottom:0}
 
   $('addRow').onclick=function(){
     var r={id:'r'+Date.now(),pal:S.rows.length,uni:'',prog:'',prio:'',comment:'',links:[],country:S.filter};
-    FIELDS.forEach(function(f){r[f]={t:'',c:true}});r.qs={t:'',c:true};r.qsp={t:'',c:true};
+    FIELDS.forEach(function(f){r[f]={t:'',c:true}});r.qs={t:'',c:true};r.qsp={t:'',c:true};r.docs={c:true,items:[]};
     S.rows.push(r);
     if(S.day){S.day=null;applyDay()} /* a new row has no deadlines yet, so the date filter would hide it */
     save();renderLegend();renderStats();renderTable();
@@ -1206,6 +1279,36 @@ tr:last-child td{border-bottom:0}
     S.day=null;syncTabs();renderCal();applyDay();
   });
   syncTabs();
+
+  /* documents checklist */
+  $('tbody').addEventListener('change',function(e){
+    var x=e.target.closest('[data-doc]');if(!x)return;
+    var r=rowOf(x);if(!r)return;
+    var it=r.docs.items[+x.getAttribute('data-doc')],on=x.checked;
+    if(!it)return;
+    it.d=on;
+    if(it.k){
+      S.rows.forEach(function(q){q.docs.items.forEach(function(i){if(i.k===it.k)i.d=on})});
+      Array.prototype.forEach.call($('tbody').querySelectorAll('[data-dk]'),function(b){if(b.getAttribute('data-dk')===it.k)b.checked=on});
+    }
+    save();
+  });
+  $('tbody').addEventListener('click',function(e){
+    var add=e.target.closest('[data-adddoc]');
+    if(add){var f=add.closest('td').querySelector('[data-docform]');f.hidden=false;f.elements.doc.focus();return}
+    var no=e.target.closest('[data-canceldoc]');
+    if(no){var f2=no.closest('[data-docform]');f2.reset();f2.querySelector('.tag-msg').textContent='';f2.hidden=true;return}
+    var rm=e.target.closest('[data-rmdoc]');
+    if(rm){var r=rowOf(rm);if(!r)return;r.docs.items.splice(+rm.getAttribute('data-rmdoc'),1);save();renderTable()}
+  });
+  $('tbody').addEventListener('submit',function(e){
+    var f=e.target.closest('[data-docform]');if(!f)return;
+    e.preventDefault();
+    var r=rowOf(f),t=f.elements.doc.value.trim();if(!r)return;
+    if(!t){f.querySelector('.tag-msg').textContent='Укажите документ.';return}
+    r.docs.items.push({t:t,d:false});
+    save();renderTable();
+  });
 
   /* link tags */
   $('tbody').addEventListener('click',function(e){
