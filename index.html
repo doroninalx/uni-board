@@ -276,7 +276,7 @@ tr:last-child td{border-bottom:0}
   var QSP={
     'polimi-es':[[ENG,'20']],'polimi-pe':[['Chemical Engineering','32']],'polimi-id':[['Art and Design','7']],
     'unibo-ef':[[ECO,'78']],'unibo-clet':[['Hospitality and Leisure','51–100'],[ECO,'78']],'unibo-eposs':[[ECO,'78'],[POL,'70']],
-    'unibo-clame':[[BUS,'126'],[ECO,'78']],'unibo-is':[[POL,'70']],'unibo-es':[[POL,'70']],'unibo-bce':[['Civil Engineering','101–150']],
+    'unibo-clame':[[BUS,'126'],[ECO,'78']],'unibo-fbm':[[BUS,'126'],[ECO,'78']],'unibo-is':[[POL,'70']],'unibo-es':[[POL,'70']],'unibo-bce':[['Civil Engineering','101–150']],
     'unimi-anc':[['Classics and Ancient History','51–150']],'unimi-econ':[[ECO,'251–300']],'unimi-iple':[[POL,'101–150'],['Law','101–150'],[ECO,'251–300']],
     'unimib-phys':[['Physics','151–200']],'unimib-env':[[ECO,'451–500'],[ENV,'501–550']],
     'unibs-be':[[BUS,NR],[ECO,NR]],'unibg-ba':[[BUS,NR]],
@@ -374,7 +374,8 @@ tr:last-child td{border-bottom:0}
     /* Messina */
     var meU='https://international.unime.it/';
     var meI=['IELTS от 5.5, сертификат не старше 2 лет.',false];
-    var meE=['Вступительного теста для этих программ не нашёл, тест упоминается только для медицины (IMAT). Предварительная оценка документов.',true];
+    var meE=['Без вступительного экзамена, предварительная оценка документов. Обязателен проверочный тест CISIA на английском: на поступление не влияет, но при низком балле дают долг (OFA), который нужно закрыть за первый курс.',false];
+    var meEb=['Без вступительного экзамена, предварительная оценка документов. Обязателен проверочный тест CEnT-S (порог 8 из 30, 2026/27; засчитывают и English TOLC-E от 10 из 36): на поступление не влияет, но при низком балле дают долг (OFA), который нужно закрыть за первый курс.',false];
     var meD=['2027/28 для non-EU: 1 – 20 дек 2026 (для тех, у кого уже есть все документы и DoV/CIMEA), 2 фев – 19 мар 2027, 8 апр – 8 мая 2027. Через портал unime.gomovein.com, сбор €40.',false];
     var meS=['ERSU Messina, по доходу семьи. Суммы и сроки на 2027/28 не нашёл.',true];
     var meT=['Для non-EU по группе страны: €156, €256, €356 или €506 в год.',false];
@@ -399,6 +400,8 @@ tr:last-child td{border-bottom:0}
           [boI,['SAT от 1100. Около 125 мест, из них 35 для non-EU.',false],boD,boS,boT]),
         R('unibo-clame',1,'University of Bologna','Management and Economics (Форли)',L('https://corsi.unibo.it/1cycle/Management',boU,'University+of+Bologna+Forli'),
           [boI,['SAT, сданный не раньше 1 фев 2024. Математика ниже 500 даёт дополнительное задание (OFA). 75 мест, из них 20 для non-EU.',false],boD,boS,boT]),
+        R('unibo-fbm',1,'University of Bologna','Business Economics: Financial and Business Management (Римини)',L('https://corsi.unibo.it/1cycle/FinancialBusinessManagement',boU,'University+of+Bologna+Rimini'),
+          [['Нужен B2, IELTS принимают. Минимальный балл в правилах приёма не указан.',true],['Без обязательного экзамена. Конкурс: оценка документов (от 55/100, математика до 20 баллов) и интервью на английском (от 55/100). SAT, TOLC-E или CEnT-S по желанию, до 10 баллов. 60 мест, из них 30 для non-EU. Нужно не менее 12 лет школы.',false],['2026/27: 1-й отбор до 21 апр 2026, интервью 13, 19 и 22 мая; 2-й, если остались места, 22 июн – 21 авг 2026. Сбор €50. Даты на 2027/28 пока не опубликованы.',true],boS,boT]),
         R('unibo-is',1,'University of Bologna','International Studies (Форли)',L('https://corsi.unibo.it/1cycle/InternationalStudies',boU,'University+of+Bologna+Forli'),
           [['Балл IELTS не указан, сертификат не старше 1 фев 2023.',true],['TOLC-E (на итальянском) от 8/36 плюс B2, или SAT: Reading & Writing от 500. 180 мест, 20 для non-EU.',false],['2026/27: TOLC-E 3 фев – 29 апр 2026, SAT 30 апр – 3 июл 2026. Даты на 2027/28 не опубликованы.',true],boS,boT]),
         R('unibo-es',1,'University of Bologna','European Studies (с KU Leuven)',L('https://corsi.unibo.it/1cycle/EuropeanStudies',boU,'University+of+Bologna'),
@@ -451,7 +454,7 @@ tr:last-child td{border-bottom:0}
            ['Заявка через DreamApply (apply.unisi.it) и предзачисление на Universitaly. Даты на 2027/28 пока не опубликованы.',true],
            ['DSU Toscana: до €3 338 наличными, плюс 2 питания и бесплатное жильё для живущих не дома. Порог ISEE €27 000, ISPE €60 000. Приём заявок на 2026/27 закрылся 7 сен 2026.',true],
            ['Зависит от ISEE. Если ISEE не подходит, берут максимальный взнос. Точную сумму на 2026/27 не нашёл, на сайте Siena есть калькулятор.',true]]),
-        R('unime-bm',3,'University of Messina','Business Management',L('https://management-impresa.cdl.unime.it/en',meU,'University+of+Messina'),[meI,meE,meD,meS,meT]),
+        R('unime-bm',3,'University of Messina','Business Management',L('https://management-impresa.cdl.unime.it/en',meU,'University+of+Messina'),[meI,meEb,meD,meS,meT]),
         R('unime-ce',3,'University of Messina','Civil Engineering',L('https://ingegneria-civile.cdl.unime.it/en',meU,'University+of+Messina'),[meI,meE,meD,meS,meT]),
         R('unime-da',3,'University of Messina','Data Analysis',L('https://informatica.cdl.unime.it/en',meU,'University+of+Messina'),[meI,meE,meD,meS,meT]),
         R('unime-hie',3,'University of Messina','Heritage Innovation Engineering',L('https://heritage-innovation-engineering.cdl.unime.it/en',meU,'University+of+Messina'),[meI,meE,meD,meS,meT]),
@@ -745,7 +748,8 @@ tr:last-child td{border-bottom:0}
         {id:'e50',date:'2027-01-31',title:'Штайр Global Sales and Marketing: первый этап подачи (по датам 2026, уточнить)',row:'fhooe-gsm'},
         {id:'e51',date:'2027-06-30',title:'Штайр Global Sales and Marketing: последний этап подачи (по датам 2026, уточнить)',row:'fhooe-gsm'},
         {id:'e52',date:'2027-05-24',title:'WU Vienna: конец регистрации на отбор',row:'wu-bbe'},
-        {id:'e53',date:'2027-07-07',title:'WU Vienna: вступительный экзамен в Вене',row:'wu-bbe'}
+        {id:'e53',date:'2027-07-07',title:'WU Vienna: вступительный экзамен в Вене',row:'wu-bbe'},
+        {id:'e54',date:'2027-04-21',title:'Римини Business Economics: конец первого отбора (по датам 2026, уточнить)',row:'unibo-fbm'}
       ]
     };
   }
@@ -841,7 +845,16 @@ tr:last-child td{border-bottom:0}
       moveAfter(['unicas-eds','unicas-eb'],['uniparth-ba','unige-ce','unite-bm','unipd-ecd']);
       moveAfter(['uniroma2-es'],['unipd-mafa','unimib-env','unimi-iple']);
     }
-    b.mig=24; /* 24: Austria rows Steyr, WU Vienna; 16–23: Germany rows Halle, Fulda, Rosenheim, Rhine-Waal, Köln, Kaiserslautern, Stralsund, Wildau, Furtwangen, Heilbronn, HAW Hamburg, TUM, Freiburg, H-BRS, Niederrhein, Zittau, Pforzheim; 9: QS 2027 column, 14: QS by subject column (filled below for rows without 'qs' / 'qsp'); bumping it makes the page save the board once */
+    if((b.mig||0)<25){
+      /* new Rimini row: documents and interview, no compulsory test, so into the IELTS-only group.
+         Messina: the CISIA knowledge test is now described; cells edited by hand stay as they are */
+      moveAfter(['unibo-fbm'],['unicas-eb','unicas-eds','uniparth-ba','unibo-es']);
+      b.rows.forEach(function(r){
+        if(!/^unime-/.test(r.id)||!r.exams||r.exams.t!=='Вступительного теста для этих программ не нашёл, тест упоминается только для медицины (IMAT). Предварительная оценка документов.')return;
+        SEED.rows.forEach(function(x){if(x.id===r.id)r.exams=clone(x.exams)});
+      });
+    }
+    b.mig=25; /* 25: Rimini row, Messina test; 24: Austria rows Steyr, WU Vienna; 16–23: Germany rows Halle, Fulda, Rosenheim, Rhine-Waal, Köln, Kaiserslautern, Stralsund, Wildau, Furtwangen, Heilbronn, HAW Hamburg, TUM, Freiburg, H-BRS, Niederrhein, Zittau, Pforzheim; 9: QS 2027 column, 14: QS by subject column (filled below for rows without 'qs' / 'qsp'); bumping it makes the page save the board once */
     b.rows.forEach(function(r){if(!Array.isArray(r.links))r.links=linkSeed(r.id);if(!r.country)r.country='it';if(!r.qs||typeof r.qs!=='object')r.qs=qsFor(r.uni);if(!r.qsp||typeof r.qsp!=='object')r.qsp=qspFor(r.id)});
     return b;
   }
