@@ -228,9 +228,10 @@ tr:last-child td{border-bottom:0}
     <div class="sheet">
       <div class="scroll">
         <table>
-          <colgroup><col style="width:220px"><col style="width:130px"><col style="width:230px"><col style="width:210px"><col style="width:210px"><col style="width:230px"><col style="width:230px"><col style="width:210px"><col style="width:140px"><col style="width:200px"><col style="width:220px"></colgroup>
+          <colgroup><col style="width:220px"><col style="width:220px"><col style="width:130px"><col style="width:230px"><col style="width:210px"><col style="width:210px"><col style="width:230px"><col style="width:230px"><col style="width:210px"><col style="width:140px"><col style="width:200px"></colgroup>
           <thead><tr>
             <th scope="col">Университет</th>
+            <th scope="col">Комментарий</th>
             <th scope="col">Приоритет</th>
             <th scope="col">Ссылки</th>
             <th scope="col">Требования IELTS</th>
@@ -240,7 +241,6 @@ tr:last-child td{border-bottom:0}
             <th scope="col">Стоимость обучения на 2026/27</th>
             <th scope="col">Рейтинг QS 2027, общий</th>
             <th scope="col">Рейтинг QS 2026, по программе</th>
-            <th scope="col">Комментарий</th>
           </tr></thead>
           <tbody id="tbody"></tbody>
         </table>
@@ -1030,6 +1030,7 @@ tr:last-child td{border-bottom:0}
           '<span class="p cell" contenteditable="true" spellcheck="false" data-f="prog" data-ph="Программа" style="color:'+p.sub+'">'+esc(r.prog)+'</span>'+
           '<select class="ctry" aria-label="Страна">'+Object.keys(CTRY).map(function(k){return '<option value="'+k+'"'+(r.country===k?' selected':'')+'>'+CTRY[k][0]+' '+CTRY[k][1]+'</option>'}).join('')+'</select>'+
         '</div></td>'+
+        '<td><div class="cell" contenteditable="true" spellcheck="false" data-f="comment" data-ph="Ваш комментарий">'+esc(r.comment)+'</div></td>'+
         '<td><select class="prio" data-p="'+r.prio+'" aria-label="Приоритет">'+
           Object.keys(PRIO).map(function(k){return '<option value="'+k+'"'+(k===r.prio?' selected':'')+'>'+PRIO[k]+'</option>'}).join('')+
         '</select></td>'+
@@ -1037,7 +1038,6 @@ tr:last-child td{border-bottom:0}
         FIELDS.map(function(f){return cellHtml(r,f)}).join('')+
         cellHtml(r,'qs')+
         cellHtml(r,'qsp')+
-        '<td><div class="cell" contenteditable="true" spellcheck="false" data-f="comment" data-ph="Ваш комментарий">'+esc(r.comment)+'</div></td>'+
       '</tr>';
     }).join('');
   }
