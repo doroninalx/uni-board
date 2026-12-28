@@ -324,6 +324,7 @@ tr:last-child td{border-bottom:0}
     'unipd-ecd':[DOC_IT.concat('cv','Мотивационное письмо'),false],'unipd-mafa':[DOC_IT.concat('cv','Мотивационное письмо'),false],
     'unibo-fbm':[DOC_IT.concat('CV на бланке из правил приёма','По желанию: SAT, TOLC-E или CEnT-S','По желанию: подтверждение учёбы или работы за границей','По желанию: 1–2 рекомендации, баллов не дают'),false],
     'uniroma2-es':[['pass','att','tr','year','ielts','Анкета Personal and School Profile на бланке программы'],false],
+    'uniroma2-gg':[DOC_IT.concat('cv','Оценки за последний завершённый год или табели за два последних года'),false],
     'unibo-es':[DOC_IT.concat('Эссе до 750 слов','Видео'),true],
     'unibo-is':[DOC_IT.concat('Результат TOLC-E или SAT'),true],'unibo-bce':[DOC_IT.concat('cents'),true],
     'unibo-ef':[DOC_IT.concat('sat'),true],'unibo-clet':[DOC_IT.concat('sat'),true],'unibo-eposs':[DOC_IT.concat('sat'),true],'unibo-clame':[DOC_IT.concat('sat'),true],
@@ -590,6 +591,13 @@ tr:last-child td{border-bottom:0}
            ['Стипендия LazioDiSCo (Лацио): может покрыть обучение и часть расходов на жизнь. Сумму и сроки на 2027/28 не уточнял.',true],
            ['Без декларации дохода €1 000 в год, для развивающихся стран €500, плюс €156. По доходу: примерно €1 000–3 100. Год на странице не указан.',true]]),
 
+        R('uniroma2-gg',0,'University of Rome Tor Vergata','Global Governance',L('https://economia.uniroma2.it/ba/globalgovernance/how-to-apply/','https://web.uniroma2.it/en/','Universit%C3%A0+di+Roma+Tor+Vergata+Facolt%C3%A0+di+Economia'),
+          [['Английский B2, балл IELTS не указан. При подаче английский проверяют на собеседовании, но для Universitaly и визы, по данным агентства ApplyAZ, нужен сертификат B2.',true],
+           ['Письменного теста нет. Документы до 40 баллов (оценки, математика и история, внеучебная активность), нужно минимум 24, затем собеседование на английском до 60. Проходной 70 из 100. Собеседование можно пройти только один раз за приём.',false],
+           ['2027/28, если нужна виза: 11 дек 2026 – 21 янв 2027 (45 мест) или 26 янв – 6 апр 2027 (15 мест). Четвёртый приём не для визы. Сбор €100, не возвращают. Universitaly до 31 июл 2027. Места и срок Universitaly по данным ApplyAZ.',true],
+           ['Стипендия LazioDiSCo (Лацио) по доходу семьи. Кто выбрал фиксированную плату, платит её и со стипендией. Сумму и сроки на 2027/28 не уточнял.',true],
+           ['Фиксированно, если доход семьи за границей: €4 500 в год плюс €156 (2026/27). Либо по доходу через ISEE Parificato. Данные не с сайта программы.',true]]),
+
         /* University of Cassino and Southern Lazio */
         R('unicas-eds',1,'University of Cassino and Southern Lazio','Economics with Data Science',L('https://eds.unicas.it/',caU,caM),
           [caI,caE,['Предварительный приём на 2027/28 откроется в январе 2027, точных дат пока нет. Подача на портале GOMP, сбор €15.',true],caS,caT]),
@@ -799,7 +807,10 @@ tr:last-child td{border-bottom:0}
         {id:'e51',date:'2027-06-30',title:'Штайр Global Sales and Marketing: последний этап подачи (по датам 2026, уточнить)',row:'fhooe-gsm'},
         {id:'e52',date:'2027-05-24',title:'WU Vienna: конец регистрации на отбор',row:'wu-bbe'},
         {id:'e53',date:'2027-07-07',title:'WU Vienna: вступительный экзамен в Вене',row:'wu-bbe'},
-        {id:'e54',date:'2027-04-21',title:'Римини Business Economics: конец первого отбора (по датам 2026, уточнить)',row:'unibo-fbm'}
+        {id:'e54',date:'2027-04-21',title:'Римини Business Economics: конец первого отбора (по датам 2026, уточнить)',row:'unibo-fbm'},
+        {id:'e55',date:'2027-01-21',title:'Tor Vergata Global Governance: конец второго приёма (45 мест для визы)',row:'uniroma2-gg'},
+        {id:'e56',date:'2027-04-06',title:'Tor Vergata Global Governance: конец третьего приёма (15 мест для визы)',row:'uniroma2-gg'},
+        {id:'e57',date:'2027-07-31',title:'Tor Vergata Global Governance: конец Universitaly (уточнить)',row:'uniroma2-gg'}
       ]
     };
   }
@@ -908,7 +919,11 @@ tr:last-child td{border-bottom:0}
       /* user's request: high priority for Bologna Business Economics (Rimini) and Messina Business Management */
       b.rows.forEach(function(r){if(r.id==='unibo-fbm'||r.id==='unime-bm')r.prio='high'});
     }
-    b.mig=27; /* 27: documents column (filled below for rows without 'docs'); 26: two high priorities; 25: Rimini row, Messina test; 24: Austria rows Steyr, WU Vienna; 16–23: Germany rows Halle, Fulda, Rosenheim, Rhine-Waal, Köln, Kaiserslautern, Stralsund, Wildau, Furtwangen, Heilbronn, HAW Hamburg, TUM, Freiburg, H-BRS, Niederrhein, Zittau, Pforzheim; 9: QS 2027 column, 14: QS by subject column (filled below for rows without 'qs' / 'qsp'); bumping it makes the page save the board once */
+    if((b.mig||0)<28){
+      /* new Tor Vergata row next to the other Tor Vergata programme */
+      moveAfter(['uniroma2-gg'],['uniroma2-es','unipd-mafa']);
+    }
+    b.mig=28; /* 28: Tor Vergata Global Governance; 27: documents column (filled below for rows without 'docs'); 26: two high priorities; 25: Rimini row, Messina test; 24: Austria rows Steyr, WU Vienna; 16–23: Germany rows Halle, Fulda, Rosenheim, Rhine-Waal, Köln, Kaiserslautern, Stralsund, Wildau, Furtwangen, Heilbronn, HAW Hamburg, TUM, Freiburg, H-BRS, Niederrhein, Zittau, Pforzheim; 9: QS 2027 column, 14: QS by subject column (filled below for rows without 'qs' / 'qsp'); bumping it makes the page save the board once */
     b.rows.forEach(function(r){if(!Array.isArray(r.links))r.links=linkSeed(r.id);if(!r.country)r.country='it';if(!r.qs||typeof r.qs!=='object')r.qs=qsFor(r.uni);if(!r.qsp||typeof r.qsp!=='object')r.qsp=qspFor(r.id)});
     /* documents: a row added later takes over the ticks of the shared documents */
     var have={};
