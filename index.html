@@ -320,7 +320,7 @@ tr:last-child td{border-bottom:0}
   var DOC_IT=['pass','att','tr','year','ielts'],DOC_DE=['pass','att','copy','trde','yearde','ielts','cv'],DOC_AT=['pass','att','trde','ielts'];
   /* [list, true = «уточнить»]; a string that is not a DOC key is a document of this row only */
   var DOCS={
-    'siena':[DOC_IT.concat('cv'),false],
+    'siena':[DOC_IT.concat('cv','По желанию: результат CEnT-S'),false],
     'unipd-ecd':[DOC_IT.concat('cv','Мотивационное письмо'),false],'unipd-mafa':[DOC_IT.concat('cv','Мотивационное письмо'),false],
     'unibo-fbm':[DOC_IT.concat('CV на бланке из правил приёма','По желанию: SAT, TOLC-E или CEnT-S','По желанию: подтверждение учёбы или работы за границей','По желанию: 1–2 рекомендации, баллов не дают'),false],
     'uniroma2-es':[['pass','att','tr','year','ielts','Анкета Personal and School Profile на бланке программы'],false],
@@ -507,10 +507,10 @@ tr:last-child td{border-bottom:0}
         R('unipi-iph',1,'University of Pisa','International Programme in Humanities (IPH)',L('https://www.unipi.it/en/international-students/programmes-taught-in-english/degree-programmes-held-in-english/','https://www.unipi.it/en/','University+of+Pisa'),
           [['Балл IELTS не нашёл.',true],['Не нашёл.',true],['Не нашёл.',true],dsuT,['Для non-EU по группе страны: от €290 до €2 900 в год (2026/27).',true]]),
 
-        R('siena',2,'University of Siena','Economics and Management',L('https://apply.unisi.it/courses/course/42-ba-economics-and-management','https://www.unisi.it/','University+of+Siena'),
-          [['IELTS принимается, минимальный балл не нашёл.',true],
-           ['Для non-EU с визой на 2026/27 CEnT-S и другие тесты не требуются. Для non-EU набор ограничен по местам.',false],
-           ['Заявка через DreamApply (apply.unisi.it) и предзачисление на Universitaly. Даты на 2027/28 пока не опубликованы.',true],
+        R('siena',2,'University of Siena','Economics and Management',L('https://apply.unisi.it/courses/course/41-b-economics-and-management','https://www.unisi.it/','University+of+Siena'),
+          [['IELTS от 5.5 (Academic или General Training), не старше 3 лет. Нужен экзамен в центре, сданный удалённо не примут.',false],
+           ['2027/28: обязательного экзамена нет, отбор по аттестату и CV, 150 мест для non-EU с визой. CEnT-S по желанию, даёт дополнительные баллы: считают чтение, математику и логику.',false],
+           ['2027/28, если нужна виза: заявка на apply.unisi.it 18 дек 2026 – 5 апр 2027, сбор €64,90. Результат обычно до 5 недель после закрытия приёма. Потом Universitaly до 31 июл 2027.',false],
            ['DSU Toscana: до €3 338 наличными, плюс 2 питания и бесплатное жильё для живущих не дома. Порог ISEE €27 000, ISPE €60 000. Приём заявок на 2026/27 закрылся 7 сен 2026.',true],
            ['Зависит от ISEE. Если ISEE не подходит, берут максимальный взнос. Точную сумму на 2026/27 не нашёл, на сайте Siena есть калькулятор.',true]]),
         R('unime-bm',3,'University of Messina','Business Management',L('https://management-impresa.cdl.unime.it/en',meU,'University+of+Messina'),[meI,meEb,meD,meS,meT]),
@@ -816,7 +816,8 @@ tr:last-child td{border-bottom:0}
         {id:'e53',date:'2027-07-07',title:'WU Vienna: вступительный экзамен в Вене',row:'wu-bbe'},
         {id:'e54',date:'2027-04-21',title:'Римини Business Economics: конец первого отбора (по датам 2026, уточнить)',row:'unibo-fbm'},
         {id:'e58',date:'2027-04-30',title:'Сапиенца Business Administration: конец отбора для визы',row:'sapienza-bam'},
-        {id:'e59',date:'2027-04-30',title:'Сапиенца Economics and Finance: конец отбора для визы',row:'sapienza-ef'}
+        {id:'e59',date:'2027-04-30',title:'Сапиенца Economics and Finance: конец отбора для визы',row:'sapienza-ef'},
+        {id:'e60',date:'2027-04-05',title:'Siena Economics and Management: конец приёма для визы',row:'siena'}
       ]
     };
   }
@@ -934,7 +935,20 @@ tr:last-child td{border-bottom:0}
       /* new Sapienza rows (CEnT-S or SAT) into the test group */
       moveAfter(['sapienza-bam','sapienza-ef'],['uniroma2-es','unipi-mbe','unipd-mafa','unibs-be']);
     }
-    b.mig=30; /* 30: Sapienza rows; 28–29: Tor Vergata Global Governance added and removed; 27: documents column (filled below for rows without 'docs'); 26: two high priorities; 25: Rimini row, Messina test; 24: Austria rows Steyr, WU Vienna; 16–23: Germany rows Halle, Fulda, Rosenheim, Rhine-Waal, Köln, Kaiserslautern, Stralsund, Wildau, Furtwangen, Heilbronn, HAW Hamburg, TUM, Freiburg, H-BRS, Niederrhein, Zittau, Pforzheim; 9: QS 2027 column, 14: QS by subject column (filled below for rows without 'qs' / 'qsp'); bumping it makes the page save the board once */
+    if((b.mig||0)<31){
+      /* Siena: 2027/28 dates, optional CEnT-S, new programme page; cells edited by hand stay as they are */
+      b.rows.forEach(function(r){
+        if(r.id!=='siena')return;
+        var n=SEED.rows.filter(function(x){return x.id==='siena'})[0],
+          was={ielts:'IELTS принимается, минимальный балл не нашёл.',exams:'Для non-EU с визой на 2026/27 CEnT-S и другие тесты не требуются. Для non-EU набор ограничен по местам.',deadline:'Заявка через DreamApply (apply.unisi.it) и предзачисление на Universitaly. Даты на 2027/28 пока не опубликованы.'};
+        Object.keys(was).forEach(function(f){if(r[f]&&r[f].t===was[f])r[f]=clone(n[f])});
+        (Array.isArray(r.links)?r.links:[]).forEach(function(l){
+          if(l.url==='https://apply.unisi.it/courses/course/42-ba-economics-and-management')l.url='https://apply.unisi.it/courses/course/41-b-economics-and-management'});
+        if(r.docs&&Array.isArray(r.docs.items)&&!r.docs.items.some(function(i){return /CEnT-S/.test(i.t)}))
+          r.docs.items.push({t:'По желанию: результат CEnT-S',d:false});
+      });
+    }
+    b.mig=31; /* 31: Siena 2027/28; 30: Sapienza rows; 28–29: Tor Vergata Global Governance added and removed; 27: documents column (filled below for rows without 'docs'); 26: two high priorities; 25: Rimini row, Messina test; 24: Austria rows Steyr, WU Vienna; 16–23: Germany rows Halle, Fulda, Rosenheim, Rhine-Waal, Köln, Kaiserslautern, Stralsund, Wildau, Furtwangen, Heilbronn, HAW Hamburg, TUM, Freiburg, H-BRS, Niederrhein, Zittau, Pforzheim; 9: QS 2027 column, 14: QS by subject column (filled below for rows without 'qs' / 'qsp'); bumping it makes the page save the board once */
     b.rows.forEach(function(r){if(!Array.isArray(r.links))r.links=linkSeed(r.id);if(!r.country)r.country='it';if(!r.qs||typeof r.qs!=='object')r.qs=qsFor(r.uni);if(!r.qsp||typeof r.qsp!=='object')r.qsp=qspFor(r.id)});
     /* documents: a row added later takes over the ticks of the shared documents */
     var have={};
@@ -954,7 +968,7 @@ tr:last-child td{border-bottom:0}
   S=normalize(S);
   function linkSeed(id){
     if(id==='siena')return [
-      {label:'Сайт программы',url:'https://apply.unisi.it/courses/course/42-ba-economics-and-management'},
+      {label:'Сайт программы',url:'https://apply.unisi.it/courses/course/41-b-economics-and-management'},
       {label:'Сайт вуза',url:'https://www.unisi.it/'},
       {label:'Google Maps',url:'https://www.google.com/maps/search/?api=1&query=University+of+Siena'}];
     if(id==='pavia')return [
