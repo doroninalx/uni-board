@@ -126,7 +126,7 @@ button{cursor:pointer}
 
 .sheet{background:var(--sheet);border-radius:16px;overflow:hidden;min-width:0;flex:1;min-height:0;display:flex;flex-direction:column}
 .scroll{overflow:auto;flex:1;min-height:0;scrollbar-width:thin}
-table{border-collapse:separate;border-spacing:0;width:100%;min-width:2390px;table-layout:fixed}
+table{border-collapse:separate;border-spacing:0;width:100%;min-width:2420px;table-layout:fixed}
 th{position:sticky;top:0;z-index:2;text-align:left;font-weight:500;font-size:11px;color:var(--sheet-muted);padding:14px 12px;border-bottom:1px solid var(--hair);background:var(--sheet);vertical-align:bottom}
 td{padding:12px;vertical-align:top;border-bottom:1px solid var(--hair);font-size:12.5px;line-height:1.5;color:var(--sheet-text)}
 tr:last-child td{border-bottom:0}
@@ -145,7 +145,7 @@ tr:last-child td{border-bottom:0}
 .uni .del:hover{opacity:1;background:rgba(255,255,255,.6)}
 .uni .del.armed{opacity:1;background:#111;color:#fff;font-size:10px;font-weight:600}
 .prio{appearance:none;border:1px dashed #c9c9d3;background:none;border-radius:12px;padding:7px 14px;font-weight:500;font-size:12px;color:var(--sheet-muted);width:100%;cursor:pointer;text-align:left}
-.prio[data-p="high"],.prio[data-p="mid"],.prio[data-p="low"]{color:var(--ink)} /* no fill: same outline as "not set", only darker text */
+.prio[data-p="ready"],.prio[data-p="high"],.prio[data-p="mid"],.prio[data-p="low"]{color:var(--ink)} /* no fill: same outline as "not set", only darker text */
 .prio option{color:#111;background:#fff}
 .none td{text-align:left;color:var(--sheet-muted);padding:28px 14px}
 .tags{display:flex;flex-wrap:wrap;gap:6px}
@@ -234,7 +234,7 @@ tr:last-child td{border-bottom:0}
     <div class="sheet">
       <div class="scroll">
         <table>
-          <colgroup><col style="width:220px"><col style="width:220px"><col style="width:260px"><col style="width:130px"><col style="width:230px"><col style="width:210px"><col style="width:210px"><col style="width:230px"><col style="width:230px"><col style="width:210px"><col style="width:140px"><col style="width:200px"></colgroup>
+          <colgroup><col style="width:220px"><col style="width:220px"><col style="width:260px"><col style="width:160px"><col style="width:230px"><col style="width:210px"><col style="width:210px"><col style="width:230px"><col style="width:230px"><col style="width:210px"><col style="width:140px"><col style="width:200px"></colgroup>
           <thead><tr>
             <th scope="col">Университет</th>
             <th scope="col">Комментарий</th>
@@ -352,9 +352,9 @@ tr:last-child td{border-bottom:0}
       return {k:k,t:k==='pass'&&/^unime-/.test(id)?'Загранпаспорт, действует ещё не менее 18 месяцев':DOC[k],d:false}})};
   }
   function qspFor(id){return QSP.hasOwnProperty(id)?{t:QSP[id].map(function(x){return x[0]+': '+x[1]}).join('\n'),c:false}:{t:'',c:true}}
-  var PRIO={'':'Не задан',high:'Высокий',mid:'Средний',low:'Низкий'};
-  var PRANK={high:0,mid:1,low:2}; /* display order of priorities; not set goes last */
-  function prank(r){return PRANK.hasOwnProperty(r.prio)?PRANK[r.prio]:3}
+  var PRIO={'':'Не задан',ready:'Могу отправить',high:'Высокий',mid:'Средний',low:'Низкий'};
+  var PRANK={ready:0,high:1,mid:2,low:3}; /* display order of priorities; not set goes last */
+  function prank(r){return PRANK.hasOwnProperty(r.prio)?PRANK[r.prio]:4}
 
   function pad(n){return (n<10?'0':'')+n}
   function iso(d){return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())}
@@ -1182,7 +1182,7 @@ tr:last-child td{border-bottom:0}
 
   function renderTable(){
     var rows=shownRows();
-    /* shown by priority: high, mid, low, not set; inside a priority by the nearest closing date, then in the saved order (exam groups) */
+    /* shown by priority: ready to send, high, mid, low, not set; inside a priority by the nearest closing date, then in the saved order (exam groups) */
     rows=rows.map(function(r,i){return {r:r,i:i,d:dueOf(r)}}).sort(function(a,b){return prank(a.r)-prank(b.r)||(a.d<b.d?-1:a.d>b.d?1:a.i-b.i)}).map(function(x){return x.r});
     if(!rows.length){$('tbody').innerHTML='<tr class="none"><td colspan="12">'+(S.day?'На '+fmt(S.day)+' нет программ с дедлайном.':'Нет вузов в этой стране.')+'</td></tr>';return}
     $('tbody').innerHTML=rows.map(function(r){
