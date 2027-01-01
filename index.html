@@ -1061,6 +1061,19 @@ tr:last-child td{border-bottom:0}
     var on={};if(S.day)S.events.forEach(function(e){if(e.date===S.day)on[e.row]=1});
     return S.rows.filter(function(r){return r.country===S.filter&&(!S.day||on[r.id]===1)});
   }
+  /* nearest closing date still ahead (ISO), for sorting: from the deadlines list, else from the full dates in the deadline cell; '9' = no known date, goes last */
+  function dueOf(r){
+    var ds=S.events.filter(function(e){return e.row===r.id&&e.date>=TODAY&&!/начало|DSU|стипенди|экзамен/i.test(e.title)}).map(function(e){return e.date});
+    if(!ds.length){
+      var t=r.deadline.t,m,re=/(\d{1,2}) (янв|фев|мар|апр|ма[йя]|июн|июл|авг|сен|окт|ноя|дек)[а-я]* (20\d\d)(?!\s*[–-])/gi;
+      /* rows that only have last year's dates are treated as having none */
+      if(!/не опубликован/i.test(t))while((m=re.exec(t))){
+        var d=m[3]+'-'+pad('янвфевмарапрмайиюниюлавгсеноктноядек'.indexOf(m[2].toLowerCase().replace('мая','май'))/3+1)+'-'+pad(+m[1]);
+        if(d>=TODAY)ds.push(d);
+      }
+    }
+    return ds.sort()[0]||'9';
+  }
   function $(id){return document.getElementById(id)}
 
   /* calendar */
@@ -1169,8 +1182,8 @@ tr:last-child td{border-bottom:0}
 
   function renderTable(){
     var rows=shownRows();
-    /* shown by priority: high, mid, low, not set; inside a priority the saved order (exam groups) stays */
-    rows=rows.map(function(r,i){return {r:r,i:i}}).sort(function(a,b){return prank(a.r)-prank(b.r)||a.i-b.i}).map(function(x){return x.r});
+    /* shown by priority: high, mid, low, not set; inside a priority by the nearest closing date, then in the saved order (exam groups) */
+    rows=rows.map(function(r,i){return {r:r,i:i,d:dueOf(r)}}).sort(function(a,b){return prank(a.r)-prank(b.r)||(a.d<b.d?-1:a.d>b.d?1:a.i-b.i)}).map(function(x){return x.r});
     if(!rows.length){$('tbody').innerHTML='<tr class="none"><td colspan="12">'+(S.day?'На '+fmt(S.day)+' нет программ с дедлайном.':'Нет вузов в этой стране.')+'</td></tr>';return}
     $('tbody').innerHTML=rows.map(function(r){
       var p=PAL[r.pal%PAL.length];
@@ -1242,7 +1255,7 @@ tr:last-child td{border-bottom:0}
     if(x){armDelete(x,function(){
       var id=x.getAttribute('data-delev');
       S.events=S.events.filter(function(v){return v.id!==id});
-      save();renderCal();renderList();renderStats();if(S.day)renderTable();
+      save();renderCal();renderList();renderStats();renderTable();
     })}
   });
 
